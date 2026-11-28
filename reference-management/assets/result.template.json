@@ -1,0 +1,25 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "artifacts": {
+    "manuscript": "",
+    "bibliography": "",
+    "deduped": "",
+    "cite_check": ""
+  },
+  "refs": {
+    "entries": null,
+    "duplicates_merged": null,
+    "in_text_cites": null,
+    "unmatched_cites": null,
+    "uncited_entries": null,
+    "engine": ""
+  },
+  "result": {
+    "summary": "",
+    "deliverables": "",
+    "verification": ""
+  },
+  "uncertainty": [],
+  "limitations": []
+}
