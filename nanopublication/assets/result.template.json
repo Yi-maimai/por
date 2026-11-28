@@ -1,0 +1,23 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "artifacts": {
+    "nanopubs": "",
+    "validation": "",
+    "source_text": ""
+  },
+  "extraction": {
+    "assertions": null,
+    "relations_valid": null,
+    "evidence_bound": null,
+    "sources": null,
+    "engine": ""
+  },
+  "result": {
+    "summary": "",
+    "deliverables": "",
+    "verification": ""
+  },
+  "uncertainty": [],
+  "limitations": []
+}
