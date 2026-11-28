@@ -1,0 +1,24 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "artifacts": {
+    "intro": "",
+    "citation_evidence": "",
+    "check": ""
+  },
+  "intro": {
+    "sections": null,
+    "related_works_grouped": null,
+    "gaps": null,
+    "contributions": null,
+    "citations": null,
+    "engine": ""
+  },
+  "result": {
+    "summary": "",
+    "deliverables": "",
+    "verification": ""
+  },
+  "uncertainty": [],
+  "limitations": []
+}
