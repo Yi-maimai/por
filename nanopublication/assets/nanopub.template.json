@@ -1,0 +1,26 @@
+{
+  "id": "",
+  "subject": "",
+  "predicate": "",
+  "object": "",
+  "conditions": [],
+  "assertion": "",
+  "evidence": [
+    {
+      "quote": "",
+      "location": {"page": null, "section": "", "table_or_figure": null},
+      "type": "direct"
+    }
+  ],
+  "provenance": {
+    "paper_title": "",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "version": "",
+    "source_file": "",
+    "source_id": ""
+  },
+  "confidence": {"level": "medium", "basis": ""},
+  "uncertainty": []
+}
