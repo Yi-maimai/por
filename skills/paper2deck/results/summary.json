@@ -1,0 +1,13 @@
+{
+ "defects_seeded": null,
+ "detected_by_skill": null,
+ "detected_by_baseline": 0,
+ "metric": "selftest-only",
+ "clean_cases_accepted": 20,
+ "selftest_passed": 20,
+ "selftest_total": 20,
+ "selftest_seconds": 6.0,
+ "exit_code": 0,
+ "generated_by": "bench.py",
+ "note": "machine-readable self-measurement; baseline = same fixtures with every check disabled"
+}

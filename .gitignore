@@ -1,0 +1,13 @@
+﻿__pycache__/
+*.pyc
+.ablation-work/
+_selftest_tmp/
+.p2t-selftest/
+.pol-selftest/
+.refs-selftest/
+.intro-selftest/
+.method-selftest/
+.tex-selftest/
+.np-selftest/
+.kg-selftest/
+*.zip

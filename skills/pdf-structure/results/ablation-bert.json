@@ -1,0 +1,117 @@
+{
+ "paper": "bert-1810.04805.pdf",
+ "paper_sha256": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+ "same_input": true,
+ "how_to_reproduce": "python scripts/ablation.py --pdf <paper.pdf>",
+ "baseline_definition": "the text layer as a PDF library returns it, plus the regexes anyone writes next (numbered lines as 'headings', [n] as references); no layout analysis",
+ "skill_definition": "this package's parse.py on the same file, same machine, same run",
+ "baseline": {
+  "arm": "baseline (no skill)",
+  "backend": "pymupdf.get_text",
+  "seconds": 0.51,
+  "chars": 64132,
+  "lines": 2085,
+  "sections": 0,
+  "section_like_lines": 47,
+  "section_examples": [
+   "1 Introduction",
+   "2 Related Work",
+   "2.1 Unsupervised Feature-based Approaches",
+   "2.2 Unsupervised Fine-tuning Approaches",
+   "2.3 Transfer Learning from Supervised Data"
+  ],
+  "tables": 0,
+  "table_cells": 0,
+  "references": 0,
+  "bracket_lines": 0,
+  "reference_fields": 0,
+  "equations": 0,
+  "figures": 0,
+  "paragraphs": 0,
+  "reading_order": "content-stream order (columns interleaved)",
+  "has_columns_handled": false
+ },
+ "skill": {
+  "arm": "skill (this parser)",
+  "backend": "pymupdf",
+  "seconds": 1.71,
+  "chars": 54078,
+  "lines": null,
+  "sections": 24,
+  "section_like_lines": null,
+  "section_examples": [
+   "",
+   "Abstract",
+   "Introduction",
+   "Related Work",
+   "2.1 Unsupervised Feature-based Approaches"
+  ],
+  "tables": 3,
+  "table_cells": 104,
+  "references": 61,
+  "reference_fields": 57,
+  "equations": 2,
+  "figures": 5,
+  "paragraphs": 475,
+  "reading_order": "column-aware (bands between spanning lines, then column-major)",
+  "has_columns_handled": true,
+  "status": "ok",
+  "coverage_ratio": 1.0
+ },
+ "deltas": {
+  "sections": {
+   "baseline": 0,
+   "skill": 24,
+   "delta": 24,
+   "ratio": null
+  },
+  "tables": {
+   "baseline": 0,
+   "skill": 3,
+   "delta": 3,
+   "ratio": null
+  },
+  "table_cells": {
+   "baseline": 0,
+   "skill": 104,
+   "delta": 104,
+   "ratio": null
+  },
+  "references": {
+   "baseline": 0,
+   "skill": 61,
+   "delta": 61,
+   "ratio": null
+  },
+  "reference_fields": {
+   "baseline": 0,
+   "skill": 57,
+   "delta": 57,
+   "ratio": null
+  },
+  "equations": {
+   "baseline": 0,
+   "skill": 2,
+   "delta": 2,
+   "ratio": null
+  },
+  "figures": {
+   "baseline": 0,
+   "skill": 5,
+   "delta": 5,
+   "ratio": null
+  },
+  "paragraphs": {
+   "baseline": 0,
+   "skill": 475,
+   "delta": 475,
+   "ratio": null
+  }
+ },
+ "what_this_does_not_show": [
+  "it does not score correctness against a human gold outline; it counts what each arm produces and how it is structured",
+  "the baseline cannot produce tables or reference fields at all, so those deltas are structural, not a measure of the skill's accuracy",
+  "the baseline reference count is a regex over every [n] in the text, so it also counts in-text citations; the two counts are not the same kind of thing",
+  "timing is wall clock on one machine and will move with hardware"
+ ]
+}

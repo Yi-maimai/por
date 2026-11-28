@@ -1,0 +1,72 @@
+{
+ "case": "trapped draft",
+ "defects_seeded": 3,
+ "defects": [
+  {
+   "kind": "comment_swallows_text",
+   "why": "abstract: unescaped % comments out the rest of the sentence"
+  },
+  {
+   "kind": "undefined_reference",
+   "why": "Section~\\ref{sec:results} has no matching \\label"
+  },
+  {
+   "kind": "missing_package",
+   "why": "\\toprule used while booktabs is not loaded"
+  }
+ ],
+ "how_to_reproduce": "python scripts/ablation.py",
+ "baseline": {
+  "arm": "baseline (write only)",
+  "seconds": 0.0,
+  "reported_problems": 0,
+  "files": [
+   "01-method.tex",
+   "build.json",
+   "main.tex",
+   "refs.bib"
+  ],
+  "note": "no checker is run, so nothing is reported",
+  "defects_present_when_checked": {
+   "undefined_reference": 1,
+   "unused_label": 2,
+   "uncited_bib_entry": 1,
+   "missing_package": 3,
+   "comment_swallows_text": 1
+  }
+ },
+ "skill": {
+  "arm": "skill (build + check)",
+  "seconds": 0.44,
+  "reported_problems": 8,
+  "issues_by_kind": {
+   "undefined_reference": 1,
+   "unused_label": 2,
+   "uncited_bib_entry": 1,
+   "missing_package": 3,
+   "comment_swallows_text": 1
+  },
+  "status": "failed",
+  "file_line_reported": true,
+  "preview": "approximate source render (no TeX engine)",
+  "files": [
+   "01-method.tex",
+   "build.json",
+   "main.tex",
+   "preview.png",
+   "refs.bib"
+  ]
+ },
+ "detected_by_skill": [
+  "comment_swallows_text",
+  "missing_package",
+  "undefined_reference"
+ ],
+ "detected_by_baseline": 0,
+ "coverage_of_seeded_defects": 1.0,
+ "what_this_does_not_show": [
+  "three defects are a small, hand-picked set; it measures whether the checker notices this class of problem, not how many problems exist in real drafts",
+  "the baseline arm is not judged on taste: it produces the same .tex, it simply does not look for problems",
+  "the preview is drawn from the source because this machine has no TeX engine; it is not the compiled PDF"
+ ]
+}

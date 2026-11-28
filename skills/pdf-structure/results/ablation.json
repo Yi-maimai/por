@@ -1,0 +1,117 @@
+{
+ "paper": "resnet-1512.03385.pdf",
+ "paper_sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+ "same_input": true,
+ "how_to_reproduce": "python scripts/ablation.py --pdf <paper.pdf>",
+ "baseline_definition": "the text layer as a PDF library returns it, plus the regexes anyone writes next (numbered lines as 'headings', [n] as references); no layout analysis",
+ "skill_definition": "this package's parse.py on the same file, same machine, same run",
+ "baseline": {
+  "arm": "baseline (no skill)",
+  "backend": "pymupdf.get_text",
+  "seconds": 0.51,
+  "chars": 59436,
+  "lines": 1772,
+  "sections": 0,
+  "section_like_lines": 64,
+  "section_examples": [
+   "1 Introduction",
+   "2 Related Work",
+   "3 Deep Residual Learning",
+   "3.1 Residual Learning",
+   "3.2 Identity Mapping by Shortcuts"
+  ],
+  "tables": 0,
+  "table_cells": 0,
+  "references": 60,
+  "bracket_lines": 60,
+  "reference_fields": 0,
+  "equations": 0,
+  "figures": 0,
+  "paragraphs": 0,
+  "reading_order": "content-stream order (columns interleaved)",
+  "has_columns_handled": false
+ },
+ "skill": {
+  "arm": "skill (this parser)",
+  "backend": "pymupdf",
+  "seconds": 1.81,
+  "chars": 49683,
+  "lines": null,
+  "sections": 17,
+  "section_like_lines": null,
+  "section_examples": [
+   "",
+   "Abstract",
+   "1. Introduction",
+   "2. Related Work",
+   "3. Deep Residual Learning"
+  ],
+  "tables": 6,
+  "table_cells": 67,
+  "references": 51,
+  "reference_fields": 51,
+  "equations": 2,
+  "figures": 8,
+  "paragraphs": 329,
+  "reading_order": "column-aware (bands between spanning lines, then column-major)",
+  "has_columns_handled": true,
+  "status": "ok",
+  "coverage_ratio": 1.0
+ },
+ "deltas": {
+  "sections": {
+   "baseline": 0,
+   "skill": 17,
+   "delta": 17,
+   "ratio": null
+  },
+  "tables": {
+   "baseline": 0,
+   "skill": 6,
+   "delta": 6,
+   "ratio": null
+  },
+  "table_cells": {
+   "baseline": 0,
+   "skill": 67,
+   "delta": 67,
+   "ratio": null
+  },
+  "references": {
+   "baseline": 60,
+   "skill": 51,
+   "delta": -9,
+   "ratio": 0.85
+  },
+  "reference_fields": {
+   "baseline": 0,
+   "skill": 51,
+   "delta": 51,
+   "ratio": null
+  },
+  "equations": {
+   "baseline": 0,
+   "skill": 2,
+   "delta": 2,
+   "ratio": null
+  },
+  "figures": {
+   "baseline": 0,
+   "skill": 8,
+   "delta": 8,
+   "ratio": null
+  },
+  "paragraphs": {
+   "baseline": 0,
+   "skill": 329,
+   "delta": 329,
+   "ratio": null
+  }
+ },
+ "what_this_does_not_show": [
+  "it does not score correctness against a human gold outline; it counts what each arm produces and how it is structured",
+  "the baseline cannot produce tables or reference fields at all, so those deltas are structural, not a measure of the skill's accuracy",
+  "the baseline reference count is a regex over every [n] in the text, so it also counts in-text citations; the two counts are not the same kind of thing",
+  "timing is wall clock on one machine and will move with hardware"
+ ]
+}

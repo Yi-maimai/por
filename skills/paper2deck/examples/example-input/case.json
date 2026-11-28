@@ -1,0 +1,22 @@
+{
+  "case_id": "example-001",
+  "challenge": "论文转学术 PPT（论文转演示 Skill 示例输入，非平台正式案例）",
+  "audience": "课题组组会",
+  "minutes": 8,
+  "max_slides": 8,
+  "language": "zh",
+  "paper": "paper.md",
+  "output_contract": {
+    "fields": [
+      "case_id",
+      "status",
+      "slides",
+      "evidence_map",
+      "artifacts",
+      "sources",
+      "uncertainty",
+      "changes"
+    ]
+  },
+  "notes": "这是本仓库自带的示意输入，用于验证 Skill 能端到端跑通；不要把它当作正式案例结果。"
+}

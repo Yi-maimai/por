@@ -1,0 +1,72 @@
+{
+ "paper": "paper.md",
+ "paper_sha256": "caaba815ff3894d24b241b9e2e31f677fb096064cccf2f9a014dedc038aab964",
+ "plan": "example-plan.json",
+ "same_input": true,
+ "how_to_reproduce": "python scripts/ablation.py",
+ "baseline_definition": "paragraph chunks, first line as title, next lines as bullets; no plan, no evidence map, no validation, no preview",
+ "skill_definition": "run_pipeline.py on the same paper with the same case constraints and the bundled example plan",
+ "baseline": {
+  "arm": "baseline (no skill)",
+  "seconds": 0.0,
+  "slides": 8,
+  "slides_with_evidence": 0,
+  "evidence_links": 0,
+  "slides_with_notes": 0,
+  "previews": 0,
+  "plan_validated": false,
+  "sample_titles": [
+   "层状钙钛矿太阳能电池的界面钝化与载流子寿命：一项模拟研究",
+   "摘要",
+   "1 Introduction"
+  ]
+ },
+ "skill": {
+  "arm": "skill (paper2deck)",
+  "seconds": 5.18,
+  "slides": 8,
+  "slides_with_evidence": 8,
+  "evidence_links": 8,
+  "slides_with_notes": 8,
+  "previews": 8,
+  "plan_validated": true,
+  "status": "ok",
+  "sample_titles": [
+   "层状钙钛矿太阳能电池的界面钝化与载流子寿命：一项模拟研究",
+   "为什么还要研究厚度",
+   "模型与扫描范围"
+  ]
+ },
+ "deltas": {
+  "slides": {
+   "baseline": 8,
+   "skill": 8,
+   "delta": 0
+  },
+  "slides_with_evidence": {
+   "baseline": 0,
+   "skill": 8,
+   "delta": 8
+  },
+  "evidence_links": {
+   "baseline": 0,
+   "skill": 8,
+   "delta": 8
+  },
+  "slides_with_notes": {
+   "baseline": 0,
+   "skill": 8,
+   "delta": 8
+  },
+  "previews": {
+   "baseline": 0,
+   "skill": 8,
+   "delta": 8
+  }
+ },
+ "what_this_does_not_show": [
+  "it does not judge whether the slides are well argued; that needs a reader",
+  "the baseline plan is naive by construction, so slide count alone favours the skill",
+  "evidence links and previews are structural capabilities the baseline lacks entirely, so those deltas are not an accuracy measure"
+ ]
+}
