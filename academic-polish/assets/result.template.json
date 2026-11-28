@@ -1,0 +1,25 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "artifacts": {
+    "polished": "",
+    "changes": "",
+    "glossary": "",
+    "check": ""
+  },
+  "polish": {
+    "genre": "",
+    "language": "",
+    "changes": null,
+    "terms_unified": null,
+    "engine": ""
+  },
+  "result": {
+    "summary": "",
+    "deliverables": "",
+    "verification": ""
+  },
+  "change_log": [],
+  "uncertainty": [],
+  "limitations": []
+}
