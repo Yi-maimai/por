@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {
+      "id": "",
+      "type": "material",
+      "name": "",
+      "aliases": [],
+      "sources": [{"source_id": "", "paragraph_id": "", "quote": ""}],
+      "reported_by": ""
+    }
+  ],
+  "edges": [
+    {
+      "id": "",
+      "source": "",
+      "target": "",
+      "type": "uses",
+      "conditions": "",
+      "evidence": [{"source_id": "", "paragraph_id": "", "quote": ""}],
+      "strength": "direct"
+    }
+  ],
+  "queries": [
+    {"query": "", "result": [], "evidence": []}
+  ]
+}
