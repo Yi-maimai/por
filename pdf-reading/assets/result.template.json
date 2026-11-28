@@ -1,0 +1,26 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "artifacts": {
+    "structured": "",
+    "layout_txt": "",
+    "bbox_json": "",
+    "reading_txt": "",
+    "page_pngs": []
+  },
+  "parse": {
+    "tool": "pdftotext",
+    "pages": null,
+    "scanned_pages": [],
+    "engine": "",
+    "log": ""
+  },
+  "result": {
+    "summary": "",
+    "deliverables": "",
+    "verification": ""
+  },
+  "evidence_map": [],
+  "uncertainty": [],
+  "limitations": []
+}
