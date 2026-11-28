@@ -1,0 +1,37 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "artifacts": {
+    "main_tex": "",
+    "aux_files": [],
+    "bib": "",
+    "cls_sty": [],
+    "images": [],
+    "pdf": "",
+    "png_previews": []
+  },
+  "compile": {
+    "engine": "",
+    "distribution": "",
+    "exit_code": null,
+    "rounds": [],
+    "errors": null,
+    "warnings": null,
+    "log": ""
+  },
+  "result": {
+    "summary": "",
+    "deliverables": "",
+    "verification": ""
+  },
+  "fact_source_map": [],
+  "change_log": [],
+  "reproducibility": {
+    "distribution": "",
+    "packages": "",
+    "fonts": "",
+    "command": ""
+  },
+  "uncertainty": [],
+  "limitations": []
+}
