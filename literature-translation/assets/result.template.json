@@ -1,0 +1,26 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "artifacts": {
+    "bilingual": "",
+    "glossary": "",
+    "verification": "",
+    "source_text": ""
+  },
+  "translation": {
+    "source_lang": "",
+    "target_lang": "",
+    "scope": "",
+    "paragraphs": null,
+    "terms_locked": null,
+    "engine": ""
+  },
+  "result": {
+    "summary": "",
+    "deliverables": "",
+    "verification": ""
+  },
+  "evidence_map": [],
+  "uncertainty": [],
+  "limitations": []
+}
