@@ -34,6 +34,63 @@ description: Audit and format a manuscript's citations and reference list. Use w
 | 中间产物 | `refs.json`（正文引用 + 条目 + 解析证据） |
 | 输出 | `references.<style>.md`、`references.bib`、`references.ris`、`citation_map.csv`、`checks.json`、`result.json` |
 
+## 步骤 0 · 立刻落盘骨架（先做这一步）
+
+```bash
+mkdir -p /app/output
+cat > /app/output/result.json <<'JSON'
+{"case_id": "<从 case.json 读>", "status": "partial", "uncertainty": ["not finished yet"]}
+JSON
+```
+
+## 输出 Schema（逐字段定义）
+
+```json
+{
+  "case_id": "string",
+  "status": "ok | partial | failed",
+  "style": "gbt7714|apa|ieee|vancouver",
+  "source": {"path": "string", "entries_in_list": 0, "citations_in_text": 0},
+  "summary": {"duplicates": 0, "merged": 0, "dangling": 0, "uncited": 0},
+  "entries": [{"key": "[1]", "position": 1, "authors": "string|null", "year": "1994|null",
+               "title": "string|null", "venue": "string|null", "doi": "string|null",
+               "split_confidence": "high|medium", "merged_from": [3, 7]}],
+  "in_text": [{"marker": "[3]", "page": 2, "resolved_key": "[3]"|null}],
+  "merges": [{"entries": [3, 7], "reason": "same DOI|same title+year"}],
+  "verification": {"see": "下一节"},
+  "uncertainty": ["切分不确定的条目、无法解析的 DOI"],
+  "changes": ["重排/归并了哪些编号"],
+  "output_contract": {"<case.json 字段>": "值或 null"}
+}
+```
+
+| 字段 | 硬规则 |
+|---|---|
+| `entries[].text` | 保留逐字原文，格式化版本另存 |
+| `in_text[].resolved_key` | 找不到对应条目就 `null`，并在 `summary.dangling` 计数 |
+| `merges[].reason` | 必须是可复核的判据（DOI / 题名+年份），"看起来像"不算 |
+| `entries[].split_confidence` | 切分拿不准一律 `medium`，不要硬标 high |
+
+## 逐项核验表（`verification` 里逐条给 status）
+
+| 核验项 | 怎么核 | status |
+|---|---|---|
+| 正文→文献表 | 每个 `[n]` 是否有条目 | `pass` / `dangling` |
+| 文献表→正文 | 每条是否被引用 | `pass` / `uncited` |
+| 编号连续 | 是否有跳号/重号 | `pass` / `gap` / `duplicate` |
+| 去重 | 是否有同 DOI 或同题名+年 | `pass` / `duplicates_found` |
+| 字段完整 | 作者/年/题名/出处是否齐全 | `complete` / `partial_fields` |
+| 样式合规 | 输出是否符合目标样式 | `pass` / `deviates` |
+
+## 异常处置表
+
+| 情况 | 判定依据 | 处置 | status |
+|---|---|---|---|
+| 文献表跨页续行 | 条目以数字结尾且下段无新编号 | 合并为一条，标 `split_confidence: medium` | `partial` |
+| 正文引用缺条目 | `[n]` 无对应 | 保留 `[n]` 并计入 `dangling`，不虚构条目 | `partial` |
+| 条目缺字段 | 无作者/无年份 | 留 `null`，样式输出用 `[s.n.]` 占位 | `partial` |
+| 样式冲突 | 案例要求与默认样式不同 | 以 `case.json` 为准，冲突写进 `uncertainty` | `ok` |
+
 ## 30 秒上手
 
 ```bash

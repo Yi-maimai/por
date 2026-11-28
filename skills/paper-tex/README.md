@@ -86,3 +86,22 @@ MIT。
 ## 对照实验
 
 `ABLATION` 与 `results/ablation.json`：同一份含 3 个真缺陷的草稿，两臂产出相同的 `.tex`，差别只在有没有跑检查——baseline 报 0 个问题，本 Skill 报 8 个（含全部 3 个注入缺陷，带文件:行号）。复现：`python scripts/ablation.py`。
+
+## 一步上手（推荐：直接吃原始稿件）
+
+```bash
+python scripts/build_tex.py --manuscript /input/manuscript.md --out /app/output --compile auto
+```
+
+一条命令完成：markdown → 结构化 `paper.json` → 完整 LaTeX 工程（`main.tex`、`sections/*.tex`、`refs.bib`、`build.json`）→ 静态检查 → `preview.png`。
+
+转换规则（都会写进源码注释，方便复核）：
+
+- `##`–`####` 标题 → `section`，并自动编号与 `\label`；
+- `Abstract` / `摘要` 标题 → `\begin{abstract}`；**原文没有摘要时，用首段起头并在源码里注明**"来源无摘要标题，首段作摘要，提交前请替换"；
+- 正文里的 `%` `&` `#` `_` 会自动转义（行内公式 `$...$` 不转义）；
+- 引用样式 `[key]` → `refs.bib` 占位条目。
+
+已经结构化好的内容仍可用 `--paper paper.json` 直接喂。
+
+**为什么这样设计**：执行预算 64 次请求 / 900 秒；旧流程要求 Agent 先手写 `paper.json`，一步写错就没有产物。

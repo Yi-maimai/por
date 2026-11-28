@@ -246,6 +246,17 @@ def main() -> int:
     ap.add_argument("--plan", type=Path, default=None)
     args = ap.parse_args()
 
+    if not args.deck.exists() and args.plan:
+        # deck 没生成（缺 python-pptx），但计划在：按计划出图，并说明这不是 PowerPoint 渲染
+        preview = render_from_plan(args.plan, args.outdir / "png")
+        report = {"deck": str(args.deck), "fonts": [],
+                  "pdf": {"status": "degraded", "reason": "deck file absent"},
+                  "preview": preview,
+                  "status": "ok" if preview.get("status") == "ok" else "degraded"}
+        if args.report:
+            write_json(args.report, report)
+        print(json.dumps(report, ensure_ascii=False, indent=2)[:2000])
+        return 0 if report["status"] == "ok" else 1
     report: dict = {"deck": str(args.deck), "fonts": font_audit(args.deck)}
     report["pdf"] = to_pdf(args.deck, args.outdir)
     if report["pdf"].get("status") == "ok":

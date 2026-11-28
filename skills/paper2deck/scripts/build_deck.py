@@ -34,19 +34,38 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from p2p_common import normalize, read_json, write_json  # noqa: E402
 
-from pptx import Presentation  # noqa: E402
-from pptx.dml.color import RGBColor  # noqa: E402
-from pptx.enum.dml import MSO_LINE_DASH_STYLE  # noqa: E402
-from pptx.enum.shapes import MSO_SHAPE, PP_PLACEHOLDER as PH  # noqa: E402
-from pptx.enum.text import MSO_ANCHOR, PP_ALIGN  # noqa: E402
-from pptx.oxml.ns import qn  # noqa: E402
-from pptx.util import Emu, Inches, Pt  # noqa: E402
+try:  # python-pptx is optional: the plan, the outline and the previews do not need it
+    from pptx import Presentation  # noqa: E402
+    from pptx.dml.color import RGBColor  # noqa: E402
+    from pptx.enum.dml import MSO_LINE_DASH_STYLE  # noqa: E402
+    from pptx.enum.shapes import MSO_SHAPE, PP_PLACEHOLDER as PH  # noqa: E402
+    from pptx.enum.text import MSO_ANCHOR, PP_ALIGN  # noqa: E402
+    from pptx.oxml.ns import qn  # noqa: E402
+    from pptx.util import Emu, Inches, Pt  # noqa: E402
 
-INK = RGBColor(0x1B, 0x1F, 0x24)
-ACCENT = RGBColor(0x1F, 0x4E, 0x79)
-MUTED = RGBColor(0x74, 0x7B, 0x85)
-RULE = RGBColor(0xC9, 0xD2, 0xDC)
-WARN = RGBColor(0xA0, 0x54, 0x00)
+    PPTX_AVAILABLE = True
+    INK = RGBColor(0x1B, 0x1F, 0x24)
+    ACCENT = RGBColor(0x1F, 0x4E, 0x79)
+    MUTED = RGBColor(0x74, 0x7B, 0x85)
+    RULE = RGBColor(0xC9, 0xD2, 0xDC)
+    WARN = RGBColor(0xA0, 0x54, 0x00)
+except Exception as _pptx_error:  # pragma: no cover - depends on the environment
+    class _Missing:
+        """Stand-in so signatures and module constants still resolve at import."""
+
+        def __getattr__(self, name):  # noqa: D401 - trivial
+            return None
+
+        def __call__(self, *args, **kwargs):
+            return None
+
+    Presentation = None  # type: ignore
+    RGBColor = _Missing()  # type: ignore
+    MSO_LINE_DASH_STYLE = MSO_SHAPE = PH = MSO_ANCHOR = PP_ALIGN = qn = _Missing()
+    Emu = Inches = Pt = _Missing()
+    PPTX_AVAILABLE = False
+    PPTX_IMPORT_ERROR = f"{type(_pptx_error).__name__}: {_pptx_error}"
+    INK = ACCENT = MUTED = RULE = WARN = None  # type: ignore
 
 BODY_FLOOR_PT = 14
 BODY_BASE_PT = 20
@@ -549,6 +568,35 @@ def verify(path: Path, expected_slides: int) -> dict:
             "reopen_ok": True, "size_bytes": path.stat().st_size}
 
 
+
+def _pptx_missing(out: Path, plan: dict, plan_path: Path) -> dict:
+    """Write an honest partial deliverable when python-pptx is unavailable."""
+    cover = plan.get("cover") or {}
+    slides = plan.get("slides") or []
+    lines = [f"# {cover.get('title') or 'Deck outline'}", ""]
+    for index, slide in enumerate(slides, start=1):
+        lines.append(f"## {index}. {slide.get('title') or ''}")
+        for bullet in slide.get("bullets") or []:
+            lines.append(f"- {bullet}")
+        evidence = slide.get("evidence") or slide.get("evidence_ids") or []
+        if evidence:
+            lines.append(f"  - evidence: {evidence}")
+        lines.append("")
+    outline = out.with_suffix(".outline.md")
+    outline.write_text("\n".join(lines), encoding="utf-8")
+    write_json(out.with_suffix(".partial.json"), {
+        "status": "partial",
+        "reason": "python-pptx is not installed; the .pptx could not be produced",
+        "import_error": PPTX_IMPORT_ERROR,
+        "delivered_instead": [str(outline.name), "deck-plan.json", "preview/*.png"],
+        "next_action": "pip install python-pptx, then re-run build_deck.py",
+    })
+    return {"status": "partial",
+            "reason": "python-pptx missing: delivered plan + outline + previews instead",
+            "outline": str(outline),
+            "import_error": PPTX_IMPORT_ERROR}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--plan", required=True, type=Path)
@@ -562,6 +610,12 @@ def main() -> int:
 
     plan = read_json(args.plan)
     paper = read_json(args.paper) if args.paper and args.paper.exists() else None
+    if not PPTX_AVAILABLE:
+        # no python-pptx: still deliver what does not need it, and say why
+        report = _pptx_missing(args.out, plan, args.plan)
+        write_json(args.report, report) if args.report else None
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
     if args.strict_fit:
         for sp in plan.get("slides") or []:
             sp.setdefault("limits", {})

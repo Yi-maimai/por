@@ -182,6 +182,24 @@ LINT_RULES = [
     ("double_paren", re.compile(r"\(\s*[^)]*\(\s*"), "nested parentheses"),
     ("hyphen_inconsistency", re.compile(r"\b\w+-\w+\b\s*,\s*\b\w+\w+\b"),
      "check hyphenation consistency"),
+
+    # ---- 中文规则（英文稿不会命中，中文稿才会）----
+    ("cn_cliche", re.compile(r"近年来[，,]?.{0,14}(受到|引起|得到).{0,10}(广泛)?(关注|重视|瞩目)"),
+     "空转铺垫：直接说具体问题"),
+    ("cn_redundant_verb", re.compile(r"(进行|开展|作了).{0,8}(研究|分析|探讨|实验|计算)"),
+     "「进行了…研究」可简化为「研究了」"),
+    ("cn_weasel", re.compile(r"(一定程度上|某种程度|相对来说|从某种意义上|或多或少)"),
+     "模糊限定，能删则删或给出依据"),
+    ("cn_colloquial", re.compile(r"(很多|好多|非常|特别|挺|蛮|一下子|差不多)"),
+     "口语化用词"),
+    ("cn_absolute", re.compile(r"(完全|绝对|必然|毫无疑问|一定|彻底)"),
+     "绝对化表述，需要证据或改为限定"),
+    ("cn_passive_redundant", re.compile(r"被.{0,12}所"),
+     "「被…所」是冗余被动"),
+    ("cn_halfwidth_punct", re.compile(r"[\u4e00-\u9fff],|,[\u4e00-\u9fff]"),
+     "中文句子里用了半角逗号"),
+    ("cn_repeated_word", re.compile(r"([\u4e00-\u9fff]{2})\1"),
+     "叠词重复"),
 ]
 
 

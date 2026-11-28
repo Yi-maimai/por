@@ -32,6 +32,63 @@ description: Build a small, checkable knowledge graph out of one paper. Use when
 | 输入 | 论文 PDF；中间产物 `segments.json`；**由 Agent 填写**的 `kg-input.json`（实体、关系、查询） |
 | 输出 | `paper-kg.json`（图谱本体）、`paper-kg.graphml`（可被图工具直接读）、`nodes.csv` / `edges.csv`、`paper-kg.md`、`result.json` |
 
+## 步骤 0 · 立刻落盘骨架（先做这一步）
+
+```bash
+mkdir -p /app/output
+cat > /app/output/result.json <<'JSON'
+{"case_id": "<从 case.json 读>", "status": "partial", "uncertainty": ["not finished yet"]}
+JSON
+```
+
+## 输出 Schema（逐字段定义）
+
+```json
+{
+  "case_id": "string",
+  "status": "ok | partial | failed",
+  "paper": {"title": "string", "source": "string"},
+  "nodes": [{"id": "n1", "name": "实体名", "type": "method|material|task|metric|conclusion|person",
+             "aliases": ["别名"], "page": 3, "paragraph": "p012"}],
+  "edges": [{"id": "e1", "subject": "n1", "predicate": "uses|improves|evaluates_on|reports",
+             "object": "n2", "evidence_sentence": "逐字原文",
+             "page": 4, "paragraph": "p020", "confidence": "high|medium"}],
+  "queries": [{"q": "MATCH (m:method) RETURN m.name", "answer": ["..."]}],
+  "resolution_problems": [{"ref": "未解析的引用", "reason": "string"}],
+  "quality": {"nodes": 0, "edges": 0, "orphan_nodes": 0, "evidence_coverage": 0.0},
+  "verification": {"see": "下一节"},
+  "uncertainty": ["拿不准的实体归并 / 关系"],
+  "changes": ["归并了哪些别名"],
+  "output_contract": {"<case.json 字段>": "值或 null"}
+}
+```
+
+| 字段 | 硬规则 |
+|---|---|
+| `edges[].evidence_sentence` | 必须是逐字原文；空字符串等于无据，不许提交 |
+| `edges[].subject` / `object` | 必须能在同一句证据里找到（脚本会校验） |
+| `nodes[].aliases` | 只在确有多种写法时填写 |
+| `quality.evidence_coverage` | 有证据的边 / 总边数，`null` 比假值好 |
+
+## 逐项核验表（`verification` 里逐条给 status）
+
+| 核验项 | 怎么核 | status |
+|---|---|---|
+| 端点可解析 | 每条边两端是否都能在节点表里找到 | `pass` / `unresolved` |
+| 证据同句 | 主语与宾语是否都出现在证据句 | `pass` / `subject_missing` / `object_missing` |
+| 别名自洽 | 同一实体是否被合并成一个 id | `pass` / `split` |
+| 无孤立节点 | `orphan_nodes == 0` | `pass` / `isolated` |
+| 查询可执行 | 示例查询是否能在导出的图上跑通 | `pass` / `not_run` |
+
+## 异常处置表
+
+| 情况 | 判定依据 | 处置 | status |
+|---|---|---|---|
+| 实体名有多种写法 | 大小写/连字符/缩写差异 | 归并到主名，原写法进 `aliases` | `ok` |
+| 关系只在图/表里 | 正文未提 | 证据句用题注原文，`confidence: medium` | `partial` |
+| 扫描件无文字层 | 字符数≈0 | 走 OCR 通道；失败则列出页码 | `partial` |
+| 跨篇对齐 | 多篇材料 | 只做字面归并，不猜语义等价 | `partial` |
+
 ## 30 秒上手
 
 ```bash

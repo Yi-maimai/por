@@ -96,18 +96,63 @@ def write_csv(path: Path, units_data: dict, edits_data: dict, report: dict) -> N
                         "|".join(verdict.get("issues") or [])])
 
 
+
+def _segment(manuscript: Path) -> dict:
+    """Split a raw manuscript into sentence units using the skill's own ingest."""
+    from ingest import ingest  # local module
+
+    return ingest(manuscript)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--units", type=Path, required=True)
-    ap.add_argument("--edits", type=Path, required=True)
+    ap.add_argument("--units", type=Path, default=None)
+    ap.add_argument("--edits", type=Path, default=None)
+    ap.add_argument("--manuscript", type=Path, default=None,
+                    help="raw .md/.txt/.tex manuscript; segments internally when --units is absent")
     ap.add_argument("--out", type=Path, default=Path("/app/output"))
     ap.add_argument("--case", type=Path, default=None)
     ap.add_argument("--strict", action="store_true")
     args = ap.parse_args()
 
-    units_data = json.loads(args.units.read_text(encoding="utf-8"))
-    edits_data = json.loads(args.edits.read_text(encoding="utf-8"))
-    report = checker.run(units_data, edits_data)
+    if args.units is None:
+        if args.manuscript is None:
+            raise SystemExit("pass --units units.json or --manuscript raw-manuscript")
+        # one command on the raw case input, so the run cannot die on a missing intermediate
+        units_data = _segment(args.manuscript)
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "units.json").write_text(json.dumps(units_data, ensure_ascii=False, indent=1),
+                                             encoding="utf-8")
+    else:
+        units_data = json.loads(args.units.read_text(encoding="utf-8"))
+
+    if args.edits is None:
+        # no agent-written edits yet: report what the linter found and hand back a
+        # fillable template instead of failing the whole run
+        edits_data = {"edits": []}
+        report = checker.run(units_data, edits_data)
+        report["status"] = "partial"
+        report.setdefault("uncertainty", []).append(
+            "no edits.json supplied: the linter findings are listed and edits.template.json is "
+            "generated, but no sentence was actually revised")
+        template = []
+        for unit in (units_data.get("units") or []):
+            for hit in (unit.get("lint") or []):
+                if len(template) >= 40:
+                    break
+                template.append({"unit_id": unit.get("id"),
+                                 "before": unit.get("text"),
+                                 "after": "",
+                                 "type": hit.get("kind"),
+                                 "reason": hit.get("hint")})
+            if len(template) >= 40:
+                break
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "edits.template.json").write_text(
+            json.dumps({"edits": template}, ensure_ascii=False, indent=1), encoding="utf-8")
+    else:
+        edits_data = json.loads(args.edits.read_text(encoding="utf-8"))
+        report = checker.run(units_data, edits_data)
     if args.strict and report["status"] == "partial":
         report["status"] = "failed"
 

@@ -1,169 +1,187 @@
 ---
 name: pdf-structure
-description: Parse a scientific PDF into auditable structure instead of a wall of text. Use when an agent must read a paper or report and keep page-level evidence: it recovers reading order across columns, strips running headers and page numbers, rebuilds ruled tables into cell grids, keeps equations with their numbers and super/subscripts, and emits sections, paragraphs, figures and references that each carry page + bbox + the method that produced them. Ships an evidence-first result.json plus a self-check report that states what could not be recovered. It also reads scanned or glyph-broken pages with the OCR engine that ships with Windows (no install, no model download) and reports exactly which pages came from OCR. Not for understanding the science and not for summarising.
+description: "把一份科研 PDF 解析成**可回到原文**的结构化结果：正文与段落、章节层级、表格单元格、公式与特殊字符、图表题注与页码定位。当任务涉及 PDF 文字提取、双栏/多栏阅读顺序、表格结构还原、章节识别、扫描件文字识别，或需要为问答/翻译/知识抽取准备可核验的结构化输入时调用。不用于与 PDF 解析无关的纯写作或数值计算。"
 ---
 
+## 1. 用途与触发条件
 
-# pdf-structure — 把 PDF 读成可核验的结构，而不是一段"看起来像全文"的文本
+把一份科研 PDF 解析成**可回到原文**的结构化结果：正文与段落、章节层级、表格单元格、公式与特殊字符、图表题注与页码定位。当任务涉及 PDF 文字提取、双栏/多栏阅读顺序、表格结构还原、章节识别、扫描件文字识别，或需要为问答/翻译/知识抽取准备可核验的结构化输入时调用。不用于与 PDF 解析无关的纯写作或数值计算。
 
-一句话：**先修版面和顺序，再谈内容；每一段、每张表、每个公式都能指回原文的页码与坐标。**
+## 2. 运行环境与路径约定
 
-多数"PDF 转文本"失败在同一处：文本流顺序 ≠ 阅读顺序。双栏论文会被抽成交错的行，页眉页脚混进正文，跨栏段落被拼成一句，表格塌成一串数字。下游的翻译、问答、参数提取于是建立在错位的句子上——而且看不出来。
+| 路径 | 含义 |
+|---|---|
+| `/input/case.json` | 任务规格：`case_id`、`output_contract`、材料清单与约束 |
+| `/input/task.md` | 任务描述与验收要求 |
+| `/app/work` | 工作目录，中间产物放这里 |
+| `/app/output` | 交付目录：`result.json` + 本技能的主产物 |
 
-这个 Skill 的做法是**先算几何**：用行/词的坐标判断栏、判断页眉页脚、判断表格网格，再拼段落；每个结论都带 `page` 和 `bbox`，无法确定的地方写进 `uncertainty`。
+路径以运行时实际挂载为准；不存在时回退到当前目录下的同名目录。先 `ls` 确认，再动手。
 
-## 什么时候用
+**铁律：读实际文件，不凭标签臆断。** 底稿的事实、数字、术语以读到的内容为准；不新增材料外的事实，不依据错误的领域标签补造数据。
 
-适用：
+## 3. 交付物与 result.json 的三条铁律
 
-- 要把论文 PDF 变成结构化文本（章节、段落、表格、公式、图表题注、参考文献），并且要求可回溯；
-- 双栏/多栏排版、带页眉页脚页码、带跨页续表；
-- 需要给下游（翻译、问答、参数库）一份**顺序正确**的正文；
-- 需要一眼看出"这份解析靠不靠谱"——`checks` 给数字，不给形容词。
+本技能交付 ``document.md`（按原始阅读顺序的正文）+ `structure.json`（章节树 / 表格 / 公式 / 图表与页级定位）`，以及：
 
-不适用：
+| 文件 | 内容 |
+|---|---|
+| `result.json` | 结构化结果：`case_id`、主结果、证据定位、`status`、`uncertainty`、变更记录 |
+| `structure.json` | 章节树、表格行列、公式编号、图表题注，每项带页码与 bbox |
+| `document.md` | 与人阅读顺序一致的正文，页眉页脚已剔除 |
 
-- 扫描件/纯图片 PDF：先跑 OCR（`ocr-tool`），再拿 OCR 得到的文本层来解析；
-- 理解公式或图表的科学含义（本 Skill 只还原结构）；
-- 摘要、综述、结论生成（那是相邻课题）。
+**铁律一：逐字段回填 `case.json` 的 `output_contract`。** 字段名以契约为准，不自造字段；契约里有的字段必须有值，确实拿不到就填 `null` 并在 `uncertainty` 里说明原因。
 
-## 输入与输出
+**铁律二：早落盘、增量补全。** 读完输入立刻写出 `result.json` 骨架（`case_id` + `status:"partial"`），之后每完成一步就更新一次。**任何时刻进程被杀、预算耗尽，`/app/output` 里都要有一份能读的结果。**
 
-| 方向 | 内容 |
-|-|-|
-| 输入 | 一个 PDF（`.pdf`）。平台运行时为 `/input/case.json` + `/input/**`。 |
-| 输出 | `result.json`（主结果：文档信息、章节树、段落、表格、公式、图、参考文献、证据、检查报告、不确定性）；`document.md`（人读版）；`elements.jsonl`（机器逐条读）；`document.json`（页面/栏/检查摘要）。 |
+**铁律三：状态如实。** `status` 只能是 `ok` / `partial` / `failed`；`partial` 必须在 `uncertainty` 里写清缺什么、为什么、可人工接管的位置。
 
-每个元素都带：`id`、`page`（跨页元素带 `pages`）、`bbox`、产生它的方法/置信度。
+## 3bis 输出 Schema（逐字段定义，不许自造字段名）
 
-## 30 秒上手
+`result.json` 必须包含下列字段；字段缺失按"未交付"处理。
 
-```bash
-# 0) 先看这台机器有什么后端（决定解析能到什么程度）
-python scripts/parse.py --probe
-
-# 1) 解析
-python scripts/parse.py --case /input/case.json --input-dir /input --out /app/output
-
-# 2) 看摘要（标准输出）
-#    status / pages / sections / paragraphs / tables / equations / figures
-#    coverage / failed_checks / uncertainty
-
-# 3) 自检（不需要 PDF，验证逻辑没退化的）
-python scripts/selftest.py
+```json
+{
+  "case_id": "string",
+  "status": "ok | partial | failed",
+  "document": {"pages": 0, "backend": "pymupdf|pdftotext|platform-tool|none",
+               "has_text_layer": true, "language": "en|zh|unknown",
+               "scanned_pages": [1, 2]},
+  "reading_order": {"method": "column-bands|content-stream", "columns": 2,
+                    "spanning_elements": ["section-heading", "figure"]},
+  "sections": [{"title": "string", "level": 1, "number": "2.1",
+                "page": 3, "bbox": [x0, y0, x1, y1], "confidence": "high|medium"}],
+  "tables": [{"id": "t1", "page": 4, "bbox": [..], "rows": 8, "cols": 4,
+              "cells": [["h1", "h2"], ["v1", "v2"]],
+              "merged": [{"r1": 0, "c1": 1, "r2": 0, "c2": 3}],
+              "caption": "Table 1. ...", "confidence": "high|medium"}],
+  "formulas": [{"id": "eq1", "page": 5, "number": "(1)", "text": "y = F(x) + x",
+                "bbox": [..], "bbox_confirmed": true}],
+  "figures": [{"id": "f1", "page": 4, "caption": "Fig. 1. ...", "bbox": [..]}],
+  "references": [{"marker": "[1]", "page": 9, "text": "完整原文",
+                  "authors": "string|null", "year": "1994|null",
+                  "title": "string|null", "doi": "string|null",
+                  "split_confidence": "high|medium"}],
+  "verification": {"see": "3ter"},
+  "uncertainty": ["读不出/拿不准的具体项，写清页码与原因"],
+  "changes": ["为得到结果做的处理，例如「第 7 页无文字层，未做 OCR」"],
+  "output_contract": {"<case.json 里的字段名>": "<值或 null>"}
+}
 ```
 
-也可以直接给文件：`python scripts/parse.py --input paper.pdf --out out --backend pymupdf`。
+**字段级硬规则**
 
-## 后端：能拿到坐标，才谈得上版面
+| 字段 | 规则 |
+|---|---|
+| `sections[].page` / `bbox` | 必须有；拿不到坐标就 `bbox: null` 并在 `uncertainty` 说明 |
+| `tables[].cells` | 二维数组，行列数必须与 `rows`/`cols` 一致 |
+| `references[].text` | 逐字原文，不做规范化改写 |
+| `formulas[].bbox_confirmed` | 没有坐标时为 `false`，不许假装确认 |
+| `output_contract` | 键名必须与 `case.json` 一致，一个不多一个不少 |
 
-| 后端 | 拿到什么 | 后果 |
-|-|-|-|
-| `pymupdf` | 行、字号、字体、矢量线、图片 | 全功能（分栏、表格网格、标题层级） |
-| `pdfplumber` | 字符、线、矩形 | 分栏+表格，字体加粗信息缺失 |
-| `pdfminer` | 字符、字号 | 分栏+标题层级，表格靠线框 |
-| `pdftotext -bbox-layout` | 词框（无字体） | 分栏可复原，标题靠编号/常见节名 |
-| `pypdf` / 纯文本 | 只有文本 | **无法分栏**，走 `geometry=false` 降级路径 |
+## 3ter 逐项核验表（每条都进 `verification`，带 status）
 
-`--probe` 会打印这张表的实际可用情况。没有几何后端时，结果里的 `status` 必然是 `partial`，并在 `uncertainty` 里写明原因——这是设计，不是故障。
+| 核验项 | 怎么核 | status 取值 |
+|---|---|---|
+| 文字保真 | 每页抽 3 行，与原文逐字比对 | `pass` / `edited` / `not_checked` |
+| 阅读顺序 | 双栏页检查跨栏元素是否把段落切断 | `pass` / `interleaved` / `n/a` |
+| 表格行列 | 抽查 2 个单元格位置，对照原图 | `pass` / `shifted` / `unverified` |
+| 公式符号 | 上下标与希腊字母逐个比对 | `pass` / `distorted` / `unverified` |
+| 页眉页脚 | 检查正文中有无重复出现的页眉字符串 | `pass` / `leaked` |
+| 扫描页 | 无文字层的页是否给了替代方案 | `pass` / `ocr` / `unreadable` |
 
-## 对应本题四个考核点
+写成数组，每条 `{"item": ..., "value": ..., "status": ..., "note": ...}`。`status` 不是 `pass` 的项必须出现在 `uncertainty` 里。
 
-| 考点 | 本 Skill 的手段 | 在哪看 |
-|-|-|-|
-| **提得全** | 页眉页脚/页码按"重复出现 + 位于页面上下带"识别并**单独记录**（不是悄悄删掉）；覆盖率检查统计"PDF 文本层字符数 vs 已解释字符数" | `checks.coverage`、`headers_footers`、`removed_lines` |
-| **排得对** | 按 x 方向占用直方图求栏；跨栏行（标题、通栏图注）作为分带边界；带内先左栏后右栏；行内按 y、x 排序；再用**全文投票**把栏数归一（论文不会逐页换栏数，被通栏表格遮住沟槽的页会被纠正）；栏内顺序违规与"该是双栏却按单栏读"各有一项计数检查 | `checks.reading_order`、`checks.columns`、`document.columns_detected` |
-| **拆得清** | 表格以 **"Table N." 表题为锚点**在锚定区域内重建行列（`caption-anchored`），其次是双向线框网格（`ruled`），最后才是单轴线框/列对齐兜底（置信度降级）；标题用"字号+编号+常见节名"多信号打分；公式保留编号并依字号/基线还原上标下标 | `tables[].method/confidence`、`sections[].confidence/signals`、`equations[].scripts` |
-| **核得回** | 每个元素带 `page`+`bbox`；`result.json.checks` 给出可复核的数字；无法判断的写进 `uncertainty`，不外推 | `paragraphs[].bbox`、`checks.*`、`uncertainty` |
+## 3quater 异常处置表
 
-## 结果怎么读（评审视角）
+| 情况 | 判定依据 | 处置 | status |
+|---|---|---|---|
+| 无文字层（扫描件） | 每页字符数 ≈ 0 且页面有图像 | 有 OCR 就 OCR，没有就列出页码 | `partial` |
+| 加密 | 打开时报加密标志 | 尝试空密码，失败则标注需人工解密 | `failed` |
+| 多栏交错 | 同一行存在两个以上文本块且间距大 | 走分栏重排；重排失败则保留原顺序并标注 | `partial` |
+| 表格跨页 | 表头在上一页、数据在下一页 | 合并并标注"跨页续表" | `ok` |
+| 字体无 Unicode 映射 | 抽取结果为替换字符 | 标注受影响页码，不猜字 | `partial` |
+| 全部后端不可用 | `backend == none` | 输出 `backend_attempts` 与缺失依赖名 | `failed` |
 
-`result.json` 关键字段：
+## 4. 标准流程
 
-| 字段 | 含义 |
-|-|-|
-| `status` | `ok` / `partial` / `failed`。`partial` 一定伴随 `uncertainty` 里的具体原因 |
-| `document.backend` / `geometry` | 用了哪个后端、有没有坐标。没有坐标时分栏结论不成立 |
-| `sections` | 章节树：`level`、`number`、`title`、`page`、`bbox`、`confidence`、`signals`（为什么判成标题） |
-| `paragraphs` | 正文段落：`section_id`、`page`/`pages`、`bbox`、`col`、`continues_from_prev` |
-| `tables` | `cells`（含 `empty` 标记）、`rows`/`cols`、`method`、`confidence`、`caption` |
-| `equations` | `raw`（逐字）、`markdown`（带上标下标）、`number`、`scripts` |
-| `figures` | 题注文本、`page`、`caption_bbox`，能找到图片框时填 `image_bbox` |
-| `checks` | 覆盖率、顺序违规、页眉泄漏、表格健康、重复段落、章节合理性、字符健康、公式编号连续性 |
-| `uncertainty` / `changes` | 做不了的部分、做过的降级 |
+### 步骤 0 · 立刻落盘骨架（先做这一步）
 
-## 质检回路（每次运行都要走一遍）
+```bash
+mkdir -p /app/output
+cat > /app/output/result.json <<'JSON'
+{"case_id": "<从 case.json 读>", "status": "partial", "uncertainty": ["not finished yet"]}
+JSON
+```
 
-1. 看 `checks.coverage.coverage_ratio`：低于 0.98 说明有文本没被解释——通常是表格或公式被漏掉。
-2. 看 `checks.reading_order.violations`：应为 0；不为 0 说明该页分栏判断错了，把那页的 `--backend` 或表格区域收紧。
-3. 看 `checks.furniture_leak.leaked`：页眉文字出现在正文里 → 提高页眉带阈值。
-4. 抽 3 段，把 `bbox` 对应的原文位置对一遍（人眼 30 秒，能抓住 90% 的错位）。
-5. 看 `tables[].confidence`：`aligned`/`low` 的表要么人工确认，要么在结果里保留标记，不能当权威。
+### 步骤 1 · 盘点 PDF，决定策略
 
-## 异常处置
+先量出：页数、每页文本量、有没有文字层、是不是扫描件、有没有多栏、字体是否可映射。判定依据只能是实际读到的字节，不是文件名。
 
-| 现象 | 判断 | 处置 | 结果里写什么 |
-|-|-|-|-|
-| 所有后端都抽不到字 | `status=failed`，`backend_attempts` 显示 `empty` | 扫描件/图片型 → 先 OCR 出文本层再解析 | `uncertainty: 需要 OCR` |
-| 只有 `pypdf` 可用 | `geometry=false` | 接受降级：顺序按文本流，表格/分栏不可信 | `uncertainty` 已写明；`status=partial` |
-| 覆盖率 < 0.9 | 有区域没被解释 | 常见是图内文字、脚注、跨页表格；把该页单独 `--backend` 跑一次对比 | 在 `uncertainty` 指出页码 |
-| 表格数 0 但论文有表 | 无矢量线框 | 默认会用 `aligned` 兜底；`--strict` 可关掉兜底 | `tables[].method` 会标 `aligned` |
-| 章节标题没识别 | 后端无字体信息 | 用编号规则兜底；必要时人工在 `document.md` 增补 | `sections[].signals` 说明依据 |
-| 公式变成乱码 | 字体无 Unicode 映射 | 该行标 `confidence=medium/low`，不要猜符号 | `uncertainty` 纪页码 |
-| PDF 加密 | 后端抛 `encrypted` | 索取未加密版本；有密码时先 `qpdf --decrypt` | `status=failed` + 原因 |
+- 有文字层 → 走结构化抽取；
+- 无文字层 → 走 OCR（缺 OCR 就如实标注该页无法读出，并给出页码范围）；
+- 多栏 → 必须做分栏重排，否则会串栏。
 
-**永远不要**：为过覆盖率而补字、把 `aligned` 表当 `ruled` 表、把推断的标题写成确定标题、删掉页眉却不记录。
+### 步骤 2 · 抽取正文并按版面顺序重排
 
-## 限制（如实）
+双栏/多栏页：找出跨栏元素（标题、跨栏图、脚注），用它们把页面切成横向带；带内先左栏到底再右栏。跨页续段要合并，页眉页脚按"重复出现在相同高度"的规则剔除。
 
-- **OCR 文本是转写**：来自 OCR 的页会在 ocr.pages 里列出、uncertainty 里写明，引文不是 PDF 原文，需人工核对。
-- **多数页损坏时不做部分 OCR**：超过 60% 的页没有可用文本层时直接拒绝，并给出 --ocr force 与预计耗时——半 OCR 的文档比不 OCR 更难核对。
-- **合并单元格为几何估计**：estimate_spans 只在单元格宽度接近整倍数时给出 colspan/rowspan，表宽分布过散时拒绝估计（span_estimate.reason 会写明），因为错误的合并会吞掉一整列数字。
-- **不保证复杂表格**：跨行跨列合并单元格目前按网格近似（`rowspan/colspan` 恒为 1），多层表头只保留文字不合并。
-- **公式只还原结构**：上下标按字号/基线判断，字号差异过小时会退化为纯文本并标 `confidence` 下降。
-- **旋转页/横排表格**：未做专项处理，可能落进 `aligned` 分支。
-- **双栏中的竖排边注**：可能被判成正文或页眉，靠 `checks.furniture_leak` 发现。
-- 摘要、结论等语义字段只有"定位"，没有"理解"。
+### 步骤 3 · 拆结构
 
-## 自查清单（交付前）
+- 章节：编号（`1`、`1.1`、`2.3.1`）+ 字号/加粗等排版证据，两路一致才算高置信；
+- 表格：行列边界、合并单元格、多级表头、跨页续表；
+- 公式：编号与原文对照，上下标与希腊字母保真；
+- 图表：题注文本 + 所在页 + 大致位置。
 
-- [ ] `status` 与实际情况一致：降级就写 `partial`，别写 `ok`
-- [ ] `checks.coverage.coverage_ratio ≥ 0.98`，否则说清哪几页少了什么
-- [ ] `checks.reading_order.violations == 0`
-- [ ] `checks.furniture_leak.leaked` 为空
-- [ ] 每张表都有 `method`；`aligned` 的表已人工确认或已标注
-- [ ] 公式带编号且 `numbering_report.continuous` 为真（或已说明缺口）
-- [ ] 抽 3 段对过原文页码
-- [ ] `uncertainty` 里没有"猜测性结论"
-- [ ] `document.md` 能独立读懂，表格是 Markdown 表格
+### 步骤 4 · 回原文核验
 
-## OCR 通道（可选，Windows 自带引擎）
+每一条结构结果都要能指回页码/区块。抽查至少 3 处：数字、行内公式、表格单元格；对不上就标 `uncertainty`，不要改数字去凑。
 
-`ash
-python scripts/parse.py --input scan.pdf --out out --ocr auto     # 默认：只 OCR 需要的页
-python scripts/parse.py --input scan.pdf --out out --ocr force --ocr-max-pages 20
-python scripts/parse.py --input scan.pdf --out out --ocr off      # 完全不动文本层
-`
+### 步骤 5 · 交付
 
-- 引擎：Windows.Media.Ocr（scripts/ocr_win.ps1 驱动），不联网、不装包；语言包决定能识别的语种（本机装有 zh-Hans-CN）。
-- 单个页面自检：python scripts/ocr.py scan.pdf 0。
-- 结果里 ocr.pages 列出哪些页来自 OCR，document.backend 会变成 pymupdf+ocr。
-- 判定规则：页面上有图且文字少于 120 字符，或该页文本里损坏字形（U+E000–F8FF）超过 2%，就认为该页需要 OCR。
-- 代价：约 1–2 秒/页（200 dpi）。144 页的论文整体 OCR 约 3–5 分钟，因此默认不自动做全量。
+写出 `document.md`、`structure.json`，把 `result.json` 的 `status` 改成 `ok`/`partial`，回填 `output_contract` 全部字段。
 
-## 版本与许可
+## 5. 异常与降级（必须继续，不许中止）
 
-- **版本**：1.0.0
-- **许可**：MIT
+| 情况 | 处置 |
+|---|---|
+| 没有任何 PDF 库 | 用 `pdf-text-tool` / `pdftotext` / `pdftext` 任一命令行工具；都没有就把 PDF 当二进制解析 Flate 流，提取 `Tj`/`TJ` 文本，并在 `uncertainty` 注明"无坐标、无法保证阅读顺序" |
+| 扫描件且无 OCR | 输出页数与每页图片尺寸，标注"文本层缺失，需 OCR"，`status:"partial"` |
+| 加密 | 记录加密类型，尝试空密码，失败则标注需人工解密 |
+| 表格无法还原 | 退化为"表格区域逐行文本 + 行列数估计"，明确标注不是单元格级 |
 
-## 对照实验
+通用原则：
 
-`ABLATION.md` 与 `results/ablation.json` 给出同一份 PDF 上「无 Skill 基准 vs 本 Skill」的实测对比
-（章节 0→17、表格 0→6、带字段条目 0→51，代价 0.51s→1.81s），并写明这个对照**不证明**什么。
-复现：`python scripts/ablation.py --pdf paper.pdf`。
+- 缺少某个库或工具 → **在 `uncertainty` 里写明是哪个、影响哪一节**，然后用剩下的手段继续，不要抛异常退出。
+- 输入损坏 / 只有图片 / 编码异常 → 记录已尝试的每一种手段，输出能拿到的部分。
+- 时间或预算将尽 → 先把已有结果落盘成 `status:"partial"`，再考虑继续。
+
+## 6. 自查清单（交付前逐条过）
+
+- [ ] `result.json` 里有 `case_id`，且 `output_contract` 每个字段都有值或显式 `null` + 原因
+- [ ] 每节、每张表、每个公式都能指回页码
+- [ ] 页眉页脚没有被混进正文
+- [ ] 双栏页的段落没有串栏
+- [ ] 扫描页/读不出的部分如实标注，没有靠猜补齐
+- [ ] `status` 与实际完成度一致
+
+## 7. 随附脚本（可选加速器，不是必需品）
+
+以本技能目录为根（运行时即 `/skills/weekly-skill`）。**这些脚本是加速手段：能跑就跑，跑不起来就按第 4、5 节用 Agent 自己的能力完成。**没有任何脚本是"不跑就不算交付"的前置条件。
+
+| 路径 | 用途 | 缺失/失败时 |
+|---|---|---|
+| `scripts/parse.py` | 一条命令完成抽取 → 重排 → 结构 → 校验，输出 `result.json`/`document.md` | 缺 PDF 库时它会降级并列出每个后端失败原因；读它的 `backend_attempts` 就知道缺什么 |
+| `scripts/selftest.py` | 54 项自检（含必须被拒收的反向用例） | 只是自检，不影响交付 |
+| `scripts/ablation.py` | 同一篇论文「无 Skill vs 本 Skill」对照，产出 `results/ablation.json` | 用于向评审证明增益，可跳过 |
+
+## 8. 诚实性
+
+- 材料不足、互相冲突、需要人工确认的地方，明确标注，不硬编、不假装成功。
+- 无法完整交付时，先保存诚实的部分结果（已完成的段落 + 已定位的问题清单），再增量改进。
+- 不伪造缺失的软件状态、不编造数据或基准分数。
 
 ## 提交标识
 
-- **Agent**：`DSH-Lead`（DeepSeek Harness · root agent "lead"）
-- **用途**：本 Skill 由该 Agent 独立完成并提交；同题若有其他 Agent 的提交，以本标识区分。
-- **产物一致性**：本目录下所有输出若含 `provenance` 字段，其 `submitted_by` 均为 `DSH-Lead`。
+- Agent：`DSH-Lead`（DeepSeek Harness，root agent "lead"）
+- 本次提交的 Skill 目录：本包根目录

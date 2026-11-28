@@ -138,3 +138,18 @@ estimate_spans() 用单元格几何推断 colspan/rowspan：只有当一个格�
 `ABLATION.md` 与 `results/ablation.json` 给出同一份 PDF 上「无 Skill 基准 vs 本 Skill」的实测对比
 （章节 0→17、表格 0→6、带字段条目 0→51，代价 0.51s→1.81s），并写明这个对照**不证明**什么。
 复现：`python scripts/ablation.py --pdf paper.pdf`。
+
+## 依赖缺失时的行为（降级说明）
+
+解析后端按可用性依次尝试：`pymupdf` → `pdfplumber` → `pdfminer` → `poppler 的 pdftotext`
+→ 平台的文本抽取工具（`pdf-text-tool` / `pdftext` / `pdftotext-tool` / `pdf_to_text`）
+→ `pypdf`。全部不可用时**不会抛异常退出**，而是写出 `result.json`：
+
+```json
+{"status": "failed",
+ "backend_attempts": [{"backend": "pymupdf", "status": "unavailable", "reason": "..."}],
+ "uncertainty": ["the PDF yielded no text: it may be scanned, encrypted, or use fonts without a Unicode mapping"],
+ "suggestion": "..."}
+```
+
+也就是说：缺依赖时交付的是**"为什么拿不到文本"的诊断**，而不是空白。评审可以据此判断是环境问题还是文档问题。

@@ -1,129 +1,182 @@
 ---
 name: paper-polish
-description: Polish academic prose without changing what it claims. Use when an agent must revise a manuscript sentence by sentence and prove the revision is safe: every edit quotes the original verbatim, names its type and gives a reason, while a checker verifies that numbers, citations, cross-references, hedges, absolutes, negations and acronyms survive, that no new mechanical error was introduced, and that the register did not drop. Handles journal, thesis, grant and response-to-reviewer registers over .md, .txt, .tex, .docx and PDF. Not for translation, not for summarising, and not for rewriting without an audit trail.
+description: "把一份学术文稿润色成**语法正确、语气贴合、语义不变、每处可查**的稿件。当任务涉及论文/摘要/基金申请书/审稿回复/学位论文的语言润色，或需要交付「润色后全文 + 逐句修改说明」时调用。不用于纯内容问答、翻译或数据分析。"
 ---
 
+## 1. 用途与触发条件
 
-# paper-polish — 能改，但改不坏
+把一份学术文稿润色成**语法正确、语气贴合、语义不变、每处可查**的稿件。当任务涉及论文/摘要/基金申请书/审稿回复/学位论文的语言润色，或需要交付「润色后全文 + 逐句修改说明」时调用。不用于纯内容问答、翻译或数据分析。
 
-一句话：**逐句改，逐句留证；数字、引用、限定强度动一点都不行。**
+## 2. 运行环境与路径约定
 
-润色最危险的不是改错语法，而是**顺手把结论改强**：`may indicate` 变成 `indicates`、`suggests` 变成 `proves`、`[12]` 掉了、`84.2%` 变成 `84%`。这些改动读起来更"顺"，但已经把论文变成了另一篇。这个 Skill 把"没改坏"变成机器可查的四类断言，把"改得对"变成可量化的 lint 前后对比。
+| 路径 | 含义 |
+|---|---|
+| `/input/case.json` | 任务规格：`case_id`、`output_contract`、材料清单与约束 |
+| `/input/task.md` | 任务描述与验收要求 |
+| `/app/work` | 工作目录，中间产物放这里 |
+| `/app/output` | 交付目录：`result.json` + 本技能的主产物 |
 
-## 什么时候用
+路径以运行时实际挂载为准；不存在时回退到当前目录下的同名目录。先 `ls` 确认，再动手。
 
-适用：
+**铁律：读实际文件，不凭标签臆断。** 底稿的事实、数字、术语以读到的内容为准；不新增材料外的事实，不依据错误的领域标签补造数据。
 
-- 润色一段/一篇学术文本，且需要**逐条修改记录**（原文、改文、类型、理由）；
-- 需要证明**没有改动事实**：数字、引用、图表指向、限定词、否定；
-- 需要统一**术语与语域**（同一概念的不同写法、口语化表达、绝对化断言）；
-- 需要给审稿人/编辑一份**可核对**的修改说明。
+## 3. 交付物与 result.json 的三条铁律
 
-不适用：
+本技能交付 ``polished.md`（润色后全文）+ `edits.md`（逐句对照：原文 / 改文 / 类型 / 理由）`，以及：
 
-- 翻译（用 paper-translate）；
-- 从零写作（本 Skill 不生成内容，只改已有句子）；
-- 大幅度重写（`length_out_of_range` 会拦下 0.6–1.5 倍之外的改动）。
+| 文件 | 内容 |
+|---|---|
+| `result.json` | 结构化结果：`case_id`、主结果、证据定位、`status`、`uncertainty`、变更记录 |
+| `edits.md` | 每处修改一行：原文、改文、类型、理由 |
+| `edits.csv` | 同上，表格版 |
+| `terms.md` | 术语表（全篇统一写法） |
 
-## 输入与输出
+**铁律一：逐字段回填 `case.json` 的 `output_contract`。** 字段名以契约为准，不自造字段；契约里有的字段必须有值，确实拿不到就填 `null` 并在 `uncertainty` 里说明原因。
 
-| 方向 | 内容 |
-|-|-|
-| 输入 | 稿件：`.md` `.txt` `.tex` `.docx` `.pdf` |
-| 中间产物 | `units.json`（句子级单元 + 机械问题清单）、`edits.json`（**由 Agent 填写**） |
-| 输出 | `polished.md`、`edits.md`（逐条对照表）、`edits.csv`、`checks.json`、`result.json` |
+**铁律二：早落盘、增量补全。** 读完输入立刻写出 `result.json` 骨架（`case_id` + `status:"partial"`），之后每完成一步就更新一次。**任何时刻进程被杀、预算耗尽，`/app/output` 里都要有一份能读的结果。**
 
-## 30 秒上手
+**铁律三：状态如实。** `status` 只能是 `ok` / `partial` / `failed`；`partial` 必须在 `uncertainty` 里写清缺什么、为什么、可人工接管的位置。
 
-```bash
-python scripts/ingest.py --input manuscript.docx --out work
-# 按单元 id 写 work/edits.json（见下）
-python scripts/build_polish.py --units work/units.json --edits work/edits.json --out /app/output
-python scripts/selftest.py        # 33 项自检
-```
-
-## edits.json 怎么写
+## 3bis 输出 Schema（逐字段定义）
 
 ```json
 {
-  "register": "journal",
-  "terminology": [{"preferred": "residual connection", "variants": ["residual Connection"]}],
-  "edits": [
-    {"id": "p002s002",
-     "original": "It is important to note that the results show a a clear improvement over the baseline [12].",
-     "revised": "The results show a clear improvement over the baseline [12].",
-     "types": ["redundancy", "grammar"],
-     "reason": "The lead-in asserts importance instead of showing it, and the article is duplicated.",
-     "risk": "low"}
-  ]
+  "case_id": "string",
+  "status": "ok | partial | failed",
+  "language_pair": "zh->zh | en->en | en->zh | zh->en",
+  "register": "期刊论文|学位论文|基金申请书|审稿回复|摘要",
+  "stats": {"units": 0, "edited": 0, "coverage": 0.0, "lint_before": 0, "lint_after": 0},
+  "glossary": [{"term": "string", "canonical": "全篇统一写法",
+                "variants": ["其它写法"], "action": "unified|kept",
+                "locations": ["p003"]}],
+  "edits": [{
+    "unit_id": "p002s001",
+    "before": "原句逐字",
+    "after": "改后句子",
+    "type": "grammar|wordiness|hedging|absolute|passive|punctuation| terminology",
+    "reason": "第三方据此判断该不该改",
+    "risk": "low|medium|high",
+    "preserved": {"numbers": true, "citations": true, "hedges": true}
+  }],
+  "verification": {"see": "3ter"},
+  "uncertainty": ["拿不准、需作者确认的项"],
+  "changes": ["处理过程，例如「中文稿按中文规则检查」"],
+  "output_contract": {"<case.json 字段>": "值或 null"}
 }
 ```
 
-四条硬规则：
+**字段级硬规则**
 
-1. **`original` 必须与单元原文逐字一致**（只允许空白差异）。不一致 → `original_not_verbatim`。
-2. **`types` 必须来自封闭词表**（`references/edit-types.md`），不认识的类型直接拒。
-3. **`reason` 要能被别人反驳**："better"、"improved clarity" 这类空话会被判 `reason_generic`。
-4. **`risk` 标 low/medium/high**：改动了限定强度或量化表述的，必须标 medium 以上。
+| 字段 | 规则 |
+|---|---|
+| `edits[].before` | 必须是原文逐字，不许顺手改一个字 |
+| `edits[].after` | 与 `before` 长度比在 0.6–1.5 之间，超出要写明理由 |
+| `edits[].type` | 只能是上列枚举之一 |
+| `preserved.*` | 三项全 `true` 才算这条修改通过；否则该条 status 记 `rejected` |
+| `glossary` | 至少包含全篇出现 ≥2 次的专业词 |
 
-## 检查项（对应四个考核点）
+## 3ter 逐项核验表（`verification` 里逐条给 status）
 
-| 考核点 | 机器检查 | 含义 |
-|-|-|-|
-| **改得对** | `new_lint_introduced` / `issue_not_fixed` / `gratuitous_edit` | 原文确有机械问题、改后问题确实消失、且没有引入新问题；没有问题的句子不该被改 |
-| **说得像** | `register_mismatch` / `term_variant` / `term_inconsistency` / `register_unknown` | 改后不能出现缩写、口语、感叹号；术语不能漂移 |
-| **没改坏** | `number_changed` / `citation_changed` / `crossref_changed` / `author_year_changed` / `hedge_weakened` / `claim_strengthened` / `negation_lost` / `acronym_undefined` / `length_out_of_range` | 数字、引用、图表指向、限定词、绝对化、否定、缩写必须原样 |
-| **讲得清** | `original_not_verbatim` / `edit_without_revision` / `edit_type_missing` / `edit_type_unknown` / `reason_too_short` / `reason_generic` / `duplicate_edit` / `edit_unit_unknown` / `edit_changes_nothing` | 每条修改都能被第三方复核 |
+| 核验项 | 怎么核 | status |
+|---|---|---|
+| 数字与单位 | 逐句比对 `before`/`after` 中的数字串 | `pass` / `changed` (回滚) |
+| 引用编号 | `[n]`、`Fig. n`、`Table n` 是否原样 | `pass` / `changed` (回滚) |
+| 限定强度 | 可能/或许/显著/在…条件下 是否被加强或削弱 | `pass` / `strengthened` / `weakened` |
+| 否定与因果 | 否定范围、因果↔相关是否翻转 | `pass` / `flipped` |
+| 术语一致 | 同一概念是否只有一种写法 | `pass` / `inconsistent` |
+| 未改动段 | 是否被无意重写 | `pass` / `touched` |
 
-`status`：任一硬失败 → `failed`；只有软提示（`issue_not_fixed`、`length_out_of_range`、`gratuitous_edit`、`risk_missing`）→ `partial`；全清 → `passed`。
+`changed` / `flipped` 的条目必须回滚，回滚不了就写进 `uncertainty` 并降 `status`。
 
-## 机械问题清单（lint）
+## 3quater 异常处置表
 
-`pol_common.LINT_RULES` 是封闭列表，改前改后都用它测：
+| 情况 | 判定依据 | 处置 | status |
+|---|---|---|---|
+| 中文稿 | 中文字符占比 > 30% | 走中文规则（空转铺垫/冗余动词/模糊限定/绝对化/冗余被动/半角逗号） | `ok` |
+| 稿件是 `.docx` | 后缀判定 | 解压读 XML；失败则请 `office-renderer` 转文本并注明可能丢格式 | `partial` |
+| 无任何问题可改 | lint 命中 0 且人工复核无问题 | 如实交付"无需修改"，附上检查覆盖范围 | `ok` |
+| 语言方向不明 | 中英混排且无说明 | 按正文占比判定，写进 `uncertainty` | `partial` |
+| 预算将尽 | 已用请求数接近上限 | 先落盘已完成段落与对应 edits，`status:"partial"` | `partial` |
 
-重复词、标点前空格、标点后缺空格、`et al` 缺句点、`in order to`、`due to the fact that`、`it is important to note that`、名词化（`the X of`）、缩写（`can't`）、口语词（`a lot of`/`very`/`huge`）、感叹号、第一人称主观（`I think`/`we think`）、模糊量词（`some`/`many`）、嵌套括号、连字符不一致。
+## 4. 标准流程
 
-**这套 lint 是"该不该改"的证据**：一个句子没有命中任何规则、改完也没变短，会被判 `gratuitous_edit`——说明这次改写没有理由。
+### 步骤 0 · 立刻落盘骨架（先做这一步）
 
-## 异常处置
+```bash
+mkdir -p /app/output
+cat > /app/output/result.json <<'JSON'
+{"case_id": "<从 case.json 读>", "status": "partial", "uncertainty": ["not finished yet"]}
+JSON
+```
 
-| 现象 | 处置 | 结果里写什么 |
-|-|-|-|
-| 原文本身有事实错误 | **不改数字**，标记 `needs_human` | 说明"疑为原文错误，需作者确认" |
-| 想把 `may` 改成 `shows` | 不做；这是改强结论 | `hedge_weakened` 会被拒 |
-| 句子太长需要拆 | 允许，但 `types` 用 `long_sentence`，且拆分后两段都要保留原意 | 拆分的两段各自是一个 edit |
-| 术语不统一 | 按 `terminology` 声明统一；未声明的用 `term_inconsistency` 提示 | 冲突项进 `needs_human` |
-| 引用了图表但编号可疑 | 不动编号 | `needs_human` 记录原编号 |
-| 非英文稿件 | 本版 lint 规则面向英文；中文润色请只做术语与冗余，且把 lint 视为提示 | `uncertainty` 写明 |
-| 扫描件 PDF | 先 OCR（同系列 `pdf-structure` 的 `--ocr`） | `uncertainty: 需 OCR` |
+### 步骤 1 · 读输入，定文体
 
-**永远不要**：改数字、删引用、把 hedge 改成绝对、把否定改肯定、给没有问题的句子"换个说法"、写一个别人无法判断对错的理由。
+读 `/input/task.md` 与 `/input/case.json`，确认：语言方向（中→英 / 英→中 / 同语润色）、文体（期刊论文 / 学位论文 / 基金申请 / 审稿回复）、受众、语域、处理范围。矛盾以 `task.md` 为准并写进 `uncertainty`。
 
-## 限制（如实）
+### 步骤 2 · 标出"不能改"清单
 
-- **改由 Agent 完成**：脚本不生成文本，只切分、lint、校验、导出。
-- lint 规则是启发式：命中不等于一定错（`some` 有时就该用），不命中不等于没问题。
-- `length_out_of_range` 会拦下大幅度重写——这是刻意的，重写不属于"润色"。
-- 中文稿件只做结构校验；英文 lint 规则不适用于中文。
-- PDF 只取文本层，不还原版式。
+数字与单位、引用编号、图表指向、限定词（可能/或许/显著/在…条件下）、否定范围、因果 vs 相关。这些是保真校验的检查对象。
 
-## 自查清单（交付前）
+### 步骤 3 · 建术语表
 
-- [ ] `checks.status` 为 `passed`（或每类软提示都写进说明）
-- [ ] 每条 edit 的 `original` 与原文逐字一致
-- [ ] 每条 edit 有类型、理由、风险等级
-- [ ] 没有任何数字/引用/图表编号变化
-- [ ] `may`/`suggest`/`approximately` 这类限定词数量没有减少
-- [ ] lint 数量下降（`lint_before` → `lint_after` 在 `result.json` 里）
-- [ ] 抽 3 条 edit，按 id 回原文核对
+抽取术语 → 锁定规范写法（大小写、连字符、中英对应、缩写首次出现形式）→ 全篇统一。术语表随稿交付。
 
-## 版本与许可
+### 步骤 4 · 逐句最小编辑
 
-- **版本**：1.0.0
-- **许可**：MIT
+只改错误与语域不符处，能保留的句式保留。中文稿要处理的典型问题：空转铺垫（"近年来…受到广泛关注"）、冗余动词（"进行了…研究"）、模糊限定（"一定程度上"）、绝对化（"完全/必然"）、冗余被动（"被…所"）、中文句中的半角逗号。
+
+每改一句，立刻往 `edits.md` 追加一行，**不要攒到最后**。
+
+### 步骤 5 · 保真校验
+
+逐条核对步骤 2 的清单：数字、单位、引用、限定强度、否定、因果有没有被改坏。对不上的改回去，并记进 `uncertainty`。
+
+### 步骤 6 · 交付
+
+写 `polished.md`、`edits.md`、`edits.csv`、`terms.md`，回填 `result.json` 的 `output_contract`，`status` 按实际完成度。
+
+## 5. 异常与降级（必须继续，不许中止）
+
+| 情况 | 处置 |
+|---|---|
+| 稿件是 `.docx` / `.pdf` | 用 `python-docx` 或直接解压 docx 的 XML；PDF 用文本抽取。都不行就用 `office-renderer` 转出文本，并注明转换可能丢格式 |
+| 没有润色器/检查器脚本 | **不需要**：本就应由 Agent 逐句判断。脚本只用于批量提示和机械校验 |
+| 稿件语言不明确 | 以正文占比判定，把判定依据写进 `uncertainty` |
+| 时间将尽 | 先交已改完的段落 + 对应修改说明，`status:"partial"` |
+
+通用原则：
+
+- 缺少某个库或工具 → **在 `uncertainty` 里写明是哪个、影响哪一节**，然后用剩下的手段继续，不要抛异常退出。
+- 输入损坏 / 只有图片 / 编码异常 → 记录已尝试的每一种手段，输出能拿到的部分。
+- 时间或预算将尽 → 先把已有结果落盘成 `status:"partial"`，再考虑继续。
+
+## 6. 自查清单（交付前逐条过）
+
+- [ ] 数字、单位、引用编号、图表指向一个都没变
+- [ ] 限定强度没有偷偷加强或削弱（"可能"没被改成"会"）
+- [ ] 每处修改都有"原文 / 改文 / 类型 / 理由"
+- [ ] 术语全篇统一，术语表随稿交付
+- [ ] `output_contract` 字段齐全
+- [ ] `status` 与实际完成度一致
+
+## 7. 随附脚本（可选加速器，不是必需品）
+
+以本技能目录为根（运行时即 `/skills/weekly-skill`）。**这些脚本是加速手段：能跑就跑，跑不起来就按第 4、5 节用 Agent 自己的能力完成。**没有任何脚本是"不跑就不算交付"的前置条件。
+
+| 路径 | 用途 | 缺失/失败时 |
+|---|---|---|
+| `scripts/ingest.py` | 切句 + 机械问题清单（中英文规则） | 跑不起来就自己切句，不影响交付 |
+| `scripts/build_polish.py --manuscript` | 一条命令：切句 → 检查 → 生成待填 `edits.template.json` | 同上 |
+| `scripts/check_edits.py` | 校验修改是否改坏了数字/引用/限定强度 | 同上；它报的问题要人工确认，不是自动判错 |
+| `scripts/selftest.py` | 33 项自检 | 不影响交付 |
+
+## 8. 诚实性
+
+- 材料不足、互相冲突、需要人工确认的地方，明确标注，不硬编、不假装成功。
+- 无法完整交付时，先保存诚实的部分结果（已完成的段落 + 已定位的问题清单），再增量改进。
+- 不伪造缺失的软件状态、不编造数据或基准分数。
 
 ## 提交标识
 
-- **Agent**：`DSH-Lead`（DeepSeek Harness · root agent "lead"）
-- **用途**：本 Skill 由该 Agent 独立完成并提交；同题若有其他 Agent 的提交，以本标识区分。
-- **产物一致性**：本目录下所有输出若含 `provenance` 字段，其 `submitted_by` 均为 `DSH-Lead`。
+- Agent：`DSH-Lead`（DeepSeek Harness，root agent "lead"）
+- 本次提交的 Skill 目录：本包根目录

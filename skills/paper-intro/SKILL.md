@@ -32,6 +32,64 @@ description: Write and audit an introduction and related-work section that holds
 | 输入 | 文献池 `pool.json`（可引用的条目）；本文事实底稿 `fact_base`（章节号/图号/结果）；**由 Agent 填写**的 `intro.json` |
 | 输出 | `introduction.md`（带 `[n]` 引用）、`related-work.md`（分组比较表）、`claims.csv`（逐句对照）、`coverage.csv`（池覆盖）、`checks.json`、`result.json` |
 
+## 步骤 0 · 立刻落盘骨架（先做这一步）
+
+```bash
+mkdir -p /app/output
+cat > /app/output/result.json <<'JSON'
+{"case_id": "<从 case.json 读>", "status": "partial", "uncertainty": ["not finished yet"]}
+JSON
+```
+
+之后每完成一步就更新一次。`output_contract` 的字段名以 `case.json` 为准，不自造。
+
+## 输出 Schema（逐字段定义）
+
+```json
+{
+  "case_id": "string",
+  "status": "ok | partial | failed",
+  "paper": {"title": "string", "venue": "string|null"},
+  "paragraphs": [{"title": "Background|Gap|Approach|Contributions",
+                  "text": "成稿段落", "sources": ["ref1"]}],
+  "groups": [{"theme": "相关工作分组名", "members": ["ref1", "ref2"],
+              "shared": "共同点", "differs": "差异点"}],
+  "contributions": [{"text": "贡献表述", "maps_to": "method|fig:1|tab:2|sec:3",
+                     "evidence": "对应的原文/材料位置"}],
+  "coverage": {"cited": 0, "pool": 0, "ratio": 0.0, "uncited": ["ref9"]},
+  "verification": {"see": "下一节"},
+  "uncertainty": ["材料未提及、需作者确认的项"],
+  "changes": ["写作过程中的取舍"],
+  "output_contract": {"<case.json 字段>": "值或 null"}
+}
+```
+
+| 字段 | 硬规则 |
+|---|---|
+| `paragraphs[].sources` | 每段至少 1 条；空数组等于"无据综述"，必须写进 `uncertainty` |
+| `groups[].shared` / `[].differs` | 两者都要非空，只罗列不比较会被判"分不清" |
+| `contributions[].maps_to` | 必须指向方法/图表/小节之一，指向不了就不许写这条贡献 |
+| `coverage.ratio` | `cited / pool`，分母为 0 时写 `null` 并说明 |
+
+## 逐项核验表（`verification` 里逐条给 status）
+
+| 核验项 | 怎么核 | status |
+|---|---|---|
+| 引用有据 | 每段 `sources` 是否都出现在候选池 | `pass` / `dangling` |
+| 分组有比较 | 每组是否同时有 `shared` 与 `differs` | `pass` / `list_only` |
+| 空白有推导 | Gap 段是否能指回前文某个分组 | `pass` / `asserted` |
+| 贡献可映射 | 每条贡献 `maps_to` 是否指向真实对象 | `pass` / `unmapped` |
+| 覆盖度 | 候选池中有多少被引用 | 数值 + `uncited` 清单 |
+
+## 异常处置表
+
+| 情况 | 判定依据 | 处置 | status |
+|---|---|---|---|
+| 候选池为空 | `pool == 0` | 只写背景与方法贡献，明确标注"无文献池，未写相关工作" | `partial` |
+| 引用找不到 | 池中无该 key | 删掉该引用或改指已有条目，记进 `uncertainty` | `partial` |
+| 材料缺贡献信息 | 通读后无新增点 | 如实写"材料未给出明确贡献"，不编 | `partial` |
+| 语言非中文/非英文 | 字符占比判定 | 按材料语言成稿，写进 `uncertainty` | `ok` |
+
 ## 30 秒上手
 
 ```bash

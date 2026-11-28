@@ -256,11 +256,24 @@ def text_only_backend(path: Path) -> dict:
         return {"pages": pages, "geometry": False, "fonts": False, "rules": False}
     except ImportError:
         pass
-    exe = shutil.which("pdftotext")
+    # the sandbox advertises a text-extraction tool; accept it under any of the
+    # names the platform uses instead of insisting on poppler's binary
+    candidates = ["pdftotext", "pdf-text-tool", "pdftext", "pdftotext-tool",
+                  "pdf_to_text", "pdftexttool"]
+    exe = next((found for found in (shutil.which(c) for c in candidates) if found), None)
     if not exe:
-        raise BackendUnavailable("no pypdf and no pdftotext")
-    proc = subprocess.run([exe, "-layout", "-enc", "UTF-8", str(path), "-"],
-                          capture_output=True, text=True, encoding="utf-8", errors="replace")
+        raise BackendUnavailable(
+            "no pypdf and no text-extraction tool (looked for: " + ", ".join(candidates) + ")")
+    is_poppler = "pdftotext" in Path(exe).name.lower()
+    cmd = ([exe, "-layout", "-enc", "UTF-8", str(path), "-"] if is_poppler
+           else [exe, str(path)])
+    proc = subprocess.run(cmd, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
+    if proc.returncode != 0 and not is_poppler:
+        alt = subprocess.run([exe, "--output", "-", str(path)], capture_output=True,
+                             text=True, encoding="utf-8", errors="replace")
+        if alt.returncode == 0 and (alt.stdout or "").strip():
+            proc = alt
     if proc.returncode != 0:
         raise BackendUnavailable(f"pdftotext failed: {(proc.stderr or '')[:120]}")
     for pno, chunk in enumerate((proc.stdout or "").split("\f"), start=1):

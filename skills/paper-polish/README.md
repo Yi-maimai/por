@@ -88,3 +88,25 @@ examples/
 ## 许可
 
 MIT。
+
+## 一步上手（推荐：直接吃原始稿件）
+
+```bash
+python scripts/build_polish.py --manuscript /input/manuscript.md --out /app/output
+```
+
+这一条命令会自己切句、跑机械检查、写出：
+
+| 文件 | 内容 |
+|-|-|
+| `units.json` | 句子级单元 + 每句的机械问题（空转铺垫、`进行了…研究`、模糊限定、绝对化、`被…所`、半角逗号…） |
+| `edits.template.json` | **待填的修改表**（每条含 `unit_id` / `before` / `type` / `reason`，`after` 留空） |
+| `result.json` | `status: partial` + 检查报告，明确写着"尚未改写任何句子" |
+
+Agent 只需把 `edits.template.json` 里的 `after` 填好，再跑 `--edits`：
+
+```bash
+python scripts/build_polish.py --manuscript /input/manuscript.md --edits work/edits.json --out /app/output
+```
+
+**为什么这样设计**：执行预算只有 64 次请求 / 900 秒。旧流程要求 Agent 先手写一个符合 schema 的 `units.json`，一步写错就全盘没有产出。现在第一步一定能出结果，后续改写是增量改进。

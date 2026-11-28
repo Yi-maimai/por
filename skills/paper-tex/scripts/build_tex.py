@@ -174,15 +174,98 @@ def render_report(report: dict, project: dict, paper: dict) -> str:
     return "\n".join(lines)
 
 
+
+def _escape_tex(text: str) -> str:
+    """Escape the characters that break a build, leaving inline math alone."""
+    import re as _re
+
+    parts = _re.split(r"(\$[^$]*\$)", text)
+    out = []
+    for part in parts:
+        if len(part) > 2 and part.startswith("$") and part.endswith("$"):
+            out.append(part)
+            continue
+        for char, escaped in (("\\", r"\textbackslash{}"), ("%", r"\%"), ("&", r"\&"),
+                              ("#", r"\#"), ("_", r"\_")):
+            part = part.replace(char, escaped)
+        out.append(part)
+    return "".join(out)
+
+
+def _paper_from_markdown(path: Path) -> dict:
+    """Turn markdown into the paper structure this skill expects.
+
+    Deliberately shallow: headings become sections, prose becomes content, and
+    citation-like tokens become bib stubs. The point is that one command works on
+    the raw case input; the agent can refine the json afterwards.
+    """
+    import re as _re
+
+    text = path.read_text(encoding="utf-8", errors="replace")
+    title = ""
+    for line in text.splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+            break
+    sections, current = [], None
+    for line in text.splitlines():
+        head = _re.match(r"^(#{2,4})\s+(.+)$", line)
+        if head:
+            current = {"title": head.group(2).strip(), "label": "", "content": []}
+            sections.append(current)
+            continue
+        if current is not None and line.strip():
+            current["content"].append(line.strip())
+    if not sections:
+        sections = [{"title": "Body", "label": "", "content":
+                     [ln.strip() for ln in text.splitlines() if ln.strip()]}]
+    for index, section in enumerate(sections, start=1):
+        section["label"] = f"sec:{index}"
+        section["content"] = "\n\n".join(_escape_tex(line) for line in section["content"])
+    cited = sorted(set(_re.findall(r"\[([A-Za-z][\w:-]{2,30})\]", text)))
+    # an "Abstract"/"摘要" heading is the document's abstract, not a numbered section
+    abstract = ""
+    kept = []
+    for section in sections:
+        if not abstract and section["title"].strip().lower() in {"abstract", "summary", "摘要"}:
+            abstract = section["content"]
+            continue
+        kept.append(section)
+    if abstract and kept:
+        sections = kept
+        for index, section in enumerate(sections, start=1):
+            section["label"] = f"sec:{index}"
+    elif not abstract and sections:
+        # 原文没有「摘要」标题：取首段起头，并在源码里注明这是替代写法，方便作者复核
+        first = (sections[0].get("content") or "").strip()
+        abstract = ("% note: the source had no abstract heading; the first paragraph is used "
+                    "as the abstract - replace it before submission\n" + first[:1200])
+    return {"title": title or path.stem, "documentclass": "article",
+            "abstract": abstract,
+            "sections": sections,
+            "bibliography": [{"key": key, "type": "article", "author": "", "title": key,
+                              "year": ""} for key in cited]}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--paper", type=Path, required=True)
+    ap.add_argument("--paper", type=Path, default=None)
+    ap.add_argument("--manuscript", type=Path, default=None,
+                    help="raw markdown manuscript; converted to the paper json internally")
     ap.add_argument("--out", type=Path, default=Path("/app/output"))
     ap.add_argument("--case", type=Path, default=None)
     ap.add_argument("--compile", choices=("auto", "force", "off"), default="auto")
     args = ap.parse_args()
 
-    paper = json.loads(args.paper.read_text(encoding="utf-8"))
+    if args.paper is None:
+        if args.manuscript is None:
+            raise SystemExit("pass --paper paper.json or --manuscript raw.md")
+        paper = _paper_from_markdown(args.manuscript)
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "paper.json").write_text(json.dumps(paper, ensure_ascii=False, indent=1),
+                                             encoding="utf-8")
+    else:
+        paper = json.loads(args.paper.read_text(encoding="utf-8"))
     project = write_project(paper, args.out)
     report = check_tex.check(args.out, args.compile, "main.tex")
     # the contract asks editable outputs to ship an inspectable preview; without an

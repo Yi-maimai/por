@@ -337,11 +337,21 @@ def main() -> int:
     result["checks"]["build"] = run(build_cmd, "build")
     build = read_json(build_report) if build_report.exists() else {"status": "unknown"}
     result["checks"]["build"]["report"] = build
-    if not deck.exists():
+    deck_missing = not deck.exists()
+    if deck_missing and build.get("status") != "partial":
         result["error"] = "deck build failed; see checks.build"
         write_json(args.out / "result.json", result)
         print(json.dumps(result, ensure_ascii=False, indent=2)[:3000])
         return 6
+    if deck_missing:
+        # python-pptx 不在：仍然交付计划、大纲与预览，并写明缺什么
+        result["status"] = "partial"
+        uncertainty = result.setdefault("uncertainty", [])
+        if isinstance(uncertainty, list):
+            uncertainty.append(
+                "no .pptx was produced because python-pptx is not installed; the deck plan, "
+                "the markdown outline and the rendered PNG previews are still delivered")
+        result.setdefault("artifacts", {})["outline"] = str(args.out / "deck.outline.md")
 
     render_report = args.workdir / "render.json"
     result["checks"]["render"] = run(

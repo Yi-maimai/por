@@ -245,6 +245,16 @@ p4  主结果：电压随厚度上升
 
 `ABLATION` 与 `results/ablation.json`：同一篇论文，一路是朴素分块（首行当标题、其余当要点），一路是完整流水线。页数同为 8，但证据映射 0→8、讲稿备注 0→8、渲染预览 0→8。复现：`python scripts/ablation.py`。
 
+## 依赖缺失时的行为（降级说明）
+
+`python-pptx` 是**可选依赖**。没有它时不会在 import 阶段崩掉，而是：
+
+1. `build_deck.py` 返回 `status: partial`，写出 `deck.outline.md`（Markdown 大纲，含每页标题/要点/证据）与 `deck.partial.json`（缺什么、下一步怎么办）；
+2. `render_preview.py` 在 deck 文件不存在时**按计划直接出图**，`preview_kind: "plan-rendered (no LibreOffice)"`；
+3. `run_pipeline.py` 继续产出证据映射（`evidence_map`）与 `slides`，并把 `status` 标为 `partial`、在 `uncertainty` 里写明"没有生成 .pptx"。
+
+所以缺库时交付的是**大纲 + 证据映射 + 逐页预览图**，而不是"构建失败"。
+
 ## 提交标识
 
 - **Agent**：`DSH-Lead`（DeepSeek Harness · root agent "lead"）

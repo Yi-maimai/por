@@ -31,7 +31,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tex_common as tex
 
 TABLE_ENVS = {"tabular", "tabular*", "tabularx", "longtable", "array"}
-ENGINES = ("latexmk", "pdflatex", "xelatex", "lualatex", "tectonic")
+ENGINES = ("latexmk", "pdflatex", "xelatex", "lualatex", "tectonic",
+           "latex-compiler", "latexmk-texlive")
 
 
 def engine_available() -> str | None:
@@ -207,8 +208,20 @@ def check_template(root: Path, sources: list[tex.Source], issues: list[dict]) ->
         return
     main = mains[0]
     joined = "\n".join(s.code for s in sources)
+    # an abstract and a bibliography are only required when the source had them:
+    # flagging their absence in a converted outline is a false positive
+    paper: dict = {}
+    paper_path = root / "paper.json"
+    if paper_path.exists():
+        try:
+            paper = json.loads(paper_path.read_text(encoding="utf-8"))
+        except Exception:
+            paper = {}
     for item, pattern in tex.TEMPLATE_ITEMS.items():
         if not re.search(pattern, joined):
+            if item == "bibliography" and not (paper.get("bibliography")
+                                                or "\\cite" in joined):
+                continue
             issues.append({"kind": "template_item_missing", "item": item,
                            "file": main.path.name, "severity": "hard"})
 
