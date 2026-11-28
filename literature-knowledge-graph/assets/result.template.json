@@ -1,0 +1,24 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "artifacts": {
+    "graph": "",
+    "validation": "",
+    "paragraphs": ""
+  },
+  "graph_stats": {
+    "nodes": null,
+    "edges": null,
+    "queries": null,
+    "merged_entities": null,
+    "conflicts": null,
+    "engine": ""
+  },
+  "result": {
+    "summary": "",
+    "deliverables": "",
+    "verification": ""
+  },
+  "uncertainty": [],
+  "limitations": []
+}
