@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{a4paper,margin=2.5cm}
+
+\title{Minimal LaTeX self-test}
+\author{Skill example}
+
+\begin{document}
+\maketitle
+
+\section{Model}
+The total energy of the system is
+\begin{equation}
+  E_{\mathrm{tot}} = \frac{1}{2}\sum_{i=1}^{N} m_i v_i^{2} + \sum_{i<j} V(r_{ij}),
+  \label{eq:energy}
+\end{equation}
+where $m_i$ is the mass and $v_i$ the velocity of particle $i$.
+Equation~\eqref{eq:energy} is referenced by its label, not by a hard-coded number.
+
+\section{Results}
+\begin{table}[h]
+  \centering
+  \caption{Sample energies (unit: eV).}
+  \begin{tabular}{lcc}
+    \toprule
+    System & $E_{\mathrm{kin}}$ & $E_{\mathrm{pot}}$ \\
+    \midrule
+    A & 0.51 & 1.20 \\
+    B & 0.62 & 0.98 \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:energy}
+\end{table}
+
+The values in Table~\ref{tab:energy} are illustrative and marked as such.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} A. Author, \emph{An example reference}, J. Example, vol. 1, pp. 1--2, 2020.
+\end{thebibliography}
+
+\end{document}
