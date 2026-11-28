@@ -1,0 +1,25 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "artifacts": {
+    "methods": "",
+    "params": "",
+    "repro": "",
+    "check": ""
+  },
+  "methods": {
+    "elements": null,
+    "params_total": null,
+    "params_sourced": null,
+    "params_unconfirmed": null,
+    "repro_items": null,
+    "engine": ""
+  },
+  "result": {
+    "summary": "",
+    "deliverables": "",
+    "verification": ""
+  },
+  "uncertainty": [],
+  "limitations": []
+}
