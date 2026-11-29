@@ -182,6 +182,45 @@ python scripts/selftest.py        # 30 项自检
 - 不评价实验设计（是否该用这个基线、这个指标对不对）。
 - 数值比较用浮点容差，不做有效数字规则（0.10 与 0.1 视为相同）。
 
+## 交付完整性清单（逐项打勾后才算交付）
+
+| 项 | 要求 | 在哪看 |
+|---|---|---|
+| 六要素 | 数据 / 预处理 / 模型 / 训练 / 评估 / 复现 逐项有内容或显式"材料未提供" | `sections[].covers` |
+| 参数表 | 每个数值带 `source`（文件:行 / 表号 / 小节）与 `confidence` | `params[]` |
+| 算术核对 | 每条"提升 X"给出算式与结论（pass/inconsistent） | `claims[].arithmetic_check` |
+| 复现清单 | 命令、依赖版本、随机种子、硬件；缺的标 `[待作者确认]` | `reproduction[]` |
+| 限制与失效场景 | 每条限制指向具体条件与证据 | `limitations[]` |
+| 与底稿一致 | 正文数字与 facts 底稿逐项比对 | `verification` → `draft_consistency` |
+
+## self-check 摘要（写进 `/app/output/self-check.md`）
+
+```markdown
+# 自检摘要
+- 六要素：齐全 <n>/6，缺 <列出>
+- 参数 <n> 条，有来源 <n> 条，待确认 <n> 条
+- 算术核对 <n> 条，pass <n>，inconsistent <n>（列出）
+- 复现清单：命令 有/无，依赖版本 有/无，种子 有/无，硬件 有/无
+- 与"无 Skill 直接写方法章"相比，本交付多出：参数溯源、算术核对、复现清单、失效场景
+```
+
+### 脚本跑完后怎么补字段（只增不改）
+
+```bash
+python3 - <<'PY'
+import json, pathlib
+p = pathlib.Path('/app/output/result.json')
+d = json.loads(p.read_text(encoding='utf-8-sig'))
+d.setdefault('reproduction', [])       # 命令 / 依赖版本 / 随机种子 / 硬件，缺的写 [待作者确认]
+d.setdefault('params', [])
+d.setdefault('uncertainty', [])
+p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+print('merged:', list(d))
+PY
+```
+
+原则：脚本写出的字段一律保留，缺的补上，拿不到的填 `null` 并写进 `uncertainty`。
+
 ## 自查清单（交付前）
 
 - [ ] `checks.status` 为 `passed`，或每类问题都写进说明

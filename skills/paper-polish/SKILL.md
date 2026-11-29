@@ -89,6 +89,23 @@ JSON
 - 输入损坏 / 只有图片 / 编码异常 → 记录已尝试的每一种手段，输出能拿到的部分。
 - 时间或预算将尽 → 先把已有结果落盘成 `status:"partial"`，再考虑继续。
 
+### 脚本跑完后怎么补字段（只增不改）
+
+```bash
+python3 - <<'PY'
+import json, pathlib
+p = pathlib.Path('/app/output/result.json')
+d = json.loads(p.read_text(encoding='utf-8-sig'))
+d.setdefault('glossary', [])
+d.setdefault('verification', {})       # 数字/引用/限定强度/否定因果/术语/未改动段，逐项 status
+d.setdefault('uncertainty', [])
+p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+print('merged:', list(d))
+PY
+```
+
+原则：脚本写出的字段一律保留，缺的补上，拿不到的填 `null` 并写进 `uncertainty`。
+
 ## 6. 自查清单（交付前逐条过）
 
 - [ ] 数字、单位、引用编号、图表指向一个都没变
@@ -114,6 +131,28 @@ JSON
 - 材料不足、互相冲突、需要人工确认的地方，明确标注，不硬编、不假装成功。
 - 无法完整交付时，先保存诚实的部分结果（已完成的段落 + 已定位的问题清单），再增量改进。
 - 不伪造缺失的软件状态、不编造数据或基准分数。
+
+## 交付完整性清单（逐项打勾后才算交付）
+
+| 项 | 要求 | 在哪看 |
+|---|---|---|
+| 全文覆盖 | 每个句子都有归属：已改 / 保留 / 不建议改 | `result.json` → `edits[]` 的 `status` |
+| 逐句对照 | 每处修改都有 原文 / 改文 / 类型 / 理由 / 风险 | `edits.md`、`edits.csv` |
+| 术语表 | 全篇出现 ≥2 次的专业词都进表，含规范写法与变体 | `glossary[]` |
+| 保真校验 | 数字/单位/引用/图表指向/限定强度/否定因果 六项逐条 `status` | `verification` |
+| 未改动说明 | 判定"无需修改"的句子给一句理由（避免漏改） | `edits[].reason` |
+| 修改前后对比 | `polished.md` + 原稿，可逐段对照 | 交付文件 |
+
+## self-check 摘要（写进 `/app/output/self-check.md`）
+
+```markdown
+# 自检摘要
+- 语言方向与文体：<zh->zh / en->en …>，<期刊/学位/基金/审稿回复>
+- 句子总数 <n>，已改 <n>，保留 <n>，未处理 <n>
+- 保真六项：数字 pass/失败数、引用 …、限定强度 …
+- 术语表 <n> 条；不一致已归一 <n> 处
+- 与"无 Skill 直接改写"相比，本交付多出：逐句对照、保真校验、术语一致、风险分级
+```
 
 ## 提交标识
 

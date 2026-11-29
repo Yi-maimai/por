@@ -125,6 +125,50 @@ python scripts/render_notes.py --segments work/segments.json --notes work/notes.
 - 扫描件不处理（交给 OCR）。
 - 跨论文比较只做字段级并排（`notes.csv`），不做语义合并。
 
+## 交付完整性清单（逐项打勾后才算交付）
+
+| 项 | 要求 | 在哪看 |
+|---|---|---|
+| 论文元数据 | `paper_card` 的 title/authors/year/venue 全部有值，缺的写 `null` + 原因 | `result.json` → `paper_card` |
+| 论断覆盖 | 至少覆盖 finding / method / problem / data 四类，每类 ≥1 条 | `claims[].kind` |
+| 逐字证据 | 每条论断 ≥1 条 `evidence`，`quote` 是原文子串，带 `page` | `claims[].evidence[]` |
+| **量化结果表** | 论文里出现的指标数值（准确率/误差/增益…）单独成表：`metric / value / baseline / condition / page / quote` | `result.json` → `quant_results[]` |
+| 概念表 | 关键术语 ≥5 条，`definition` 是本篇语境下的定义 | `concepts[]` |
+| 局限 | 论文自述 + 你读出的，分开标注 `reported_in_paper` | `limitations[]` |
+| 可复用要点 | ≥3 条：别人做同类研究能直接用的（数据/方法/坑） | `takeaways[]` |
+| 未报告项 | 论文没写的（如样本量、随机种子）逐条列出 | `uncertainty[]` |
+
+## self-check 摘要（必须写进 `/app/output/self-check.md`）
+
+```markdown
+# 自检摘要
+- 输入：<case_id>，页数 <n>，后端 <backend>
+- 论断 <n> 条，全部带逐字证据：是/否（否的列出 id）
+- 量化结果 <n> 条，页码齐全：是/否
+- 概念 <n> 条 / 局限 <n> 条 / 可复用要点 <n> 条
+- 未完成或不确定：<逐条>
+- 与"无 Skill 直接读论文"相比，本交付多出：<逐字证据、页码定位、量化表、未报告项清单>
+```
+
+这张表不是自夸，是给复核者的索引：他能据此抽查任意一条。
+
+### 脚本跑完后怎么补字段（只增不改）
+
+```bash
+python3 - <<'PY'
+import json, pathlib
+p = pathlib.Path('/app/output/result.json')
+d = json.loads(p.read_text(encoding='utf-8-sig'))
+d.setdefault('quant_results', [])      # metric / value / baseline / condition / page / quote
+d.setdefault('takeaways', [])          # 别人做同类研究能直接用的要点，>=3 条
+d.setdefault('uncertainty', [])
+p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+print('merged:', list(d))
+PY
+```
+
+原则：脚本写出的字段一律保留，缺的补上，拿不到的填 `null` 并写进 `uncertainty`。
+
 ## 自查清单（交付前）
 
 - [ ] `structure.coverage` = 1.0，`sections_not_noted` 为空
