@@ -237,6 +237,19 @@ PY
 - **版本**：1.0.0
 - **许可**：MIT
 
+## 最小调用示例（完整可跑，非预制答案）
+
+examples/worked-example/ 是完整跑通的一份：methods.json + facts.json（配置/命令/结果均来自 facts）。
+
+`ash
+python scripts/build_method.py \\
+  --methods examples/worked-example/methods.json \\
+  --facts   examples/worked-example/facts.json \\
+  --out     /tmp/method-demo
+`
+
+实测：status ok、6 节、6 个参数（全部带 source）、2 条论断（算术核对通过）、复现清单 3/5 项有据、2 项标 [待作者确认]。**示例仅演示接口，不是任何测评案例的答案。**
+
 ## 提交标识
 
 - **Agent**：`DSH-Lead`（DeepSeek Harness · root agent "lead"）

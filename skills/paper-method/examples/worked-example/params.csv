@@ -1,0 +1,7 @@
+name,value,unit,scope,source
+optimizer,SGD,,all models,config.yaml:train.optimizer
+learning_rate,0.1,,all models,config.yaml:train.lr
+batch_size,256,,all models,config.yaml:train.batch_size
+epochs,90,,all models,config.yaml:train.epochs
+momentum,0.9,,all models,config.yaml:train.momentum
+weight_decay,0.0001,,all models,config.yaml:train.weight_decay

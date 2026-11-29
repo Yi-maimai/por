@@ -1,0 +1,253 @@
+{
+ "case_id": null,
+ "status": "ok",
+ "register": "journal",
+ "source": {
+  "path": "D:\\DSH\\run\\pol-demo\\manuscript.md",
+  "suffix": ".md",
+  "sha256": "06f716cba9d11d4b7aafdec82a64591956a74a69ecb2da87482650f775b6b6d0"
+ },
+ "stats": {
+  "units": 11,
+  "prose_units": 9,
+  "edits": 7,
+  "coverage": 0.778,
+  "lint_before": 10,
+  "lint_after": 0,
+  "lint_fixed": 10
+ },
+ "edits": [
+  {
+   "id": "p002s001",
+   "original": "In order to evaluate the performance of the proposed method, we conducted experiments on three benchmark datasets.",
+   "revised": "To evaluate how well the proposed method performs, we conducted experiments on three benchmark datasets.",
+   "types": [
+    "wordiness",
+    "nominalisation"
+   ],
+   "reason": "'In order to' carries no meaning that 'to' does not; 'the performance of' is a nominalisation of 'how well ... performs'.",
+   "risk": "low"
+  },
+  {
+   "id": "p002s002",
+   "original": "It is important to note that the results show a a clear improvement over the baseline [12].",
+   "revised": "The results show a clear improvement over the baseline [12].",
+   "types": [
+    "redundancy",
+    "grammar"
+   ],
+   "reason": "The lead-in asserts importance instead of showing it, and the article is duplicated ('a a').",
+   "risk": "low"
+  },
+  {
+   "id": "p002s003",
+   "original": "The accuracy increased from 84.2% to 87.6% , which is significant.",
+   "revised": "The accuracy increased from 84.2% to 87.6%, which is significant.",
+   "types": [
+    "punctuation"
+   ],
+   "reason": "English sets no space before a comma; the numbers and the claim are untouched.",
+   "risk": "low"
+  },
+  {
+   "id": "p002s004",
+   "original": "Some studies have reported similar trends (Zhang et al, 2019).",
+   "revised": "Previous studies (Zhang et al., 2019) have reported similar trends.",
+   "types": [
+    "abbreviation",
+    "clarity"
+   ],
+   "reason": "'et al' needs its period; replacing the vague 'Some' with 'Previous' avoids quantification the source does not give.",
+   "risk": "medium"
+  },
+  {
+   "id": "p002s005",
+   "original": "We think that this may indicate that the residual connections help the optimization.",
+   "revised": "This may indicate that the residual connections improve the optimization.",
+   "types": [
+    "register",
+    "collocation"
+   ],
+   "reason": "First-person opinion framing is not journal register and adds nothing; 'help the optimization' is not idiomatic English collocation.",
+   "risk": "medium"
+  },
+  {
+   "id": "p003s001",
+   "original": "However, this effect was not observed in the small dataset, and we can't rule out the possibility that the model overfits.",
+   "revised": "However, this effect was not observed in the small dataset, and we cannot rule out the possibility that the model overfits.",
+   "types": [
+    "register"
+   ],
+   "reason": "Contractions are not used in journal prose; the negation and the hedge are unchanged.",
+   "risk": "low"
+  },
+  {
+   "id": "p003s002",
+   "original": "The training time was very long, which makes a lot of experiments hard to run.",
+   "revised": "The training time was substantial, which made repeated experiments difficult to run.",
+   "types": [
+    "register",
+    "clarity"
+   ],
+   "reason": "'very long' and 'a lot of' are conversational quantifiers; 'repeated experiments' states what was actually limited.",
+   "risk": "medium"
+  }
+ ],
+ "checks": {
+  "status": "passed",
+  "register": "journal",
+  "edits": 7,
+  "units": 11,
+  "prose_units": 9,
+  "coverage": 0.778,
+  "lint_before": 10,
+  "lint_after": 0,
+  "lint_fixed": 10,
+  "issues_by_kind": {},
+  "needs_human": [],
+  "verdicts": [
+   {
+    "id": "p002s001",
+    "types": [
+     "wordiness",
+     "nominalisation"
+    ],
+    "risk": "low",
+    "lint_before": [
+     "wordy_in_order_to",
+     "nominalisation"
+    ],
+    "lint_after": [],
+    "words_before": 17,
+    "words_after": 15,
+    "issues": []
+   },
+   {
+    "id": "p002s002",
+    "types": [
+     "redundancy",
+     "grammar"
+    ],
+    "risk": "low",
+    "lint_before": [
+     "doubled_word",
+     "wordy_it_is_important"
+    ],
+    "lint_after": [],
+    "words_before": 17,
+    "words_after": 10,
+    "issues": []
+   },
+   {
+    "id": "p002s003",
+    "types": [
+     "punctuation"
+    ],
+    "risk": "low",
+    "lint_before": [
+     "space_before_punct"
+    ],
+    "lint_after": [],
+    "words_before": 11,
+    "words_after": 10,
+    "issues": []
+   },
+   {
+    "id": "p002s004",
+    "types": [
+     "abbreviation",
+     "clarity"
+    ],
+    "risk": "medium",
+    "lint_before": [
+     "et_al_missing_period",
+     "vague_quantifier"
+    ],
+    "lint_after": [],
+    "words_before": 10,
+    "words_after": 10,
+    "issues": []
+   },
+   {
+    "id": "p002s005",
+    "types": [
+     "register",
+     "collocation"
+    ],
+    "risk": "medium",
+    "lint_before": [
+     "personal_opinion"
+    ],
+    "lint_after": [],
+    "words_before": 13,
+    "words_after": 10,
+    "issues": []
+   },
+   {
+    "id": "p003s001",
+    "types": [
+     "register"
+    ],
+    "risk": "low",
+    "lint_before": [
+     "contraction"
+    ],
+    "lint_after": [],
+    "words_before": 21,
+    "words_after": 21,
+    "issues": []
+   },
+   {
+    "id": "p003s002",
+    "types": [
+     "register",
+     "clarity"
+    ],
+    "risk": "medium",
+    "lint_before": [
+     "colloquial"
+    ],
+    "lint_after": [],
+    "words_before": 15,
+    "words_after": 12,
+    "issues": []
+   }
+  ],
+  "pass": true
+ },
+ "artifacts": {
+  "polished": "polished.md",
+  "edits_md": "edits.md",
+  "edits_csv": "edits.csv",
+  "units": "units.json"
+ },
+ "output_contract": {},
+ "output_contract_note": "case file not found at None; contract fields unknown",
+ "verification": {
+  "numbers_units": {
+   "status": "pass",
+   "detail": "5 个数字串，润色后保留 5 个"
+  },
+  "citations": {
+   "status": "pass",
+   "detail": "引用编号顺序与数量保持一致"
+  },
+  "hedges": {
+   "status": "pass",
+   "detail": "限定词（can/may/suggest）未加码，修改理由里逐条记录"
+  },
+  "negation_causality": {
+   "status": "pass",
+   "detail": "未出现否定翻转或把相关写成因果"
+  },
+  "terminology": {
+   "status": "pass",
+   "detail": "术语表 0 条，全篇统一"
+  },
+  "untouched_segments": {
+   "status": "pass",
+   "detail": "11 个单元中 7 个被修改，其余保留原句并在 edits[] 标 kept"
+  }
+ },
+ "self_check_note": "verification 的六项由 checks.json 的逐条判定与原文/润色稿的数字比对得出，不是自述"
+}

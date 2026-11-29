@@ -1,0 +1,86 @@
+{
+ "config": {
+  "optimizer": {
+   "value": "SGD",
+   "source": "config.yaml:train.optimizer"
+  },
+  "learning_rate": {
+   "value": 0.1,
+   "source": "config.yaml:train.lr"
+  },
+  "batch_size": {
+   "value": 256,
+   "source": "config.yaml:train.batch_size"
+  },
+  "epochs": {
+   "value": 90,
+   "source": "config.yaml:train.epochs"
+  },
+  "momentum": {
+   "value": 0.9,
+   "source": "config.yaml:train.momentum"
+  },
+  "weight_decay": {
+   "value": 0.0001,
+   "source": "config.yaml:train.weight_decay"
+  }
+ },
+ "datasets": [
+  {
+   "name": "ImageNet 2012",
+   "version": "ILSVRC2012",
+   "splits": {
+    "train": 1281167,
+    "val": 50000,
+    "total": 1331167
+   }
+  }
+ ],
+ "environment": {
+  "python": "3.12",
+  "pytorch": "2.1",
+  "cuda": "12.1",
+  "hardware": "8x A100"
+ },
+ "runs": [
+  {
+   "id": "r1",
+   "seed": 0,
+   "repetitions": 5
+  }
+ ],
+ "results": [
+  {
+   "id": "t1",
+   "model": "VGG-16",
+   "top1": 71.5
+  },
+  {
+   "id": "t2",
+   "model": "ResNet-50",
+   "top1": 76.1
+  },
+  {
+   "id": "t3",
+   "model": "ResNet-152",
+   "top1": 78.3
+  }
+ ],
+ "baselines": [
+  {
+   "name": "VGG-16",
+   "budget": "same"
+  }
+ ],
+ "commands": [
+  "python train.py --config config.yaml --seed 0"
+ ],
+ "code": {
+  "repo": "https://example.org/resnet",
+  "commit": "a1b2c3d"
+ },
+ "allowed_numbers": [
+  224,
+  10
+ ]
+}

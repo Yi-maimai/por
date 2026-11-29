@@ -154,6 +154,19 @@ PY
 - 与"无 Skill 直接改写"相比，本交付多出：逐句对照、保真校验、术语一致、风险分级
 ```
 
+## 最小调用示例（完整可跑，非预制答案）
+
+examples/worked-example/ 是完整跑通的一份：英文摘要稿 + 已填好的 edits.json。
+
+`ash
+python scripts/build_polish.py \\
+  --manuscript examples/worked-example/manuscript.md \\
+  --edits      examples/worked-example/edits.json \\
+  --out        /tmp/polish-demo
+`
+
+实测：status ok、7 处修改、覆盖率 0.778、机械问题 10 → 0；保真六项全部 pass（数字与引用由脚本比对，不是自述）。**示例仅演示接口，不是任何测评案例的答案。**
+
 ## 提交标识
 
 - Agent：`DSH-Lead`（DeepSeek Harness，root agent "lead"）

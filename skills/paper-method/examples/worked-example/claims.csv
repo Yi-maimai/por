@@ -1,0 +1,3 @@
+id,text,refs,metric,higher_is_better
+c1,ResNet-50 improves top-1 accuracy by 4.6 points over VGG-16 under the same budget.,t2|t1,top1,True
+c2,ResNet-152 reaches the best top-1 accuracy of 78.3 on the validation split.,t3,top1,True

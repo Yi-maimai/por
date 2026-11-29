@@ -1,0 +1,271 @@
+{
+ "source": {
+  "path": "D:\\DSH\\run\\pol-demo\\manuscript.md",
+  "suffix": ".md",
+  "sha256": "06f716cba9d11d4b7aafdec82a64591956a74a69ecb2da87482650f775b6b6d0"
+ },
+ "paragraphs": [
+  {
+   "id": "p001",
+   "kind": "heading",
+   "page": null,
+   "text": "Results"
+  },
+  {
+   "id": "p002",
+   "kind": "prose",
+   "page": null,
+   "text": "In order to evaluate the performance of the proposed method, we conducted experiments on three benchmark datasets. It is important to note that the results show a a clear improvement over the baseline [12]. The accuracy increased from 84.2% to 87.6% , which is significant. Some studies have reported similar trends (Zhang et al, 2019). We think that this may indicate that the residual connections help the optimization."
+  },
+  {
+   "id": "p003",
+   "kind": "prose",
+   "page": null,
+   "text": "However, this effect was not observed in the small dataset, and we can't rule out the possibility that the model overfits. The training time was very long, which makes a lot of experiments hard to run."
+  },
+  {
+   "id": "p004",
+   "kind": "heading",
+   "page": null,
+   "text": "Discussion"
+  },
+  {
+   "id": "p005",
+   "kind": "prose",
+   "page": null,
+   "text": "The proposed method reaches 87.6% accuracy on the main benchmark. These results suggest that the shortcut connections are beneficial, but the gain may depend on the dataset size."
+  }
+ ],
+ "units": [
+  {
+   "id": "p001h",
+   "paragraph": "p001",
+   "index": 0,
+   "kind": "heading",
+   "page": null,
+   "text": "Results",
+   "lint": [],
+   "readability": {
+    "words": 1,
+    "avg_sentence_words": 1.0,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p002s001",
+   "paragraph": "p002",
+   "index": 1,
+   "kind": "prose",
+   "page": null,
+   "text": "In order to evaluate the performance of the proposed method, we conducted experiments on three benchmark datasets.",
+   "lint": [
+    {
+     "kind": "wordy_in_order_to",
+     "match": "In order to",
+     "hint": "'in order to' can be 'to'"
+    },
+    {
+     "kind": "nominalisation",
+     "match": "the performance of",
+     "hint": "nominalisation can be a verb"
+    }
+   ],
+   "readability": {
+    "words": 17,
+    "avg_sentence_words": 17.0,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p002s002",
+   "paragraph": "p002",
+   "index": 2,
+   "kind": "prose",
+   "page": null,
+   "text": "It is important to note that the results show a a clear improvement over the baseline [12].",
+   "lint": [
+    {
+     "kind": "doubled_word",
+     "match": "a a",
+     "hint": "a word is repeated"
+    },
+    {
+     "kind": "wordy_it_is_important",
+     "match": "It is important to note that",
+     "hint": "empty lead-in"
+    }
+   ],
+   "readability": {
+    "words": 14,
+    "avg_sentence_words": 14.0,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p002s003",
+   "paragraph": "p002",
+   "index": 3,
+   "kind": "prose",
+   "page": null,
+   "text": "The accuracy increased from 84.2% to 87.6% , which is significant.",
+   "lint": [
+    {
+     "kind": "space_before_punct",
+     "match": " ,",
+     "hint": "space before punctuation"
+    }
+   ],
+   "readability": {
+    "words": 8,
+    "avg_sentence_words": 2.7,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p002s004",
+   "paragraph": "p002",
+   "index": 4,
+   "kind": "prose",
+   "page": null,
+   "text": "Some studies have reported similar trends (Zhang et al, 2019).",
+   "lint": [
+    {
+     "kind": "et_al_missing_period",
+     "match": "et al",
+     "hint": "'et al' should be 'et al.'"
+    },
+    {
+     "kind": "vague_quantifier",
+     "match": "Some",
+     "hint": "vague quantifier - give the number if known"
+    }
+   ],
+   "readability": {
+    "words": 9,
+    "avg_sentence_words": 9.0,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p002s005",
+   "paragraph": "p002",
+   "index": 5,
+   "kind": "prose",
+   "page": null,
+   "text": "We think that this may indicate that the residual connections help the optimization.",
+   "lint": [
+    {
+     "kind": "personal_opinion",
+     "match": "We think",
+     "hint": "opinion phrasing"
+    }
+   ],
+   "readability": {
+    "words": 13,
+    "avg_sentence_words": 13.0,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p003s001",
+   "paragraph": "p003",
+   "index": 1,
+   "kind": "prose",
+   "page": null,
+   "text": "However, this effect was not observed in the small dataset, and we can't rule out the possibility that the model overfits.",
+   "lint": [
+    {
+     "kind": "contraction",
+     "match": "can't",
+     "hint": "contractions are not academic register"
+    }
+   ],
+   "readability": {
+    "words": 21,
+    "avg_sentence_words": 21.0,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p003s002",
+   "paragraph": "p003",
+   "index": 2,
+   "kind": "prose",
+   "page": null,
+   "text": "The training time was very long, which makes a lot of experiments hard to run.",
+   "lint": [
+    {
+     "kind": "colloquial",
+     "match": "very",
+     "hint": "colloquial wording"
+    }
+   ],
+   "readability": {
+    "words": 14,
+    "avg_sentence_words": 14.0,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p004h",
+   "paragraph": "p004",
+   "index": 0,
+   "kind": "heading",
+   "page": null,
+   "text": "Discussion",
+   "lint": [],
+   "readability": {
+    "words": 1,
+    "avg_sentence_words": 1.0,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p005s001",
+   "paragraph": "p005",
+   "index": 1,
+   "kind": "prose",
+   "page": null,
+   "text": "The proposed method reaches 87.6% accuracy on the main benchmark.",
+   "lint": [],
+   "readability": {
+    "words": 9,
+    "avg_sentence_words": 4.5,
+    "long_word_ratio": 0.0
+   }
+  },
+  {
+   "id": "p005s002",
+   "paragraph": "p005",
+   "index": 2,
+   "kind": "prose",
+   "page": null,
+   "text": "These results suggest that the shortcut connections are beneficial, but the gain may depend on the dataset size.",
+   "lint": [],
+   "readability": {
+    "words": 18,
+    "avg_sentence_words": 18.0,
+    "long_word_ratio": 0.0
+   }
+  }
+ ],
+ "stats": {
+  "paragraphs": 5,
+  "units": 11,
+  "prose_units": 9,
+  "lint_issues": 10,
+  "lint_by_kind": {
+   "wordy_in_order_to": 1,
+   "nominalisation": 1,
+   "doubled_word": 1,
+   "wordy_it_is_important": 1,
+   "space_before_punct": 1,
+   "et_al_missing_period": 1,
+   "vague_quantifier": 1,
+   "personal_opinion": 1,
+   "contraction": 1,
+   "colloquial": 1
+  },
+  "words": 125
+ }
+}

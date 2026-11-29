@@ -1,0 +1,89 @@
+{
+ "register": "journal",
+ "terminology": [
+  {
+   "term": "residual connection",
+   "preferred": "residual connection",
+   "variants": [
+    "residual Connection"
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "id": "p002s001",
+   "original": "In order to evaluate the performance of the proposed method, we conducted experiments on three benchmark datasets.",
+   "revised": "To evaluate how well the proposed method performs, we conducted experiments on three benchmark datasets.",
+   "types": [
+    "wordiness",
+    "nominalisation"
+   ],
+   "reason": "'In order to' carries no meaning that 'to' does not; 'the performance of' is a nominalisation of 'how well ... performs'.",
+   "risk": "low"
+  },
+  {
+   "id": "p002s002",
+   "original": "It is important to note that the results show a a clear improvement over the baseline [12].",
+   "revised": "The results show a clear improvement over the baseline [12].",
+   "types": [
+    "redundancy",
+    "grammar"
+   ],
+   "reason": "The lead-in asserts importance instead of showing it, and the article is duplicated ('a a').",
+   "risk": "low"
+  },
+  {
+   "id": "p002s003",
+   "original": "The accuracy increased from 84.2% to 87.6% , which is significant.",
+   "revised": "The accuracy increased from 84.2% to 87.6%, which is significant.",
+   "types": [
+    "punctuation"
+   ],
+   "reason": "English sets no space before a comma; the numbers and the claim are untouched.",
+   "risk": "low"
+  },
+  {
+   "id": "p002s004",
+   "original": "Some studies have reported similar trends (Zhang et al, 2019).",
+   "revised": "Previous studies (Zhang et al., 2019) have reported similar trends.",
+   "types": [
+    "abbreviation",
+    "clarity"
+   ],
+   "reason": "'et al' needs its period; replacing the vague 'Some' with 'Previous' avoids quantification the source does not give.",
+   "risk": "medium"
+  },
+  {
+   "id": "p002s005",
+   "original": "We think that this may indicate that the residual connections help the optimization.",
+   "revised": "This may indicate that the residual connections improve the optimization.",
+   "types": [
+    "register",
+    "collocation"
+   ],
+   "reason": "First-person opinion framing is not journal register and adds nothing; 'help the optimization' is not idiomatic English collocation.",
+   "risk": "medium"
+  },
+  {
+   "id": "p003s001",
+   "original": "However, this effect was not observed in the small dataset, and we can't rule out the possibility that the model overfits.",
+   "revised": "However, this effect was not observed in the small dataset, and we cannot rule out the possibility that the model overfits.",
+   "types": [
+    "register"
+   ],
+   "reason": "Contractions are not used in journal prose; the negation and the hedge are unchanged.",
+   "risk": "low"
+  },
+  {
+   "id": "p003s002",
+   "original": "The training time was very long, which makes a lot of experiments hard to run.",
+   "revised": "The training time was substantial, which made repeated experiments difficult to run.",
+   "types": [
+    "register",
+    "clarity"
+   ],
+   "reason": "'very long' and 'a lot of' are conversational quantifiers; 'repeated experiments' states what was actually limited.",
+   "risk": "medium"
+  }
+ ]
+}
