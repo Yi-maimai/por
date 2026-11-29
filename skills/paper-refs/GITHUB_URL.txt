@@ -1,2 +1,2 @@
-﻿https://github.com/Yi-maimai/por/tree/main/skills/paper-refs
+https://github.com/Yi-maimai/por/tree/main/skills/paper-refs
 SKILL.md

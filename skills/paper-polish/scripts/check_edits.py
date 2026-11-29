@@ -298,8 +298,8 @@ def main() -> int:
                     help="disable every check: the no-skill comparison run")
     args = ap.parse_args()
 
-    report = run(json.loads(args.units.read_text(encoding="utf-8")),
-                 json.loads(args.edits.read_text(encoding="utf-8")))
+    report = run(json.loads(args.units.read_text(encoding="utf-8-sig")),
+                 json.loads(args.edits.read_text(encoding="utf-8-sig")))
     if args.baseline:
         report = baseline_report(report)
     if args.report:

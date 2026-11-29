@@ -153,7 +153,7 @@ def test_exports():
     tmp = Path(os.environ.get("KG_SELFTEST_DIR", ".kg-selftest"))
     tmp.mkdir(parents=True, exist_ok=True)
     (tmp / "kg.graphml").write_text(graph["graphml"], encoding="utf-8")
-    reparsed = schema.parse_graphml((tmp / "kg.graphml").read_text(encoding="utf-8"))
+    reparsed = schema.parse_graphml((tmp / "kg.graphml").read_text(encoding="utf-8-sig"))
     check("written graphml reparses", len(reparsed["edges"]) == 3, "")
     check("node ids are stable across builds",
           schema.entity_id({"canonical": "residual nets"})

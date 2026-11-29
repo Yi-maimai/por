@@ -144,7 +144,7 @@ def write_csv(path: Path, notes: dict, report: dict) -> None:
 
 
 def write_claims(path: Path, notes: dict, seg_index: dict) -> None:
-    with path.open("w", encoding="utf-8") as fh:
+    with path.open("w", encoding="utf-8-sig") as fh:
         for claim in notes.get("claims") or []:
             ev = []
             for e in claim.get("evidence") or []:

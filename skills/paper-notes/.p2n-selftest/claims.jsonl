@@ -1,0 +1,1 @@
+﻿{"id": "c001", "text": "The 152-layer residual net reaches 3.57% error.", "kind": "finding", "section_id": "sec3", "confidence": "high", "evidence": [{"segment_id": "s0003", "quote": "The 152-layer residual net reaches 3.57% error on the ImageNet test set.", "page": 3}]}

@@ -45,7 +45,7 @@ def load_translation(path: Path) -> dict:
 def scaffold(segments, path: Path) -> None:
     """Write one line per segment with an empty target, ready to be filled."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as fh:
+    with path.open("w", encoding="utf-8-sig") as fh:
         for seg in segments:
             fh.write(json.dumps({
                 "id": seg["id"],

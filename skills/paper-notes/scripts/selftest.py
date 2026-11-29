@@ -172,7 +172,7 @@ def test_render():
     check("csv is written", (tmp / "notes.csv").exists(), "")
     seg_index = {s["id"]: s for s in SEGMENTS_DATA["segments"]}
     renderer.write_claims(tmp / "claims.jsonl", GOOD, seg_index)
-    rows = [json.loads(l) for l in (tmp / "claims.jsonl").read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(l) for l in (tmp / "claims.jsonl").read_text(encoding="utf-8-sig").splitlines()]
     check("claims export one per line with page", rows and rows[0]["evidence"][0]["page"] == 3,
           str(rows[:1]))
     result = renderer.build_result(GOOD, SEGMENTS_DATA, report, "demo")

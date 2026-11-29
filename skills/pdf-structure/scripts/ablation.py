@@ -94,7 +94,7 @@ def skill(pdf: Path) -> dict:
         seconds = round(time.time() - started, 2)
         if not result_path.exists():
             return {"arm": "skill", "seconds": seconds, "error": (proc.stderr or "")[-300:]}
-        data = json.loads(result_path.read_text(encoding="utf-8"))
+        data = json.loads(result_path.read_text(encoding="utf-8-sig"))
     finally:
         shutil.rmtree(out, ignore_errors=True)
 

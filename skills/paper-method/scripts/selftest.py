@@ -175,7 +175,7 @@ def test_rendering():
     tmp.mkdir(parents=True, exist_ok=True)
     build_method.write_csv(tmp / "params.csv", ["name", "value"],
                            [[p["name"], p["value"]] for p in METHODS["params"]])
-    rows = (tmp / "params.csv").read_text(encoding="utf-8").splitlines()
+    rows = (tmp / "params.csv").read_text(encoding="utf-8-sig").splitlines()
     check("params csv has a header plus every parameter", len(rows) == 5, str(len(rows)))
 
 

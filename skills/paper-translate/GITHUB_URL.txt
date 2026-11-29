@@ -1,2 +1,2 @@
-﻿https://github.com/Yi-maimai/por/tree/main/skills/paper-translate
+https://github.com/Yi-maimai/por/tree/main/skills/paper-translate
 SKILL.md

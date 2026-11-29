@@ -168,10 +168,10 @@ def test_rendering():
     tmp = Path(os.environ.get("INTRO_SELFTEST_DIR", ".intro-selftest"))
     tmp.mkdir(parents=True, exist_ok=True)
     build_intro.write_claims(tmp / "claims.csv", GOOD, pool)
-    rows = (tmp / "claims.csv").read_text(encoding="utf-8").splitlines()
+    rows = (tmp / "claims.csv").read_text(encoding="utf-8-sig").splitlines()
     check("claims table has one row per sentence", len(rows) == 6, str(len(rows)))
     build_intro.write_coverage(tmp / "coverage.csv", GOOD, pool)
-    cover = (tmp / "coverage.csv").read_text(encoding="utf-8").splitlines()
+    cover = (tmp / "coverage.csv").read_text(encoding="utf-8-sig").splitlines()
     check("coverage table lists every pool entry", len(cover) == 4, str(len(cover)))
     check("coverage marks must-cite entries", "True" in cover[1], cover[1])
 

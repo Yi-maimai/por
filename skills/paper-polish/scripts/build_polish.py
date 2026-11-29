@@ -124,7 +124,7 @@ def main() -> int:
         (args.out / "units.json").write_text(json.dumps(units_data, ensure_ascii=False, indent=1),
                                              encoding="utf-8")
     else:
-        units_data = json.loads(args.units.read_text(encoding="utf-8"))
+        units_data = json.loads(args.units.read_text(encoding="utf-8-sig"))
 
     if args.edits is None:
         # no agent-written edits yet: report what the linter found and hand back a
@@ -151,7 +151,7 @@ def main() -> int:
         (args.out / "edits.template.json").write_text(
             json.dumps({"edits": template}, ensure_ascii=False, indent=1), encoding="utf-8")
     else:
-        edits_data = json.loads(args.edits.read_text(encoding="utf-8"))
+        edits_data = json.loads(args.edits.read_text(encoding="utf-8-sig"))
         report = checker.run(units_data, edits_data)
     if args.strict and report["status"] == "partial":
         report["status"] = "failed"
@@ -204,7 +204,7 @@ def _case_id(case_arg) -> str | None:
     if not path.exists():
         return None
     try:
-        case = json.loads(path.read_text(encoding="utf-8"))
+        case = json.loads(path.read_text(encoding="utf-8-sig"))
         return case.get("case_id") or case.get("id")
     except Exception:
         return None

@@ -41,7 +41,7 @@ def parse_one(pdf: Path, work: Path, backend: str | None) -> dict:
     result_path = out / "result.json"
     if result_path.exists():
         try:
-            result = json.loads(result_path.read_text(encoding="utf-8"))
+            result = json.loads(result_path.read_text(encoding="utf-8-sig"))
         except json.JSONDecodeError:
             result = {}
         checks = (result.get("checks") or {}).get("checks") or {}
@@ -116,7 +116,7 @@ def main() -> int:
     }
 
     if args.baseline and args.baseline.exists():
-        base = json.loads(args.baseline.read_text(encoding="utf-8"))
+        base = json.loads(args.baseline.read_text(encoding="utf-8-sig"))
         base_rows = {r["file"]: r for r in base.get("rows", [])}
         deltas = []
         for r in rows:
@@ -146,7 +146,7 @@ def main() -> int:
         args.json.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.csv:
         import csv
-        with args.csv.open("w", newline="", encoding="utf-8") as fh:
+        with args.csv.open("w", newline="", encoding="utf-8-sig") as fh:
             w = csv.DictWriter(fh, fieldnames=COLUMNS, extrasaction="ignore")
             w.writeheader()
             w.writerows(rows)

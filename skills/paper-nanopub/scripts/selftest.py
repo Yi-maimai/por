@@ -146,7 +146,7 @@ def test_exports():
     path = tmp / "nanopubs.trig"
     path.write_text(trig, encoding="utf-8")
     check("trig round-trips through rdflib",
-          checker.check(path.read_text(encoding="utf-8"), SEGMENTS, PAPER)["nanopubs"] == 2,
+          checker.check(path.read_text(encoding="utf-8-sig"), SEGMENTS, PAPER)["nanopubs"] == 2,
           "")
 
 

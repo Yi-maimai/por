@@ -275,7 +275,7 @@ def test_pipeline():
         check("pipeline coverage high", cov["coverage_ratio"] > 0.95, str(cov))
         check("markdown written", (out / "document.md").exists())
         check("elements jsonl written", (out / "elements.jsonl").exists())
-        md = (out / "document.md").read_text(encoding="utf-8")
+        md = (out / "document.md").read_text(encoding="utf-8-sig")
         check("markdown keeps table", "| Sample |" in md, md[:80])
         check("markdown keeps equation", "<sup>2</sup>" in md, "")
     finally:

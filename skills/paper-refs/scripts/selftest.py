@@ -171,7 +171,7 @@ def test_exports():
     report = checker.check(GOOD, "vancouver")
     (tmp / "checks.json").write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
     build_refs.write_citation_map(tmp / "map.csv", GOOD, GOOD["entries"])
-    rows = (tmp / "map.csv").read_text(encoding="utf-8").splitlines()
+    rows = (tmp / "map.csv").read_text(encoding="utf-8-sig").splitlines()
     check("citation map has one row per citation", len(rows) == 3, str(len(rows)))
     check("citation map resolves the entry", rows[1].split(",")[4].strip() == "1", rows[1])
 

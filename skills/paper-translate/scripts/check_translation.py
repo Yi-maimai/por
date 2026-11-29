@@ -63,7 +63,7 @@ def load_translation(path: Path) -> dict:
     dupes = []
     if not path.exists():
         return {"items": out, "dupes": ["translation file missing"]}
-    for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for line_no, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
         line = line.strip()
         if not line:
             continue

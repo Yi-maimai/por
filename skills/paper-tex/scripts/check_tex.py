@@ -214,7 +214,7 @@ def check_template(root: Path, sources: list[tex.Source], issues: list[dict]) ->
     paper_path = root / "paper.json"
     if paper_path.exists():
         try:
-            paper = json.loads(paper_path.read_text(encoding="utf-8"))
+            paper = json.loads(paper_path.read_text(encoding="utf-8-sig"))
         except Exception:
             paper = {}
     for item, pattern in tex.TEMPLATE_ITEMS.items():
@@ -238,7 +238,7 @@ def check_repro(root: Path, sources: list[tex.Source], issues: list[dict]) -> di
                        "severity": "hard"})
         return info
     try:
-        data = json.loads(build_path.read_text(encoding="utf-8"))
+        data = json.loads(build_path.read_text(encoding="utf-8-sig"))
     except Exception as exc:
         issues.append({"kind": "repro_unreadable", "detail": str(exc), "severity": "hard"})
         return info

@@ -204,8 +204,8 @@ def main() -> int:
     ap.add_argument("--report", type=Path, default=None)
     args = ap.parse_args()
 
-    doc = json.loads(args.intro.read_text(encoding="utf-8"))
-    pool = load_pool(json.loads(args.pool.read_text(encoding="utf-8")))
+    doc = json.loads(args.intro.read_text(encoding="utf-8-sig"))
+    pool = load_pool(json.loads(args.pool.read_text(encoding="utf-8-sig")))
     report = check(doc, pool)
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1),

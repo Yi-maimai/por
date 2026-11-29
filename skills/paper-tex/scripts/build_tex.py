@@ -265,7 +265,7 @@ def main() -> int:
         (args.out / "paper.json").write_text(json.dumps(paper, ensure_ascii=False, indent=1),
                                              encoding="utf-8")
     else:
-        paper = json.loads(args.paper.read_text(encoding="utf-8"))
+        paper = json.loads(args.paper.read_text(encoding="utf-8-sig"))
     project = write_project(paper, args.out)
     report = check_tex.check(args.out, args.compile, "main.tex")
     # the contract asks editable outputs to ship an inspectable preview; without an
@@ -412,7 +412,7 @@ def _case_id(case_arg) -> str | None:
     if not path.exists():
         return None
     try:
-        case = json.loads(path.read_text(encoding="utf-8"))
+        case = json.loads(path.read_text(encoding="utf-8-sig"))
         return case.get("case_id") or case.get("id")
     except Exception:
         return None

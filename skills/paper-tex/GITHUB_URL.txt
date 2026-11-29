@@ -1,2 +1,2 @@
-﻿https://github.com/Yi-maimai/por/tree/main/skills/paper-tex
+https://github.com/Yi-maimai/por/tree/main/skills/paper-tex
 SKILL.md

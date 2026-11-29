@@ -1,2 +1,2 @@
-﻿https://github.com/Yi-maimai/por/tree/main/skills/paper-polish
+https://github.com/Yi-maimai/por/tree/main/skills/paper-polish
 SKILL.md

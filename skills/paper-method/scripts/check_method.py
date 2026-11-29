@@ -238,8 +238,8 @@ def main() -> int:
     ap.add_argument("--report", type=Path, default=None)
     args = ap.parse_args()
 
-    report = check(json.loads(args.methods.read_text(encoding="utf-8")),
-                   json.loads(args.facts.read_text(encoding="utf-8")))
+    report = check(json.loads(args.methods.read_text(encoding="utf-8-sig")),
+                   json.loads(args.facts.read_text(encoding="utf-8-sig")))
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1),
                                encoding="utf-8")

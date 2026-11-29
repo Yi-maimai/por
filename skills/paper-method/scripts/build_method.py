@@ -129,8 +129,8 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true")
     args = ap.parse_args()
 
-    methods = json.loads(args.methods.read_text(encoding="utf-8"))
-    facts = json.loads(args.facts.read_text(encoding="utf-8"))
+    methods = json.loads(args.methods.read_text(encoding="utf-8-sig"))
+    facts = json.loads(args.facts.read_text(encoding="utf-8-sig"))
     report = checker.check(methods, facts)
     if args.strict and report["status"] == "partial":
         report["status"] = "failed"
@@ -183,7 +183,7 @@ def _case_id(case_arg) -> str | None:
     if not path.exists():
         return None
     try:
-        case = json.loads(path.read_text(encoding="utf-8"))
+        case = json.loads(path.read_text(encoding="utf-8-sig"))
         return case.get("case_id") or case.get("id")
     except Exception:
         return None

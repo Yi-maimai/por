@@ -1,2 +1,2 @@
-﻿https://github.com/Yi-maimai/por/tree/main/skills/pdf-structure
+https://github.com/Yi-maimai/por/tree/main/skills/pdf-structure
 SKILL.md

@@ -639,7 +639,7 @@ def main() -> int:
                             ocr_dpi=args.ocr_dpi,
                             ocr_max_pages=args.ocr_max_pages)
     write_json(args.out / "segments.json", result)
-    with (args.out / "segments.jsonl").open("w", encoding="utf-8") as fh:
+    with (args.out / "segments.jsonl").open("w", encoding="utf-8-sig") as fh:
         for s in result.get("segments") or []:
             fh.write(json.dumps(s, ensure_ascii=False) + "\n")
     summary = {

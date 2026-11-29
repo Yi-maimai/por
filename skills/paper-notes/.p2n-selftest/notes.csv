@@ -1,0 +1,23 @@
+kind,id,section,heading,text,evidence,page
+card,title,,,Deep Residual Learning,,
+card,authors,,,K. He et al.,,
+card,year,,,2016,,
+card,venue,,,CVPR,,
+card,field,,,computer vision,,
+card,research_question,,,Can deeper networks be trained as easily as shallow ones?,,
+card,data,,,ImageNet,,
+card,method,,,residual learning with shortcut connections,,
+card,conditions,,,"normalized initialization, BN",,
+card,findings,,,152-layer residual net reaches 3.57% error,,
+card,limitations,,,evaluated mainly on image classification,,
+field,n01,sec1,1. Introduction,research_question: why deeper nets are harder to train,,1
+field,n01,sec1,1. Introduction,gap: degradation is not caused by overfitting,,1
+field,n01,sec1,1. Introduction,contributions: residual framework,,1
+field,n02,sec2,2. Deep Residual Learning,data: ImageNet,,2
+field,n02,sec2,2. Deep Residual Learning,method: learn residual functions,,2
+field,n02,sec2,2. Deep Residual Learning,conditions: normalized initialization,,2
+field,n02,sec2,2. Deep Residual Learning,assumptions: identity mapping is optimal,,2
+field,n03,sec3,3. Experiments,findings: 152-layer net wins,,3
+field,n03,sec3,3. Experiments,numbers: 3.57% top-5 error,,3
+field,n03,sec3,3. Experiments,comparisons: VGG,,3
+claim,c001,sec3,,The 152-layer residual net reaches 3.57% error.,s0003,3

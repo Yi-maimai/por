@@ -226,7 +226,7 @@ def main() -> int:
     ap.add_argument("--report", type=Path, default=None)
     args = ap.parse_args()
 
-    trig_text = args.trig.read_text(encoding="utf-8")
+    trig_text = args.trig.read_text(encoding="utf-8-sig")
     segments = read_json(args.segments) if args.segments and args.segments.exists() else None
     report = check(trig_text, segments, None)
     if args.report:

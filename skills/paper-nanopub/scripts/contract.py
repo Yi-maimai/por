@@ -57,7 +57,7 @@ def apply(result: dict, case_path) -> dict:
             result.setdefault("output_contract_note",
                               f"case file not found at {case_path}; contract fields unknown")
             return result
-        case = json.loads(path.read_text(encoding="utf-8"))
+        case = json.loads(path.read_text(encoding="utf-8-sig"))
     except Exception as exc:  # pragma: no cover - defensive
         result.setdefault("output_contract", {})
         result["output_contract_note"] = f"case file unreadable: {exc}"
