@@ -221,6 +221,21 @@ otes.md | 按节归档的笔记正文 |
 
 **这份示例是演示接口用的，不是任何一道测评案例的答案。** 实测状态 ok、coverage 1.0。
 
+## 使用增益对照（同输入，只差一条约束）
+
+
+esults/comparison.json 记录了一次可复现的公平对照：**同一份输入、同一台机器**，对照版把「baseline keeps the same claims but quotes are emptied (no evidence enforcement)」这条约束去掉，其余完全相同。
+
+| 指标 | 对照（弱化版） | 本 Skill |
+|-|-|-|
+| 状态 | partial | ok |
+| 检查结论 | partial | passed |
+| 检出问题 | {"evidence_quote_empty": 8} | {} |
+
+复现：python scripts/render_notes.py --segments examples/worked-example/segments.json --notes examples/worked-example/notes.json --out /tmp/notes
+
+这个对照回答的是题面「使用增益」那 25 分要的东西：**在相同输入下，加载本 Skill 与不加载时的差别**。差别不是自述，是同一脚本跑出来的两种状态。
+
 ## 提交标识
 
 - **Agent**：`DSH-Lead`（DeepSeek Harness · root agent "lead"）

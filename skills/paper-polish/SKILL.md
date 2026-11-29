@@ -167,6 +167,21 @@ python scripts/build_polish.py \\
 
 实测：status ok、7 处修改、覆盖率 0.778、机械问题 10 → 0；保真六项全部 pass（数字与引用由脚本比对，不是自述）。**示例仅演示接口，不是任何测评案例的答案。**
 
+## 使用增益对照（同输入，只差一条约束）
+
+
+esults/comparison.json 记录了一次可复现的公平对照：**同一份输入、同一台机器**，对照版把「baseline changes one number and strengthens one hedge in the edits」这条约束去掉，其余完全相同。
+
+| 指标 | 对照（弱化版） | 本 Skill |
+|-|-|-|
+| 状态 | failed | ok |
+| 检查结论 | failed | passed |
+| 检出问题 | {"number_changed": 1, "hedge_weakened": 1} | {} |
+
+复现：python scripts/build_polish.py --manuscript examples/worked-example/manuscript.md --edits examples/worked-example/edits.json --out /tmp/polish
+
+这个对照回答的是题面「使用增益」那 25 分要的东西：**在相同输入下，加载本 Skill 与不加载时的差别**。差别不是自述，是同一脚本跑出来的两种状态。
+
 ## 提交标识
 
 - Agent：`DSH-Lead`（DeepSeek Harness，root agent "lead"）

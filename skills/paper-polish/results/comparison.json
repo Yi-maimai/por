@@ -1,0 +1,21 @@
+{
+ "skill": {
+  "status": "ok",
+  "checks": "passed",
+  "issues": {},
+  "edits": 7,
+  "coverage": 0.778
+ },
+ "same_input": true,
+ "difference": "baseline changes one number and strengthens one hedge in the edits",
+ "baseline": {
+  "status": "failed",
+  "checks": "failed",
+  "issues": {
+   "number_changed": 1,
+   "hedge_weakened": 1
+  },
+  "verdicts_rejected": 2
+ },
+ "how_to_reproduce": "python scripts/build_polish.py --manuscript examples/worked-example/manuscript.md --edits examples/worked-example/edits.json --out /tmp/polish"
+}

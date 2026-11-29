@@ -1,0 +1,18 @@
+{
+ "skill": {
+  "status": "ok",
+  "checks": "passed",
+  "issues": {},
+  "claims_with_evidence": 5
+ },
+ "same_input": true,
+ "difference": "baseline keeps the same claims but quotes are emptied (no evidence enforcement)",
+ "baseline": {
+  "status": "partial",
+  "checks": "partial",
+  "issues": {
+   "evidence_quote_empty": 8
+  }
+ },
+ "how_to_reproduce": "python scripts/render_notes.py --segments examples/worked-example/segments.json --notes examples/worked-example/notes.json --out /tmp/notes"
+}

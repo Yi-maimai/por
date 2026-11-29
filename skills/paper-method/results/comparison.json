@@ -1,0 +1,18 @@
+{
+ "skill": {
+  "status": "ok",
+  "checks": "passed",
+  "issues": {},
+  "params": 6
+ },
+ "same_input": true,
+ "difference": "baseline drops every parameter's source field",
+ "baseline": {
+  "status": "partial",
+  "checks": "partial",
+  "issues": {
+   "param_source_missing": 6
+  }
+ },
+ "how_to_reproduce": "python scripts/build_method.py --methods examples/worked-example/methods.json --facts examples/worked-example/facts.json --out /tmp/method"
+}

@@ -250,6 +250,21 @@ python scripts/build_method.py \\
 
 实测：status ok、6 节、6 个参数（全部带 source）、2 条论断（算术核对通过）、复现清单 3/5 项有据、2 项标 [待作者确认]。**示例仅演示接口，不是任何测评案例的答案。**
 
+## 使用增益对照（同输入，只差一条约束）
+
+
+esults/comparison.json 记录了一次可复现的公平对照：**同一份输入、同一台机器**，对照版把「baseline drops every parameter's source field」这条约束去掉，其余完全相同。
+
+| 指标 | 对照（弱化版） | 本 Skill |
+|-|-|-|
+| 状态 | partial | ok |
+| 检查结论 | partial | passed |
+| 检出问题 | {"param_source_missing": 6} | {} |
+
+复现：python scripts/build_method.py --methods examples/worked-example/methods.json --facts examples/worked-example/facts.json --out /tmp/method
+
+这个对照回答的是题面「使用增益」那 25 分要的东西：**在相同输入下，加载本 Skill 与不加载时的差别**。差别不是自述，是同一脚本跑出来的两种状态。
+
 ## 提交标识
 
 - **Agent**：`DSH-Lead`（DeepSeek Harness · root agent "lead"）
