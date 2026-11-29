@@ -1,0 +1,807 @@
+{
+ "case_id": null,
+ "status": "ok",
+ "document": {
+  "path": "D:\\DSH\\papers\\resnet-1512.03385.pdf",
+  "sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+  "pages": 12,
+  "backend": "pymupdf",
+  "geometry": true,
+  "body_font_size": 10.0
+ },
+ "paper_card": {
+  "title": "Deep Residual Learning for Image Recognition",
+  "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
+  "year": "2016",
+  "venue": "CVPR",
+  "field": "计算机视觉 / 深度网络训练",
+  "research_question": "加深网络是否只是堆叠更多层？深网络为何出现退化？",
+  "data": "ImageNet 2012（1000 类）、CIFAR-10、PASCAL VOC、MS COCO",
+  "method": "残差学习：学习 F(x)+x，用恒等捷径连接实现",
+  "conditions": "配合归一化初始化与 BatchNorm；极深网络需在 34 层以上才有明显收益",
+  "findings": "152 层残差网络取得 3.57% top-5 错误率；退化由优化困难而非过拟合导致",
+  "limitations": "主要在分类任务上验证；表格与公式为原文结构，未做独立复算"
+ },
+ "blocks": [
+  {
+   "block_id": "n01",
+   "section_id": "sec2",
+   "heading": "Abstract",
+   "level": 1,
+   "page": 1,
+   "role": "abstract",
+   "segment_ids": [
+    "s0003",
+    "s0005",
+    "s0009",
+    "s0010",
+    "s0011",
+    "s0012",
+    "s0013",
+    "s0014"
+   ],
+   "n_segments": 8,
+   "required_fields": [
+    "purpose",
+    "method",
+    "findings",
+    "claims"
+   ],
+   "fields": {
+    "purpose": "提出残差学习框架，使极深网络的训练不再随深度增加而退化",
+    "method": "把层重新表述为学习相对于输入的残差函数 F(x)+x，用恒等捷径连接实现",
+    "findings": "152 层残差网络比 VGG 深 8 倍但复杂度更低；集成取得 3.57% 的 ImageNet 错误率",
+    "claims": "深度带来的精度收益可以在不退化的情况下取得"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0003",
+     "quote": "Deeper neural networks are more difficult to train.",
+     "page": 1
+    },
+    {
+     "segment_id": "s0016",
+     "quote": "Deep convolutional neural networks [22, 21] have led to a series of breakthroughs",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "block_id": "n02",
+   "section_id": "sec3",
+   "heading": "1. Introduction",
+   "level": 1,
+   "page": 1,
+   "role": "introduction",
+   "segment_ids": [
+    "s0016",
+    "s0018",
+    "s0019",
+    "s0020",
+    "s0021",
+    "s0022",
+    "s0027",
+    "s0028",
+    "s0029",
+    "s0030",
+    "s0031",
+    "s0032",
+    "s0033",
+    "s0034",
+    "s0035",
+    "s0036"
+   ],
+   "n_segments": 16,
+   "required_fields": [
+    "research_question",
+    "gap",
+    "contributions"
+   ],
+   "fields": {
+    "research_question": "加深网络是否只是简单地堆叠更多层？",
+    "gap": "更深的网络一旦能收敛，就会出现退化：训练误差反而升高，且并非过拟合",
+    "contributions": "给出残差学习框架、在 ImageNet/CIFAR-10 上的系统实验、以及检测与定位任务上的迁移结果"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0018",
+     "quote": "learning better networks as easy as stacking more layers",
+     "page": 1
+    },
+    {
+     "segment_id": "s0046",
+     "quote": "Let us consider H(x) as an underlying mapping to be fit by a few stacked layers",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "block_id": "n03",
+   "section_id": "sec4",
+   "heading": "2. Related Work",
+   "level": 1,
+   "page": 2,
+   "role": "related",
+   "segment_ids": [
+    "s0038",
+    "s0039",
+    "s0040",
+    "s0041",
+    "s0042",
+    "s0043"
+   ],
+   "n_segments": 6,
+   "required_fields": [
+    "prior_work",
+    "gap"
+   ],
+   "fields": {
+    "prior_work": "VLAD / Fisher Vector 用残差向量编码；多重网格与分层基预处理把问题化为多尺度残差",
+    "gap": "这些做法说明残差重构有利于优化，但没有把它用于极深网络的训练范式"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0038",
+     "quote": "Residual Representations.",
+     "page": 2
+    },
+    {
+     "segment_id": "s0039",
+     "quote": "the widely used Multigrid method [3] reformulates the system",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "block_id": "n04",
+   "section_id": "sec6",
+   "heading": "3.1. Residual Learning",
+   "level": 2,
+   "page": 3,
+   "role": "section",
+   "segment_ids": [
+    "s0046",
+    "s0047",
+    "s0049",
+    "s0050",
+    "s0051"
+   ],
+   "n_segments": 5,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "把期望映射 H(x) 改写为 F(x)+x，让堆叠层只学残差",
+    "key_points": "若恒等映射最优，把残差推零比用非线性层拟合恒等映射更容易"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0047",
+     "quote": "approximate a residual function F(x) := H(x) -x",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "block_id": "n05",
+   "section_id": "sec7",
+   "heading": "3.2. Identity Mapping by Shortcuts",
+   "level": 2,
+   "page": 3,
+   "role": "section",
+   "segment_ids": [
+    "s0053",
+    "s0054",
+    "s0057",
+    "s0058",
+    "s0059",
+    "s0060",
+    "s0061",
+    "s0062",
+    "s0064",
+    "s0065",
+    "s0066"
+   ],
+   "n_segments": 11,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "给出残差块的实现形式 y = F(x, {Wi}) + x",
+    "key_points": "恒等捷径不增加参数与计算量；维度不匹配时用投影捷径"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0053",
+     "quote": "We adopt residual learning to every few stacked layers.",
+     "page": 3
+    },
+    {
+     "segment_id": "s0054",
+     "quote": "y = F(x, {Wi}) + x.",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "block_id": "n06",
+   "section_id": "sec8",
+   "heading": "3.3. Network Architectures",
+   "level": 2,
+   "page": 3,
+   "role": "section",
+   "segment_ids": [
+    "s0068",
+    "s0069",
+    "s0070",
+    "s0071",
+    "s0088",
+    "s0091",
+    "s0092",
+    "s0093",
+    "s0094",
+    "s0095"
+   ],
+   "n_segments": 10,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "定义 plain 网络与残差网络的对照结构，便于比较退化现象",
+    "key_points": "plain 基线沿用 VGG 的设计哲学，残差版本只在其中插入捷径"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0069",
+     "quote": "Plain Network.",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "block_id": "n07",
+   "section_id": "sec9",
+   "heading": "3.4. Implementation",
+   "level": 2,
+   "page": 4,
+   "role": "section",
+   "segment_ids": [
+    "s0097",
+    "s0098"
+   ],
+   "n_segments": 2,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "说明训练细节，使结果可复现",
+    "key_points": "ImageNet 上沿用 [21, 41] 的实践：短边随机采样 [256, 480]、10-crop 测试"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0097",
+     "quote": "Our implementation for ImageNet follows the practice in [21, 41].",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "block_id": "n08",
+   "section_id": "sec11",
+   "heading": "4.1. ImageNet Classification",
+   "level": 2,
+   "page": 4,
+   "role": "section",
+   "segment_ids": [
+    "s0101",
+    "s0102",
+    "s0103",
+    "s0104",
+    "s0110",
+    "s0111",
+    "s0118",
+    "s0123",
+    "s0124",
+    "s0125",
+    "s0126",
+    "s0127",
+    "s0128",
+    "s0129",
+    "s0130",
+    "s0131",
+    "s0132",
+    "s0133",
+    "s0134",
+    "s0137",
+    "s0138",
+    "s0139",
+    "s0141",
+    "s0142",
+    "s0143",
+    "s0145",
+    "s0146",
+    "s0147",
+    "s0148",
+    "s0152",
+    "s0153",
+    "s0154",
+    "s0155",
+    "s0156",
+    "s0157",
+    "s0158",
+    "s0159",
+    "s0160",
+    "s0161",
+    "s0162",
+    "s0163",
+    "s0164",
+    "s0165"
+   ],
+   "n_segments": 43,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "在 ImageNet 2012 上评估残差网络",
+    "key_points": "1000 类、128 万训练图像；报告 top-1 与 top-5 错误率"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0101",
+     "quote": "We evaluate our method on the ImageNet 2012 classification dataset [36] that consists of 1000 classes.",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "block_id": "n09",
+   "section_id": "sec12",
+   "heading": "4.2. CIFAR-10 and Analysis",
+   "level": 2,
+   "page": 7,
+   "role": "section",
+   "segment_ids": [
+    "s0167",
+    "s0168",
+    "s0170",
+    "s0171",
+    "s0172",
+    "s0174",
+    "s0175",
+    "s0176",
+    "s0177",
+    "s0178",
+    "s0179",
+    "s0180",
+    "s0181",
+    "s0191",
+    "s0198",
+    "s0199",
+    "s0200",
+    "s0201",
+    "s0202",
+    "s0203",
+    "s0204",
+    "s0205",
+    "s0206",
+    "s0207",
+    "s0211",
+    "s0214",
+    "s0215"
+   ],
+   "n_segments": 27,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "在 CIFAR-10 上做更细的分析，验证退化与残差的作用",
+    "key_points": "5 万训练 / 1 万测试图像、10 类；可训练到 100 层以上并探索 1000 层"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0167",
+     "quote": "We conducted more studies on the CIFAR-10 dataset [20], which consists of 50k training images and 10k testing images in 10 classes.",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "block_id": "n10",
+   "section_id": "sec13",
+   "heading": "4.3. Object Detection on PASCAL and MS COCO",
+   "level": 2,
+   "page": 8,
+   "role": "section",
+   "segment_ids": [
+    "s0217",
+    "s0218"
+   ],
+   "n_segments": 2,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "验证残差网络在检测任务上的泛化能力",
+    "key_points": "在 PASCAL VOC 与 MS COCO 上按检测基线协议评估"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0217",
+     "quote": "Our method has good generalization performance on other recognition tasks.",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "block_id": "n11",
+   "section_id": "sec15",
+   "heading": "A. Object Detection Baselines",
+   "level": 1,
+   "page": 10,
+   "role": "section",
+   "segment_ids": [
+    "s0277",
+    "s0278",
+    "s0279",
+    "s0281",
+    "s0283",
+    "s0284",
+    "s0285"
+   ],
+   "n_segments": 7,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "附录 A：说明检测实验所用的基线方法",
+    "key_points": "基于 Faster R-CNN [32]，模型由 ImageNet 分类权重初始化"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0277",
+     "quote": "In this section we introduce our detection method based on the baseline Faster R-CNN [32] system.",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "block_id": "n12",
+   "section_id": "sec16",
+   "heading": "B. Object Detection Improvements",
+   "level": 1,
+   "page": 10,
+   "role": "section",
+   "segment_ids": [
+    "s0287",
+    "s0288",
+    "s0289",
+    "s0290",
+    "s0291",
+    "s0292",
+    "s0293",
+    "s0294",
+    "s0298",
+    "s0300",
+    "s0302",
+    "s0303",
+    "s0306",
+    "s0308",
+    "s0311",
+    "s0312",
+    "s0313",
+    "s0314",
+    "s0315",
+    "s0317",
+    "s0318",
+    "s0321",
+    "s0322",
+    "s0324",
+    "s0326",
+    "s0327",
+    "s0330",
+    "s0332",
+    "s0333",
+    "s0334"
+   ],
+   "n_segments": 30,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "附录 B：报告为竞赛所做的检测改进",
+    "key_points": "改进基于深度特征，因此也应能从更深的网络中受益"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0287",
+     "quote": "For completeness, we report the improvements made for the competitions.",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "block_id": "n13",
+   "section_id": "sec17",
+   "heading": "C. ImageNet Localization",
+   "level": 1,
+   "page": 12,
+   "role": "section",
+   "segment_ids": [
+    "s0336",
+    "s0337",
+    "s0338",
+    "s0339",
+    "s0344",
+    "s0345",
+    "s0346",
+    "s0347",
+    "s0348",
+    "s0349"
+   ],
+   "n_segments": 10,
+   "required_fields": [
+    "purpose",
+    "key_points"
+   ],
+   "fields": {
+    "purpose": "附录 C：说明 ImageNet 定位任务的解法",
+    "key_points": "把分类与定位结合，基于 RPN [32] 框架做修改"
+   },
+   "evidence": [
+    {
+     "segment_id": "s0336",
+     "quote": "The ImageNet Localization (LOC) task [36] requires to classify and localize the objects.",
+     "page": 12
+    }
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "c001",
+   "kind": "finding",
+   "section_id": "sec2",
+   "confidence": "high",
+   "text": "残差网络可加深到 152 层，其集成在 ImageNet 上取得 3.57% 的 top-5 错误率",
+   "evidence": [
+    {
+     "segment_id": "s0003",
+     "quote": "residual nets with a depth of up to 152 layers",
+     "page": 1
+    },
+    {
+     "segment_id": "s0165",
+     "quote": "This leads to 3.57% top-5 error on the test set",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "c002",
+   "kind": "method",
+   "section_id": "sec5",
+   "confidence": "high",
+   "text": "残差块把目标映射改写为 F(x)+x，恒等捷径不引入额外参数",
+   "evidence": [
+    {
+     "segment_id": "s0047",
+     "quote": "approximate a residual function F(x) := H(x) -x",
+     "page": 3
+    },
+    {
+     "segment_id": "s0053",
+     "quote": "We adopt residual learning to every few stacked layers.",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "c003",
+   "kind": "problem",
+   "section_id": "sec3",
+   "confidence": "high",
+   "text": "更深的 plain 网络会出现退化：训练误差随深度上升，而不是过拟合",
+   "evidence": [
+    {
+     "segment_id": "s0018",
+     "quote": "An obstacle to answering this question was the notorious problem of vanishing/exploding gradients",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "c004",
+   "kind": "data",
+   "section_id": "sec9",
+   "confidence": "high",
+   "text": "ImageNet 2012 含 1000 类，训练图像 1.28 million 张",
+   "evidence": [
+    {
+     "segment_id": "s0101",
+     "quote": "trained on the 1.28 million training images",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "c005",
+   "kind": "generalization",
+   "section_id": "sec11",
+   "confidence": "medium",
+   "text": "同一套残差特征可直接迁移到检测任务，并在 PASCAL VOC 与 MS COCO 上评估",
+   "evidence": [
+    {
+     "segment_id": "s0217",
+     "quote": "Our method has good generalization performance on other recognition tasks.",
+     "page": 8
+    },
+    {
+     "segment_id": "s0277",
+     "quote": "based on the baseline Faster R-CNN [32] system",
+     "page": 10
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "term": "residual function",
+   "definition": "堆叠层学习相对于输入的差值映射 F(x)，而非直接拟合 H(x)",
+   "segment_id": "s0047",
+   "kind": "concept"
+  },
+  {
+   "term": "shortcut connection",
+   "definition": "跳过一层或多层、执行恒等映射的连接，输出与堆叠层输出相加",
+   "segment_id": "s0053",
+   "kind": "concept"
+  },
+  {
+   "term": "degradation",
+   "definition": "网络加深后训练误差反升的现象，与过拟合不同",
+   "segment_id": "s0018",
+   "kind": "problem"
+  },
+  {
+   "term": "plain network",
+   "definition": "仅堆叠卷积层、不含捷径的对照网络",
+   "segment_id": "s0069",
+   "kind": "baseline"
+  }
+ ],
+ "limitations": [
+  {
+   "text": "结论主要在图像分类上验证；检测/定位为迁移实验，未系统覆盖其他模态",
+   "reported_in_paper": true,
+   "evidence": [
+    {
+     "segment_id": "s0217",
+     "quote": "Our method has good generalization performance on other recognition tasks.",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "text": "深度收益在 1000 层时是否仍成立，论文只给出 CIFAR-10 上 1000 层的探索，未给通用判据",
+   "reported_in_paper": true,
+   "evidence": [
+    {
+     "segment_id": "s0167",
+     "quote": "We conducted more studies on the CIFAR-10 dataset [20]",
+     "page": 7
+    }
+   ]
+  }
+ ],
+ "open_questions": [
+  "1000 层时精度下降的原因（论文提到但仍属开放问题）",
+  "恒等捷径与投影捷径的收益边界"
+ ],
+ "checks": {
+  "status": "passed",
+  "structure": {
+   "issues": [],
+   "blocks": 13,
+   "paper_body_sections": 13,
+   "coverage": 1.0,
+   "pass": true
+  },
+  "fields": {
+   "issues": [],
+   "pass": true
+  },
+  "evidence": {
+   "issues": [],
+   "pass": true
+  },
+  "reuse": {
+   "issues": [],
+   "pass": true
+  },
+  "issues_by_kind": {},
+  "needs_human": [],
+  "pass": true
+ },
+ "quality": {
+  "segments": 349,
+  "damaged_segments": 1,
+  "damaged_ratio": 0.003,
+  "median_chars_per_segment": 87,
+  "verdict": "ok"
+ },
+ "uncertainty": [
+  "1 of 381 segments carry corrupted glyphs (e.g. superscripts, symbols rendered as U+E000-F8FF); OCR of those pages is recommended before trusting their translation",
+  "误差棒的具体数值未在正文给出，只给出「3 次重复的标准差」这一说明（Figure 1 题注）",
+  "训练超参（学习率、迭代次数、数据增强）分散在附录与表格中，本次未逐项核对"
+ ],
+ "changes": [
+  "24 text fragment(s) were pieces of one visual line and were merged (1748 → 1724); otherwise every word would become a segment",
+  "35 duplicate segment(s) on the same page were folded into one (the same text was extracted twice)",
+  "1 segment(s) contain Private-Use-Area glyphs: the PDF font has no Unicode mapping for those characters, so they cannot be translated reliably",
+  "127 short text fragment(s) were classified as figure labels (axis/legend text) and are not translated as prose"
+ ],
+ "artifacts": {
+  "notes": "notes.md",
+  "csv": "notes.csv",
+  "claims": "claims.jsonl",
+  "segments": "segments.json"
+ },
+ "output_contract": {},
+ "output_contract_note": "case file not found at None; contract fields unknown",
+ "quant_results": [
+  {
+   "metric": "ImageNet top-5 error (ensemble)",
+   "value": "3.57%",
+   "baseline": null,
+   "condition": "152-layer ResNet, ensemble",
+   "page": 2,
+   "quote": "Our 152-layer residual net is the deepest network ever presented on ImageNet"
+  },
+  {
+   "metric": "ImageNet top-5 validation error (single model)",
+   "value": "4.49%",
+   "baseline": null,
+   "condition": "152-layer ResNet, single model",
+   "page": 7,
+   "quote": "Our 152-layer ResNet has a single-model top-5 validation error of 4.49%."
+  },
+  {
+   "metric": "COCO mAP relative improvement",
+   "value": "28%",
+   "baseline": "VGG-16 features",
+   "condition": "Faster R-CNN, ResNet-101 backbone",
+   "page": 10,
+   "quote": "ResNet-101 has a 6% increase of mAP@[.5, .95] over VGG-16, which is a 28% relative improvement"
+  },
+  {
+   "metric": "ResNet-34 vs ResNet-18",
+   "value": "+2.8%",
+   "baseline": "ResNet-18",
+   "condition": "ImageNet, residual learning",
+   "page": 5,
+   "quote": "the 34-layer ResNet is better than the 18-layer ResNet (by 2.8%)"
+  },
+  {
+   "metric": "FLOPs of 152-layer vs VGG",
+   "value": "11.3B",
+   "baseline": "VGG-16 15.3B / VGG-19 19.6B",
+   "condition": "152-layer ResNet",
+   "page": 7,
+   "quote": "the 152-layer ResNet (11.3 billion FLOPs) still has lower complexity than VGG-16/19 nets"
+  }
+ ],
+ "takeaways": [
+  "残差连接解决的是**优化困难**（深层训练误差反而更高），不是过拟合——判断依据是训练误差曲线，不是测试误差。",
+  "合并/瓶颈结构下 FLOPs 与精度不是同向关系：152 层反而比 VGG 更省算力，复现时要固定 FLOPs 口径再比精度。",
+  "退化现象的对照必须用 plain 网络（同深度无捷径），否则无法把收益归因到恒等映射。"
+ ]
+}

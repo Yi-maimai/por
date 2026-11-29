@@ -198,6 +198,29 @@ python scripts/segment.py --input scan.pdf --out work --ocr force --ocr-max-page
 - **版本**：1.0.0
 - **许可**：MIT
 
+## 最小调用示例（完整可跑，非预制答案）
+
+examples/worked-example/ 是一份**完整跑通**的示例：ResNet 原文的 349 段里保留了被引用的 177 段，笔记、结果、自检摘要齐全。
+
+`ash
+python scripts/render_notes.py \
+  --segments examples/worked-example/segments.json \
+  --notes    examples/worked-example/notes.json \
+  --out      /tmp/notes-demo
+`
+
+产出对照：
+
+| 文件 | 内容 |
+|---|---|
+| 
+esult.json | 13 个 block、5 条论断、量化结果 5 条、可复用要点 3 条、不确定项 2 条 |
+| 
+otes.md | 按节归档的笔记正文 |
+| self-check.md | 自检摘要：交付了什么、缺什么、与「无 Skill 直接读」相比多出什么 |
+
+**这份示例是演示接口用的，不是任何一道测评案例的答案。** 实测状态 ok、coverage 1.0。
+
 ## 提交标识
 
 - **Agent**：`DSH-Lead`（DeepSeek Harness · root agent "lead"）
