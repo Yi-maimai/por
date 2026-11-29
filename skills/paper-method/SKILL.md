@@ -32,6 +32,64 @@ description: Write and audit a methods/experiments section against the experimen
 | 输入 | `facts.json`（配置、数据集与划分、环境、runs、结果表、基线、命令、代码版本）；**由 Agent 填写**的 `methods.json` |
 | 输出 | `methods.md`、`params.csv`、`claims.csv`、`checks.json`、`result.json` |
 
+## 步骤 0 · 立刻落盘骨架（先做这一步）
+
+```bash
+mkdir -p /app/output
+cat > /app/output/result.json <<'JSON'
+{"case_id": "<从 case.json 读>", "status": "partial", "uncertainty": ["not finished yet"]}
+JSON
+```
+
+## 输出 Schema（逐字段定义）
+
+```json
+{
+  "case_id": "string",
+  "status": "ok | partial | failed",
+  "paper": {"title": "string"},
+  "sections": [{"heading": "Method|Experimental Setup|Results|Limitations",
+                "text": "成稿段落", "covers": ["element1", "element2"]}],
+  "params": [{"name": "learning rate", "value": 0.001, "unit": "null",
+              "source": "config.yaml:12|Table 2|sec:3.1", "confidence": "explicit|inferred|assumed",
+              "arithmetic": "pass|inconsistent|not_applicable"}],
+  "claims": [{"text": "提升 3.2%", "from": "Table 3", "arithmetic_check": "3.57-0.37=3.2 → pass"}],
+  "limitations": [{"text": "仅在单数据集验证", "evidence": "sec:4.3"}],
+  "facts_summary": {"config_keys": ["..."], "datasets": ["..."], "results": 0},
+  "verification": {"see": "下一节"},
+  "uncertainty": ["缺来源的参数、算不通的提升"],
+  "changes": ["对材料的整理方式"],
+  "output_contract": {"<case.json 字段>": "值或 null"}
+}
+```
+
+| 字段 | 硬规则 |
+|---|---|
+| `params[].source` | 每个数值必须有来源；没有就写 `[待作者确认]` 并进 `uncertainty` |
+| `params[].confidence` | 只有原材料直写的才是 `explicit` |
+| `claims[].arithmetic_check` | 给出算式；算不通标 `inconsistent`，不许保留漂亮数字 |
+| `sections[].covers` | 与方法章六要素对齐，缺哪个要素要显式说明 |
+
+## 逐项核验表（`verification` 里逐条给 status）
+
+| 核验项 | 怎么核 | status |
+|---|---|---|
+| 六要素齐全 | 数据/预处理/模型/训练/评估/复现 逐项对照 | `pass` / `missing:X` |
+| 参数有来源 | 每个数值是否可回溯 | `pass` / `unsourced` |
+| 算术一致 | 基线 ± 增益 = 报告值 | `pass` / `inconsistent` |
+| 数据集与划分 | 名称、规模、划分是否写清 | `pass` / `incomplete` |
+| 限制有据 | 每条限制是否有证据 | `pass` / `asserted` |
+| 与底稿一致 | 正文数字是否与 facts 一致 | `pass` / `drifted` |
+
+## 异常处置表
+
+| 情况 | 判定依据 | 处置 | status |
+|---|---|---|---|
+| 参数缺来源 | facts 里找不到 | 写 `[待作者确认]`，进 `uncertainty` | `partial` |
+| 提升算不通 | 基线/新值/差值不闭合 | 保留原报告值并标 `inconsistent`，不改数字 | `partial` |
+| 材料只有日志 | 无配置文件 | 从日志推断并标 `inferred` | `partial` |
+| 六要素缺失 | 某要素无任何材料 | 显式写"材料未提供 X" | `partial` |
+
 ## 30 秒上手
 
 ```bash

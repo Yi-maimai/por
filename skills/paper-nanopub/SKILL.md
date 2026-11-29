@@ -32,6 +32,65 @@ description: Turn a paper's conclusions into validated nanopublications. Use whe
 | 输入 | 论文 PDF；中间产物 `segments.json`；**由 Agent 填写**的 `claims.json` |
 | 输出 | `nanopubs.trig`（四图 TriG，每断言一条 nanopublication）、`nanopubs.json`、`claims.csv`、`nanopubs.md`、`result.json` |
 
+## 步骤 0 · 立刻落盘骨架（先做这一步）
+
+```bash
+mkdir -p /app/output
+cat > /app/output/result.json <<'JSON'
+{"case_id": "<从 case.json 读>", "status": "partial", "uncertainty": ["not finished yet"]}
+JSON
+```
+
+## 输出 Schema（逐字段定义）
+
+```json
+{
+  "case_id": "string",
+  "status": "ok | partial | failed",
+  "nanos": [{"id": "np1",
+             "assertion": {"subject": "string", "predicate": "受控谓词", "object": "string",
+                           "negated": false, "conditions": "string|null"},
+             "evidence": {"snippet": "逐字原文", "page": 3, "paragraph": "p012"},
+             "provenance": {"paper": "string", "authors": ["..."], "year": 2024,
+                            "doi": "string|null", "version": "string|null"},
+             "confidence": "high|medium|low",
+             "duplicate_of": "np3|null"}],
+  "agents": [{"name": "string", "role": "extractor|verifier"}],
+  "verification": {"see": "下一节"},
+  "uncertainty": ["推断类断言、证据不足的项"],
+  "changes": ["合并/去重了哪些断言"],
+  "output_contract": {"<case.json 字段>": "值或 null"}
+}
+```
+
+| 字段 | 硬规则 |
+|---|---|
+| `assertion` | 一条只表达一个关系；出现"和/以及"要拆成两条 |
+| `evidence.snippet` | 逐字原文；空字符串等于无据，不许提交 |
+| `predicate` | 只能用技能内词表里的受控谓词，不许自造 |
+| `provenance` | 至少要有 paper + year；缺了写 `null` 并进 `uncertainty` |
+| `duplicate_of` | 判定为重复的必须指向保留的那条 id |
+
+## 逐项核验表（`verification` 里逐条给 status）
+
+| 核验项 | 怎么核 | status |
+|---|---|---|
+| 断言原子性 | 是否含并列结构 | `atomic` / `compound` |
+| 证据存在 | snippet 是否能在原文找到 | `pass` / `not_found` |
+| 谓词受控 | 是否在词表内 | `pass` / `uncontrolled` |
+| 来源完整 | paper/year 是否齐全 | `complete` / `incomplete` |
+| 去重 | 是否有语义重复 | `pass` / `duplicated` |
+| 序列化合法 | TriG 能否被 rdflib 回读 | `pass` / `invalid` |
+
+## 异常处置表
+
+| 情况 | 判定依据 | 处置 | status |
+|---|---|---|---|
+| 原文没明说 | 只能推断 | 不写这条断言，或写进 `uncertainty` 标 `low` | `partial` |
+| 一条句子含多个关系 | 出现并列连词 | 拆成多条，共享同一段证据 | `ok` |
+| 谓词超出词表 | 找不到对应 | 用最接近的受控谓词 + `notes` 说明 | `partial` |
+| 序列化失败 | rdflib 解析报错 | 修到能回读为止；仍失败则交付 json 并标 `invalid` | `partial` |
+
 ## 30 秒上手
 
 ```bash

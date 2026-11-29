@@ -37,67 +37,6 @@ description: "把一份学术文稿润色成**语法正确、语气贴合、语�
 
 **铁律三：状态如实。** `status` 只能是 `ok` / `partial` / `failed`；`partial` 必须在 `uncertainty` 里写清缺什么、为什么、可人工接管的位置。
 
-## 3bis 输出 Schema（逐字段定义）
-
-```json
-{
-  "case_id": "string",
-  "status": "ok | partial | failed",
-  "language_pair": "zh->zh | en->en | en->zh | zh->en",
-  "register": "期刊论文|学位论文|基金申请书|审稿回复|摘要",
-  "stats": {"units": 0, "edited": 0, "coverage": 0.0, "lint_before": 0, "lint_after": 0},
-  "glossary": [{"term": "string", "canonical": "全篇统一写法",
-                "variants": ["其它写法"], "action": "unified|kept",
-                "locations": ["p003"]}],
-  "edits": [{
-    "unit_id": "p002s001",
-    "before": "原句逐字",
-    "after": "改后句子",
-    "type": "grammar|wordiness|hedging|absolute|passive|punctuation| terminology",
-    "reason": "第三方据此判断该不该改",
-    "risk": "low|medium|high",
-    "preserved": {"numbers": true, "citations": true, "hedges": true}
-  }],
-  "verification": {"see": "3ter"},
-  "uncertainty": ["拿不准、需作者确认的项"],
-  "changes": ["处理过程，例如「中文稿按中文规则检查」"],
-  "output_contract": {"<case.json 字段>": "值或 null"}
-}
-```
-
-**字段级硬规则**
-
-| 字段 | 规则 |
-|---|---|
-| `edits[].before` | 必须是原文逐字，不许顺手改一个字 |
-| `edits[].after` | 与 `before` 长度比在 0.6–1.5 之间，超出要写明理由 |
-| `edits[].type` | 只能是上列枚举之一 |
-| `preserved.*` | 三项全 `true` 才算这条修改通过；否则该条 status 记 `rejected` |
-| `glossary` | 至少包含全篇出现 ≥2 次的专业词 |
-
-## 3ter 逐项核验表（`verification` 里逐条给 status）
-
-| 核验项 | 怎么核 | status |
-|---|---|---|
-| 数字与单位 | 逐句比对 `before`/`after` 中的数字串 | `pass` / `changed` (回滚) |
-| 引用编号 | `[n]`、`Fig. n`、`Table n` 是否原样 | `pass` / `changed` (回滚) |
-| 限定强度 | 可能/或许/显著/在…条件下 是否被加强或削弱 | `pass` / `strengthened` / `weakened` |
-| 否定与因果 | 否定范围、因果↔相关是否翻转 | `pass` / `flipped` |
-| 术语一致 | 同一概念是否只有一种写法 | `pass` / `inconsistent` |
-| 未改动段 | 是否被无意重写 | `pass` / `touched` |
-
-`changed` / `flipped` 的条目必须回滚，回滚不了就写进 `uncertainty` 并降 `status`。
-
-## 3quater 异常处置表
-
-| 情况 | 判定依据 | 处置 | status |
-|---|---|---|---|
-| 中文稿 | 中文字符占比 > 30% | 走中文规则（空转铺垫/冗余动词/模糊限定/绝对化/冗余被动/半角逗号） | `ok` |
-| 稿件是 `.docx` | 后缀判定 | 解压读 XML；失败则请 `office-renderer` 转文本并注明可能丢格式 | `partial` |
-| 无任何问题可改 | lint 命中 0 且人工复核无问题 | 如实交付"无需修改"，附上检查覆盖范围 | `ok` |
-| 语言方向不明 | 中英混排且无说明 | 按正文占比判定，写进 `uncertainty` | `partial` |
-| 预算将尽 | 已用请求数接近上限 | 先落盘已完成段落与对应 edits，`status:"partial"` | `partial` |
-
 ## 4. 标准流程
 
 ### 步骤 0 · 立刻落盘骨架（先做这一步）

@@ -33,6 +33,67 @@ description: Translate a scientific paper into a reviewable bilingual document. 
 | 中间产物 | `segments.json/.jsonl`（段表）、`glossary.csv`（术语表）、`translation.jsonl`（**由 Agent 填写**的译文） |
 | 输出 | `bilingual.html`（自包含左右对照页，双击即看，问题段高亮）、`bilingual.md`（原文/译文对照，带段号与页码）、`translation.md`（纯译文）、`bilingual.csv`（逐段表，便于校对）、`result.json`（结构化结果 + 检查报告 + 需人工确认清单） |
 
+## 步骤 0 · 立刻落盘骨架（先做这一步）
+
+```bash
+mkdir -p /app/output
+cat > /app/output/result.json <<'JSON'
+{"case_id": "<从 case.json 读>", "status": "partial", "uncertainty": ["not finished yet"]}
+JSON
+```
+
+`output_contract` 的字段名以 `case.json` 为准；契约里有的字段必须有值，拿不到填 `null` 并写进 `uncertainty`。
+
+## 输出 Schema（逐字段定义）
+
+```json
+{
+  "case_id": "string",
+  "status": "ok | partial | failed",
+  "counts": {"segments": 0, "translated": 0, "skipped": 0},
+  "glossary": [{"term_en": "string", "term_zh": "string", "category": "method|material|quantity|org|other",
+                "occurrences": 0, "first_seen": "p001", "source": "auto_extract|user_provided"}],
+  "segments": [{"id": "p001s001", "page": 3, "source": "原句逐字", "target": "译文",
+                "status": "translated|kept_original|skipped",
+                "notes": ["译法决策，例如术语按表锁定"]}],
+  "verification": {"see": "下一节"},
+  "uncertainty": ["未译/拿不准的段落"],
+  "changes": ["术语归一、合并等处理"],
+  "output_contract": {"<case.json 字段>": "值或 null"}
+}
+```
+
+| 字段 | 硬规则 |
+|---|---|
+| `segments[].source` | 原文逐字，不许顺手改 |
+| `segments[].target` | 译文；`status` 不为 `translated` 时必须写原因 |
+| `glossary[].term_zh` | 同一条术语全篇只能有一个译名 |
+| `counts` | 数字必须与 `segments` 长度自洽 |
+
+## 逐项核验表（`verification` 里逐条给 status）
+
+| 核验项 | 怎么核 | status |
+|---|---|---|
+| 数字与单位 | 原文与译文中的数字串逐一比对 | `pass` / `warning` / `fail` |
+| 公式与编号 | `Eq. (n)` ↔ `式(n)` | `pass` / `missing` / `mismatch` |
+| 文献引用 | `[n]` 是否原样保留 | `pass` / `missing` / `wrong_number` |
+| 图表指向 | `Figure n` ↔ `图 n` | `pass` / `missing` / `wrong_number` |
+| 否定与条件 | `does not` / `unless` 是否保留 | `pass` / `negation_lost` / `condition_missing` |
+| 术语一致 | 同一术语是否只有一种译名 | `pass` / `inconsistent` |
+| 段落完整 | 是否有段被漏译或合并 | `pass` / `merged` / `dropped` |
+
+每条写成 `{"item": ..., "original": ..., "translated": ..., "status": ..., "note": ...}`；非 `pass` 的项必须进 `uncertainty`。
+
+## 异常处置表
+
+| 情况 | 判定依据 | 处置 | status |
+|---|---|---|---|
+| 术语有多种译法 | 同词多次出现且译名不同 | 锁定首见译名，变体进 `glossary[].variants` | `ok` |
+| 段落超长 | 单段 > 800 词 | 按句切分翻译，保留 `para_id` 对应 | `ok` |
+| 扫描件无文字层 | 字符数≈0 | 走 OCR；失败则列出页码并标注未译 | `partial` |
+| 公式为图片 | 无可提取文本 | 保留原图位置并用 `[公式:N 未转写]` 占位 | `partial` |
+| 预算将尽 | 请求数接近上限 | 先落盘已译段落，`status:"partial"` | `partial` |
+
 ## 30 秒上手
 
 ```bash
