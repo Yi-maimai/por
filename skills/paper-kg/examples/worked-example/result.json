@@ -1,0 +1,228 @@
+﻿{
+  "case_id": null,
+  "status": "ok",
+  "paper": {
+    "title": "Deep Residual Learning for Image Recognition",
+    "authors": [
+      "Kaiming He",
+      "Xiangyu Zhang",
+      "Shaoqing Ren",
+      "Jian Sun"
+    ],
+    "year": "2016",
+    "venue": "CVPR",
+    "sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a"
+  },
+  "nodes": [
+    {
+      "id": "e_4cbfe4bd9a",
+      "type": "method",
+      "canonical": "residual learning",
+      "aliases": [],
+      "evidence_segment": "s0003",
+      "quote": "We present a residual learning framework",
+      "page": 1,
+      "merge_basis": "",
+      "standalone_reason": ""
+    },
+    {
+      "id": "e_83a564ab04",
+      "type": "method",
+      "canonical": "residual nets",
+      "aliases": [
+        "residual networks"
+      ],
+      "evidence_segment": "s0003",
+      "quote": "these residual networks are easier to optimize",
+      "page": 1,
+      "merge_basis": "同一段中 'residual nets' 与 'residual networks' 交替出现,指同一对象",
+      "standalone_reason": ""
+    },
+    {
+      "id": "e_62321eb2b5",
+      "type": "dataset",
+      "canonical": "ImageNet",
+      "aliases": [],
+      "evidence_segment": "s0003",
+      "quote": "On the ImageNet dataset",
+      "page": 1,
+      "merge_basis": "",
+      "standalone_reason": ""
+    },
+    {
+      "id": "e_b08bf64eb2",
+      "type": "result",
+      "canonical": "3.57% error",
+      "aliases": [
+        "3.57% top-5 error"
+      ],
+      "evidence_segment": "s0012",
+      "quote": "achieves 3.57% error",
+      "page": 1,
+      "merge_basis": "摘要写 3.57% error,正文与表格写 3.57% top-5 error,同一数值",
+      "standalone_reason": ""
+    },
+    {
+      "id": "e_5b3ac31fbc",
+      "type": "method",
+      "canonical": "our detection method",
+      "aliases": [],
+      "evidence_segment": "s0277",
+      "quote": "our detection method based on the baseline",
+      "page": 10,
+      "merge_basis": "",
+      "standalone_reason": ""
+    },
+    {
+      "id": "e_e1e49ba213",
+      "type": "method",
+      "canonical": "Faster R-CNN",
+      "aliases": [],
+      "evidence_segment": "s0277",
+      "quote": "the baseline Faster R-CNN [32] system",
+      "page": 10,
+      "merge_basis": "",
+      "standalone_reason": ""
+    },
+    {
+      "id": "e_1a9e2ac521",
+      "type": "dataset",
+      "canonical": "CIFAR-10",
+      "aliases": [],
+      "evidence_segment": "s0167",
+      "quote": "We conducted more studies on the CIFAR-10 dataset",
+      "page": 7,
+      "merge_basis": "",
+      "standalone_reason": "本图谱只覆盖分类与检测两条主线,CIFAR-10 的分析未展开,故作为孤立节点保留"
+    },
+    {
+      "id": "e_3a77a54988",
+      "type": "concept",
+      "canonical": "degradation",
+      "aliases": [],
+      "evidence_segment": "s0020",
+      "quote": "a degradation problem has been exposed",
+      "page": 1,
+      "merge_basis": "",
+      "standalone_reason": "退化现象在本图谱中没有连边,保留以便后续补充"
+    }
+  ],
+  "edges": [
+    {
+      "id": "r_1476d2e660",
+      "source": "e_83a564ab04",
+      "target": "e_4cbfe4bd9a",
+      "relation": "uses",
+      "conditions": "",
+      "evidence_strength": "direct",
+      "evidence_segment": "s0003",
+      "quote": "We present a residual learning framework to ease the training of networks",
+      "page": 1
+    },
+    {
+      "id": "r_6dad6e3a02",
+      "source": "e_83a564ab04",
+      "target": "e_62321eb2b5",
+      "relation": "evaluated_on",
+      "conditions": "",
+      "evidence_strength": "direct",
+      "evidence_segment": "s0003",
+      "quote": "On the ImageNet dataset we evaluate residual nets",
+      "page": 1
+    },
+    {
+      "id": "r_f8010c9e38",
+      "source": "e_83a564ab04",
+      "target": "e_b08bf64eb2",
+      "relation": "achieves",
+      "conditions": "",
+      "evidence_strength": "direct",
+      "evidence_segment": "s0012",
+      "quote": "An ensemble of these residual nets achieves 3.57% error",
+      "page": 1
+    },
+    {
+      "id": "r_a938e114ac",
+      "source": "e_5b3ac31fbc",
+      "target": "e_e1e49ba213",
+      "relation": "uses",
+      "conditions": "",
+      "evidence_strength": "direct",
+      "evidence_segment": "s0277",
+      "quote": "our detection method based on the baseline Faster R-CNN [32] system",
+      "page": 10
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "text": "哪些方法用到了 residual learning?",
+      "result_edges": [
+        "r_1476d2e660"
+      ],
+      "result_nodes": [],
+      "note": ""
+    },
+    {
+      "id": "q2",
+      "text": "在 ImageNet 上报告了什么结果?",
+      "result_edges": [
+        "r_f8010c9e38"
+      ],
+      "result_nodes": [],
+      "note": ""
+    },
+    {
+      "id": "q3",
+      "text": "检测任务用了哪个基线?",
+      "result_edges": [
+        "r_a938e114ac"
+      ],
+      "result_nodes": [],
+      "note": ""
+    },
+    {
+      "id": "q4",
+      "text": "1000 层时是否仍优于 plain 网络?",
+      "result_edges": [],
+      "result_nodes": [],
+      "note": "原文只给出 CIFAR-10 上 1000 层的分析,没有与 plain 网络的直接对比数值,属于无法确定;不建立边"
+    }
+  ],
+  "resolution_problems": [],
+  "checks": {
+    "status": "passed",
+    "nodes": 8,
+    "edges": 4,
+    "queries": 4,
+    "issues_by_kind": {},
+    "needs_human": [],
+    "pass": true
+  },
+  "quality": {
+    "segments": 349,
+    "damaged_segments": 1,
+    "damaged_ratio": 0.003,
+    "median_chars_per_segment": 87,
+    "verdict": "ok"
+  },
+  "uncertainty": [
+    "1 of 381 segments carry corrupted glyphs (e.g. superscripts, symbols rendered as U+E000-F8FF); OCR of those pages is recommended before trusting their translation"
+  ],
+  "changes": [
+    "24 text fragment(s) were pieces of one visual line and were merged (1748 → 1724); otherwise every word would become a segment",
+    "35 duplicate segment(s) on the same page were folded into one (the same text was extracted twice)",
+    "1 segment(s) contain Private-Use-Area glyphs: the PDF font has no Unicode mapping for those characters, so they cannot be translated reliably",
+    "127 short text fragment(s) were classified as figure labels (axis/legend text) and are not translated as prose"
+  ],
+  "artifacts": {
+    "json": "paper-kg.json",
+    "graphml": "paper-kg.graphml",
+    "nodes_csv": "nodes.csv",
+    "edges_csv": "edges.csv",
+    "markdown": "paper-kg.md",
+    "segments": "segments.json"
+  },
+  "output_contract": {},
+  "output_contract_note": "case file not found at None; contract fields unknown"
+}

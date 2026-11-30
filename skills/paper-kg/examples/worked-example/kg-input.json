@@ -1,0 +1,154 @@
+{
+ "paper": {
+  "title": "Deep Residual Learning for Image Recognition",
+  "authors": [
+   "Kaiming He",
+   "Xiangyu Zhang",
+   "Shaoqing Ren",
+   "Jian Sun"
+  ],
+  "year": "2016",
+  "venue": "CVPR"
+ },
+ "entities": [
+  {
+   "canonical": "residual learning",
+   "type": "method",
+   "aliases": [],
+   "evidence_segment": "s0003",
+   "page": 1,
+   "quote": "We present a residual learning framework"
+  },
+  {
+   "canonical": "residual nets",
+   "type": "method",
+   "aliases": [
+    "residual networks"
+   ],
+   "evidence_segment": "s0003",
+   "page": 1,
+   "quote": "these residual networks are easier to optimize",
+   "merge_basis": "同一段中 'residual nets' 与 'residual networks' 交替出现，指同一对象"
+  },
+  {
+   "canonical": "ImageNet",
+   "type": "dataset",
+   "aliases": [],
+   "evidence_segment": "s0003",
+   "page": 1,
+   "quote": "On the ImageNet dataset"
+  },
+  {
+   "canonical": "3.57% error",
+   "type": "result",
+   "aliases": [
+    "3.57% top-5 error"
+   ],
+   "evidence_segment": "s0012",
+   "page": 1,
+   "quote": "achieves 3.57% error",
+   "merge_basis": "摘要写 3.57% error，正文与表格写 3.57% top-5 error，同一数值"
+  },
+  {
+   "canonical": "our detection method",
+   "type": "method",
+   "aliases": [],
+   "evidence_segment": "s0277",
+   "page": 10,
+   "quote": "our detection method based on the baseline"
+  },
+  {
+   "canonical": "Faster R-CNN",
+   "type": "method",
+   "aliases": [],
+   "evidence_segment": "s0277",
+   "page": 10,
+   "quote": "the baseline Faster R-CNN [32] system"
+  },
+  {
+   "canonical": "CIFAR-10",
+   "type": "dataset",
+   "aliases": [],
+   "evidence_segment": "s0167",
+   "page": 7,
+   "quote": "We conducted more studies on the CIFAR-10 dataset",
+   "standalone_reason": "本图谱只覆盖分类与检测两条主线，CIFAR-10 的分析未展开，故作为孤立节点保留"
+  },
+  {
+   "canonical": "degradation",
+   "type": "concept",
+   "aliases": [],
+   "evidence_segment": "s0020",
+   "page": 1,
+   "quote": "a degradation problem has been exposed",
+   "standalone_reason": "退化现象在本图谱中没有连边，保留以便后续补充"
+  }
+ ],
+ "relations": [
+  {
+   "source": "residual nets",
+   "relation": "uses",
+   "target": "residual learning",
+   "evidence_strength": "direct",
+   "evidence_segment": "s0003",
+   "page": 1,
+   "quote": "We present a residual learning framework to ease the training of networks"
+  },
+  {
+   "source": "residual nets",
+   "relation": "evaluated_on",
+   "target": "ImageNet",
+   "evidence_strength": "direct",
+   "evidence_segment": "s0003",
+   "page": 1,
+   "quote": "On the ImageNet dataset we evaluate residual nets"
+  },
+  {
+   "source": "residual nets",
+   "relation": "achieves",
+   "target": "3.57% error",
+   "evidence_strength": "direct",
+   "evidence_segment": "s0012",
+   "page": 1,
+   "quote": "An ensemble of these residual nets achieves 3.57% error"
+  },
+  {
+   "source": "our detection method",
+   "relation": "uses",
+   "target": "Faster R-CNN",
+   "evidence_strength": "direct",
+   "evidence_segment": "s0277",
+   "page": 10,
+   "quote": "our detection method based on the baseline Faster R-CNN [32] system"
+  }
+ ],
+ "queries": [
+  {
+   "id": "q1",
+   "text": "哪些方法用到了 residual learning？",
+   "result_edges": [
+    "residual nets|uses|residual learning"
+   ]
+  },
+  {
+   "id": "q2",
+   "text": "在 ImageNet 上报告了什么结果？",
+   "result_edges": [
+    "residual nets|achieves|3.57% error"
+   ]
+  },
+  {
+   "id": "q3",
+   "text": "检测任务用了哪个基线？",
+   "result_edges": [
+    "our detection method|uses|Faster R-CNN"
+   ]
+  },
+  {
+   "id": "q4",
+   "text": "1000 层时是否仍优于 plain 网络？",
+   "result_edges": [],
+   "note": "原文只给出 CIFAR-10 上 1000 层的分析，没有与 plain 网络的直接对比数值，属于无法确定；不建立边"
+  }
+ ]
+}

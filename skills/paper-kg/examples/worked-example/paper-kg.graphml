@@ -1,0 +1,89 @@
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="entity_type" for="node" attr.name="entity_type" attr.type="string" />
+  <key id="canonical" for="node" attr.name="canonical" attr.type="string" />
+  <key id="aliases" for="node" attr.name="aliases" attr.type="string" />
+  <key id="evidence_segment" for="node" attr.name="evidence_segment" attr.type="string" />
+  <key id="page" for="node" attr.name="page" attr.type="string" />
+  <key id="relation" for="edge" attr.name="relation" attr.type="string" />
+  <key id="evidence_strength" for="edge" attr.name="evidence_strength" attr.type="string" />
+  <key id="conditions" for="edge" attr.name="conditions" attr.type="string" />
+  <key id="quote" for="edge" attr.name="quote" attr.type="string" />
+  <graph id="paper-kg" edgedefault="directed">
+    <node id="e_4cbfe4bd9a">
+      <data key="entity_type">method</data>
+      <data key="canonical">residual learning</data>
+      <data key="aliases" />
+      <data key="evidence_segment">s0003</data>
+      <data key="page">1</data>
+    </node>
+    <node id="e_83a564ab04">
+      <data key="entity_type">method</data>
+      <data key="canonical">residual nets</data>
+      <data key="aliases">residual networks</data>
+      <data key="evidence_segment">s0003</data>
+      <data key="page">1</data>
+    </node>
+    <node id="e_62321eb2b5">
+      <data key="entity_type">dataset</data>
+      <data key="canonical">ImageNet</data>
+      <data key="aliases" />
+      <data key="evidence_segment">s0003</data>
+      <data key="page">1</data>
+    </node>
+    <node id="e_b08bf64eb2">
+      <data key="entity_type">result</data>
+      <data key="canonical">3.57% error</data>
+      <data key="aliases">3.57% top-5 error</data>
+      <data key="evidence_segment">s0012</data>
+      <data key="page">1</data>
+    </node>
+    <node id="e_5b3ac31fbc">
+      <data key="entity_type">method</data>
+      <data key="canonical">our detection method</data>
+      <data key="aliases" />
+      <data key="evidence_segment">s0277</data>
+      <data key="page">10</data>
+    </node>
+    <node id="e_e1e49ba213">
+      <data key="entity_type">method</data>
+      <data key="canonical">Faster R-CNN</data>
+      <data key="aliases" />
+      <data key="evidence_segment">s0277</data>
+      <data key="page">10</data>
+    </node>
+    <node id="e_1a9e2ac521">
+      <data key="entity_type">dataset</data>
+      <data key="canonical">CIFAR-10</data>
+      <data key="aliases" />
+      <data key="evidence_segment">s0167</data>
+      <data key="page">7</data>
+    </node>
+    <node id="e_3a77a54988">
+      <data key="entity_type">concept</data>
+      <data key="canonical">degradation</data>
+      <data key="aliases" />
+      <data key="evidence_segment">s0020</data>
+      <data key="page">1</data>
+    </node>
+    <edge id="r_1476d2e660" source="e_83a564ab04" target="e_4cbfe4bd9a">
+      <data key="relation">uses</data>
+      <data key="evidence_strength">direct</data>
+      <data key="quote">We present a residual learning framework to ease the training of networks</data>
+    </edge>
+    <edge id="r_6dad6e3a02" source="e_83a564ab04" target="e_62321eb2b5">
+      <data key="relation">evaluated_on</data>
+      <data key="evidence_strength">direct</data>
+      <data key="quote">On the ImageNet dataset we evaluate residual nets</data>
+    </edge>
+    <edge id="r_f8010c9e38" source="e_83a564ab04" target="e_b08bf64eb2">
+      <data key="relation">achieves</data>
+      <data key="evidence_strength">direct</data>
+      <data key="quote">An ensemble of these residual nets achieves 3.57% error</data>
+    </edge>
+    <edge id="r_a938e114ac" source="e_5b3ac31fbc" target="e_e1e49ba213">
+      <data key="relation">uses</data>
+      <data key="evidence_strength">direct</data>
+      <data key="quote">our detection method based on the baseline Faster R-CNN [32] system</data>
+    </edge>
+  </graph>
+</graphml>

@@ -1,0 +1,4 @@
+term_en,term_zh,category,do_not_translate,note
+residual function,残差函数,method,false,F(x) = H(x) - x
+identity mapping,恒等映射,method,false,shortcut 直接传恒等
+degradation problem,退化问题,problem,false,深度增加但训练误差上升

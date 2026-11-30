@@ -1,0 +1,2527 @@
+{
+ "status": "ok",
+ "source": {
+  "path": "D:\\DSH\\papers\\resnet-1512.03385.pdf",
+  "sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+  "pages": 12,
+  "backend": "pymupdf",
+  "geometry": true,
+  "body_font_size": 10.0
+ },
+ "title": {
+  "text": "Deep Residual Learning for Image Recognition",
+  "page": 1,
+  "bbox": [
+   153.4,
+   105.9,
+   441.8,
+   120.3
+  ],
+  "source": "largest-font-front-matter",
+  "confidence": "medium"
+ },
+ "abstract": {
+  "text": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth. On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers-8× deeper than VGG nets [41] but still having lower complex- 20 20 training error (%) 10 56-layer test error (%) 10 20-layer 56-layer 20-layer 0 0 0 0 1 2 3 4 5 6 1 2 3 4 5 6 iter. (1e4) iter. (1e4) Figure 1. Training error (left) and test error (right) on CIFAR-10 with 20-layer and 56-layer \"plain\" networks. The deeper network has higher training error, and thus test error. Similar phenomena on ImageNet is presented in Fig. 4. greatly benefited from very deep models. arXiv:1512.03385v1 [cs.CV] 10 Dec 2015 ity. An ensemble of these residual nets achieves 3.57% error Driven by the significance of depth, a question arises: Is on the ImageNet test set. This result won the 1st place on the ILSVRC 2015 classification task. We also present analysis on CIFAR-10 with 100 and 1000 layers. The depth of representations is of central importance for many visual recognition tasks. Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset. Deep residual nets are foundations of our submissions to ILSVRC & COCO 2015 competitions1, where we also won the 1st places on the tasks of ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation.",
+  "page": 1,
+  "bbox": [
+   50.1,
+   246.1,
+   286.4,
+   375.6
+  ],
+  "section_id": "sec2",
+  "confidence": "high"
+ },
+ "sections": [
+  {
+   "id": "sec0",
+   "title": "",
+   "canonical": "",
+   "role": "front",
+   "number": null,
+   "level": 1,
+   "page": 1,
+   "bbox": null,
+   "para_start": 0,
+   "para_end": 3,
+   "confidence": 1.0,
+   "signals": [
+    "implicit-front-matter"
+   ],
+   "n_paragraphs": 3
+  },
+  {
+   "id": "sec2",
+   "title": "Abstract",
+   "canonical": "Abstract",
+   "role": "abstract",
+   "number": null,
+   "level": 1,
+   "page": 1,
+   "bbox": [
+    146.0,
+    225.2,
+    190.5,
+    237.2
+   ],
+   "para_start": 4,
+   "para_end": 16,
+   "confidence": 1.2,
+   "signals": [
+    "known:abstract",
+    "size+20%",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 12
+  },
+  {
+   "id": "sec3",
+   "title": "1. Introduction",
+   "canonical": "Introduction",
+   "role": "introduction",
+   "number": "1",
+   "level": 1,
+   "page": 1,
+   "bbox": [
+    50.1,
+    535.2,
+    127.0,
+    547.2
+   ],
+   "para_start": 17,
+   "para_end": 39,
+   "confidence": 1.55,
+   "signals": [
+    "known:introduction",
+    "numbering:1",
+    "size+20%",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 22
+  },
+  {
+   "id": "sec4",
+   "title": "2. Related Work",
+   "canonical": "Related Work",
+   "role": "related",
+   "number": "2",
+   "level": 1,
+   "page": 2,
+   "bbox": [
+    308.9,
+    195.1,
+    392.0,
+    207.0
+   ],
+   "para_start": 40,
+   "para_end": 46,
+   "confidence": 1.55,
+   "signals": [
+    "known:related",
+    "numbering:2",
+    "size+20%",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 6
+  },
+  {
+   "id": "sec5",
+   "title": "3. Deep Residual Learning",
+   "canonical": "Deep Residual Learning",
+   "role": "section",
+   "number": "3",
+   "level": 1,
+   "page": 3,
+   "bbox": [
+    50.1,
+    109.0,
+    185.4,
+    120.9
+   ],
+   "para_start": 47,
+   "para_end": 47,
+   "confidence": 1.0,
+   "signals": [
+    "numbering:3",
+    "size+20%",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 0
+  },
+  {
+   "id": "sec6",
+   "title": "3.1. Residual Learning",
+   "canonical": "Residual Learning",
+   "role": "section",
+   "number": "3.1",
+   "level": 2,
+   "page": 3,
+   "bbox": [
+    50.1,
+    128.8,
+    155.9,
+    139.7
+   ],
+   "para_start": 48,
+   "para_end": 53,
+   "confidence": 0.85,
+   "signals": [
+    "numbering:3.1",
+    "size+",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 5
+  },
+  {
+   "id": "sec7",
+   "title": "3.2. Identity Mapping by Shortcuts",
+   "canonical": "Identity Mapping by Shortcuts",
+   "role": "section",
+   "number": "3.2",
+   "level": 2,
+   "page": 3,
+   "bbox": [
+    50.1,
+    561.8,
+    213.9,
+    572.7
+   ],
+   "para_start": 54,
+   "para_end": 67,
+   "confidence": 0.85,
+   "signals": [
+    "numbering:3.2",
+    "size+",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 13
+  },
+  {
+   "id": "sec8",
+   "title": "3.3. Network Architectures",
+   "canonical": "Network Architectures",
+   "role": "section",
+   "number": "3.3",
+   "level": 2,
+   "page": 3,
+   "bbox": [
+    308.9,
+    462.8,
+    434.9,
+    473.7
+   ],
+   "para_start": 68,
+   "para_end": 116,
+   "confidence": 0.85,
+   "signals": [
+    "numbering:3.3",
+    "size+",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 48
+  },
+  {
+   "id": "sec9",
+   "title": "3.4. Implementation",
+   "canonical": "Implementation",
+   "role": "section",
+   "number": "3.4",
+   "level": 2,
+   "page": 4,
+   "bbox": [
+    308.9,
+    236.1,
+    402.9,
+    247.1
+   ],
+   "para_start": 117,
+   "para_end": 119,
+   "confidence": 0.85,
+   "signals": [
+    "numbering:3.4",
+    "size+",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 2
+  },
+  {
+   "id": "sec10",
+   "title": "4. Experiments",
+   "canonical": "Experiments",
+   "role": "section",
+   "number": "4",
+   "level": 1,
+   "page": 4,
+   "bbox": [
+    308.9,
+    491.6,
+    385.9,
+    503.6
+   ],
+   "para_start": 120,
+   "para_end": 120,
+   "confidence": 1.0,
+   "signals": [
+    "numbering:4",
+    "size+20%",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 0
+  },
+  {
+   "id": "sec11",
+   "title": "4.1. ImageNet Classification",
+   "canonical": "ImageNet Classification",
+   "role": "section",
+   "number": "4.1",
+   "level": 2,
+   "page": 4,
+   "bbox": [
+    308.9,
+    511.3,
+    439.1,
+    522.3
+   ],
+   "para_start": 121,
+   "para_end": 190,
+   "confidence": 0.85,
+   "signals": [
+    "numbering:4.1",
+    "size+",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 69
+  },
+  {
+   "id": "sec12",
+   "title": "4.2. CIFAR-10 and Analysis",
+   "canonical": "CIFAR-10 and Analysis",
+   "role": "section",
+   "number": "4.2",
+   "level": 2,
+   "page": 7,
+   "bbox": [
+    50.1,
+    389.1,
+    180.3,
+    400.1
+   ],
+   "para_start": 191,
+   "para_end": 245,
+   "confidence": 0.85,
+   "signals": [
+    "numbering:4.2",
+    "size+",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 54
+  },
+  {
+   "id": "sec13",
+   "title": "4.3. Object Detection on PASCAL and MS COCO",
+   "canonical": "Object Detection on PASCAL and MS COCO",
+   "role": "section",
+   "number": "4.3",
+   "level": 2,
+   "page": 8,
+   "bbox": [
+    308.9,
+    505.1,
+    542.1,
+    516.1
+   ],
+   "para_start": 246,
+   "para_end": 248,
+   "confidence": 0.85,
+   "signals": [
+    "numbering:4.3",
+    "size+",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 2
+  },
+  {
+   "id": "sec14",
+   "title": "References",
+   "canonical": "References",
+   "role": "references",
+   "number": null,
+   "level": 1,
+   "page": 9,
+   "bbox": [
+    50.1,
+    72.8,
+    105.7,
+    84.7
+   ],
+   "para_start": 249,
+   "para_end": 259,
+   "confidence": 1.2,
+   "signals": [
+    "known:references",
+    "size+20%",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 10
+  },
+  {
+   "id": "sec15",
+   "title": "A. Object Detection Baselines",
+   "canonical": "A. Object Detection Baselines",
+   "role": "section",
+   "number": null,
+   "level": 1,
+   "page": 10,
+   "bbox": [
+    50.1,
+    72.8,
+    200.9,
+    84.7
+   ],
+   "para_start": 260,
+   "para_end": 269,
+   "confidence": 0.65,
+   "signals": [
+    "size+20%",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 9
+  },
+  {
+   "id": "sec16",
+   "title": "B. Object Detection Improvements",
+   "canonical": "B. Object Detection Improvements",
+   "role": "section",
+   "number": null,
+   "level": 1,
+   "page": 10,
+   "bbox": [
+    308.9,
+    232.4,
+    485.7,
+    244.3
+   ],
+   "para_start": 270,
+   "para_end": 322,
+   "confidence": 0.65,
+   "signals": [
+    "size+20%",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 52
+  },
+  {
+   "id": "sec17",
+   "title": "C. ImageNet Localization",
+   "canonical": "C. ImageNet Localization",
+   "role": "section",
+   "number": "C",
+   "level": 1,
+   "page": 12,
+   "bbox": [
+    50.1,
+    285.1,
+    180.6,
+    297.1
+   ],
+   "para_start": 323,
+   "para_end": 337,
+   "confidence": 0.9,
+   "signals": [
+    "roman",
+    "size+20%",
+    "bold",
+    "short"
+   ],
+   "n_paragraphs": 14
+  }
+ ],
+ "references": [
+  {
+   "id": "ref001",
+   "marker": "[1]",
+   "page": 9,
+   "bbox": [
+    54.1,
+    92.4,
+    286.4,
+    129.7
+   ],
+   "text": "[1] Y. Bengio, P. Simard, and P. Frasconi. Learning long-term dependen- cies with gradient descent is difficult. IEEE Transactions on Neural Networks, 5(2):157-166, 1994. Neural networks for pattern recognition.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref002",
+   "marker": "[2]",
+   "page": 9,
+   "bbox": [
+    54.1,
+    121.7,
+    286.4,
+    139.2
+   ],
+   "text": "[2] C. M. Bishop. Oxford university press, 1995.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref003",
+   "marker": "[3]",
+   "page": 9,
+   "bbox": [
+    54.1,
+    141.5,
+    286.4,
+    159.1
+   ],
+   "text": "[3] W. L. Briggs, S. F. McCormick, et al. A Multigrid Tutorial. Siam, 2000.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref004",
+   "marker": "[4]",
+   "page": 9,
+   "bbox": [
+    54.1,
+    161.6,
+    286.4,
+    188.5
+   ],
+   "text": "[4] K. Chatfield, V. Lempitsky, A. Vedaldi, and A. Zisserman. The devil is in the details: an evaluation of recent feature encoding methods. In BMVC, 2011.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref005",
+   "marker": "[5]",
+   "page": 9,
+   "bbox": [
+    54.1,
+    191.0,
+    286.4,
+    217.9
+   ],
+   "text": "[5] M. Everingham, L. Van Gool, C. K. Williams, J. Winn, and A. Zis- serman. The Pascal Visual Object Classes (VOC) Challenge. IJCV, pages 303-338, 2010.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref006",
+   "marker": "[6]",
+   "page": 9,
+   "bbox": [
+    54.1,
+    220.4,
+    286.4,
+    237.8
+   ],
+   "text": "[6] S. Gidaris and N. Komodakis. Object detection via a multi-region & semantic segmentation-aware cnn model. In ICCV, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref007",
+   "marker": "[7]",
+   "page": 9,
+   "bbox": [
+    54.1,
+    240.1,
+    203.5,
+    248.2
+   ],
+   "text": "[7] R. Girshick. Fast R-CNN. In ICCV, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref008",
+   "marker": "[8]",
+   "page": 9,
+   "bbox": [
+    54.1,
+    250.7,
+    286.4,
+    277.6
+   ],
+   "text": "[8] R. Girshick, J. Donahue, T. Darrell, and J. Malik. Rich feature hier- archies for accurate object detection and semantic segmentation. In CVPR, 2014.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref009",
+   "marker": "[9]",
+   "page": 9,
+   "bbox": [
+    54.1,
+    280.1,
+    286.4,
+    297.6
+   ],
+   "text": "[9] X. Glorot and Y. Bengio. Understanding the difficulty of training deep feedforward neural networks. In AISTATS, 2010.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref010",
+   "marker": "[10]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    300.0,
+    286.4,
+    317.5
+   ],
+   "text": "[10] I. J. Goodfellow, D. Warde-Farley, M. Mirza, A. Courville, and Y. Bengio. Maxout networks. arXiv:1302.4389, 2013.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref011",
+   "marker": "[11]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    320.0,
+    286.4,
+    337.4
+   ],
+   "text": "[11] K. He and J. Sun. Convolutional neural networks at constrained time cost. In CVPR, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref012",
+   "marker": "[12]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    339.9,
+    286.4,
+    357.3
+   ],
+   "text": "[12] K. He, X. Zhang, S. Ren, and J. Sun. Spatial pyramid pooling in deep convolutional networks for visual recognition. In ECCV, 2014.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref013",
+   "marker": "[13]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    359.8,
+    286.4,
+    386.7
+   ],
+   "text": "[13] K. He, X. Zhang, S. Ren, and J. Sun. Delving deep into rectifiers: Surpassing human-level performance on imagenet classification. In ICCV, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref014",
+   "marker": "[14]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    389.2,
+    286.4,
+    416.1
+   ],
+   "text": "[14] G. E. Hinton, N. Srivastava, A. Krizhevsky, I. Sutskever, and R. R. Salakhutdinov. Improving neural networks by preventing co- adaptation of feature detectors. arXiv:1207.0580, 2012.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref015",
+   "marker": "[15]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    418.4,
+    286.4,
+    436.0
+   ],
+   "text": "[15] S. Hochreiter and J. Schmidhuber. Long short-term memory. Neural computation, 9(8):1735-1780, 1997.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref016",
+   "marker": "[16]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    438.5,
+    286.4,
+    455.9
+   ],
+   "text": "[16] S. Ioffe and C. Szegedy. Batch normalization: Accelerating deep network training by reducing internal covariate shift. In ICML, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref017",
+   "marker": "[17]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    458.4,
+    286.4,
+    475.9
+   ],
+   "text": "[17] H. Jegou, M. Douze, and C. Schmid. Product quantization for nearest neighbor search. TPAMI, 33, 2011.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref018",
+   "marker": "[18]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    478.3,
+    286.4,
+    505.2
+   ],
+   "text": "[18] H. Jegou, F. Perronnin, M. Douze, J. Sanchez, P. Perez, and C. Schmid. Aggregating local image descriptors into compact codes. TPAMI, 2012.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref019",
+   "marker": "[19]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    507.7,
+    286.4,
+    534.6
+   ],
+   "text": "[19] Y. Jia, E. Shelhamer, J. Donahue, S. Karayev, J. Long, R. Girshick, S. Guadarrama, and T. Darrell. Caffe: Convolutional architecture for fast feature embedding. arXiv:1408.5093, 2014.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref020",
+   "marker": "[20]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    537.1,
+    286.4,
+    554.5
+   ],
+   "text": "[20] A. Krizhevsky. Learning multiple layers of features from tiny im- ages. Tech Report, 2009.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref021",
+   "marker": "[21]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    557.0,
+    286.4,
+    574.5
+   ],
+   "text": "[21] A. Krizhevsky, I. Sutskever, and G. Hinton. Imagenet classification with deep convolutional neural networks. In NIPS, 2012.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref022",
+   "marker": "[22]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    577.0,
+    286.4,
+    603.9
+   ],
+   "text": "[22] Y. LeCun, B. Boser, J. S. Denker, D. Henderson, R. E. Howard, W. Hubbard, and L. D. Jackel. Backpropagation applied to hand- written zip code recognition. Neural computation, 1989.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref023",
+   "marker": "[23]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    606.3,
+    286.4,
+    623.8
+   ],
+   "text": "[23] Y. LeCun, L. Bottou, G. B. Orr, and K.-R. M ̈uller. Efficient backprop. In Neural Networks: Tricks of the Trade, pages 9-50. Springer, 1998.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref024",
+   "marker": "[24]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    626.3,
+    286.4,
+    643.7
+   ],
+   "text": "[24] C.-Y. Lee, S. Xie, P. Gallagher, Z. Zhang, and Z. Tu. Deeply- supervised nets. arXiv:1409.5185, 2014.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref025",
+   "marker": "[25]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    646.0,
+    286.4,
+    663.6
+   ],
+   "text": "[25] M. Lin, Q. Chen, and S. Yan. Network in network. arXiv:1312.4400, 2013.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref026",
+   "marker": "[26]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    666.1,
+    286.4,
+    693.0
+   ],
+   "text": "[26] T.-Y. Lin, M. Maire, S. Belongie, J. Hays, P. Perona, D. Ramanan, P. Doll ́ar, and C. L. Zitnick. Microsoft COCO: Common objects in context. In ECCV. 2014.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref027",
+   "marker": "[27]",
+   "page": 9,
+   "bbox": [
+    50.1,
+    695.5,
+    286.4,
+    712.9
+   ],
+   "text": "[27] J. Long, E. Shelhamer, and T. Darrell. Fully convolutional networks for semantic segmentation. In CVPR, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref028",
+   "marker": "[28]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    75.9,
+    545.1,
+    93.3
+   ],
+   "text": "[28] G. Mont ́ufar, R. Pascanu, K. Cho, and Y. Bengio. On the number of linear regions of deep neural networks. In NIPS, 2014.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref029",
+   "marker": "[29]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    95.8,
+    545.1,
+    113.3
+   ],
+   "text": "[29] V. Nair and G. E. Hinton. Rectified linear units improve restricted boltzmann machines. In ICML, 2010.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref030",
+   "marker": "[30]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    115.8,
+    545.1,
+    133.2
+   ],
+   "text": "[30] F. Perronnin and C. Dance. Fisher kernels on visual vocabularies for image categorization. In CVPR, 2007.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref031",
+   "marker": "[31]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    135.7,
+    545.1,
+    153.1
+   ],
+   "text": "[31] T. Raiko, H. Valpola, and Y. LeCun. Deep learning made easier by linear transformations in perceptrons. In AISTATS, 2012.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref032",
+   "marker": "[32]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    155.6,
+    545.1,
+    182.5
+   ],
+   "text": "[32] S. Ren, K. He, R. Girshick, and J. Sun. Faster R-CNN: Towards real-time object detection with region proposal networks. In NIPS, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref033",
+   "marker": "[33]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    185.0,
+    545.1,
+    202.4
+   ],
+   "text": "[33] S. Ren, K. He, R. Girshick, X. Zhang, and J. Sun. Object detection networks on convolutional feature maps. arXiv:1504.06066, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref034",
+   "marker": "[34]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    204.8,
+    545.1,
+    222.4
+   ],
+   "text": "[34] B. D. Ripley. Pattern recognition and neural networks. Cambridge university press, 1996.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref035",
+   "marker": "[35]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    224.9,
+    545.1,
+    242.3
+   ],
+   "text": "[35] A. Romero, N. Ballas, S. E. Kahou, A. Chassang, C. Gatta, and Y. Bengio. Fitnets: Hints for thin deep nets. In ICLR, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref036",
+   "marker": "[36]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    244.8,
+    545.1,
+    271.7
+   ],
+   "text": "[36] O. Russakovsky, J. Deng, H. Su, J. Krause, S. Satheesh, S. Ma, Z. Huang, A. Karpathy, A. Khosla, M. Bernstein, et al. Imagenet large scale visual recognition challenge. arXiv:1409.0575, 2014.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref037",
+   "marker": "[37]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    274.2,
+    545.1,
+    301.1
+   ],
+   "text": "[37] A. M. Saxe, J. L. McClelland, and S. Ganguli. Exact solutions to the nonlinear dynamics of learning in deep linear neural networks. arXiv:1312.6120, 2013.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref038",
+   "marker": "[38]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    303.6,
+    545.1,
+    321.0
+   ],
+   "text": "[38] N. N. Schraudolph. Accelerated gradient descent by factor-centering decomposition. Technical report, 1998.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref039",
+   "marker": "[39]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    323.5,
+    545.1,
+    350.4
+   ],
+   "text": "[39] N. N. Schraudolph. Centering neural network gradient factors. In Neural Networks: Tricks of the Trade, pages 207-226. Springer, 1998.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref040",
+   "marker": "[40]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    352.9,
+    545.1,
+    370.3
+   ],
+   "text": "[40] P. Sermanet, D. Eigen, X. Zhang, M. Mathieu, R. Fergus, and Y. Le- Cun.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref041",
+   "marker": null,
+   "page": 9,
+   "bbox": [
+    327.1,
+    362.3,
+    545.1,
+    379.8
+   ],
+   "text": "Overfeat: Integrated recognition, localization and detection using convolutional networks. In ICLR, 2014.",
+   "split_confidence": "medium",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref042",
+   "marker": "[41]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    382.3,
+    545.1,
+    399.7
+   ],
+   "text": "[41] K. Simonyan and A. Zisserman. Very deep convolutional networks for large-scale image recognition. In ICLR, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref043",
+   "marker": "[42]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    402.2,
+    545.1,
+    419.6
+   ],
+   "text": "[42] R. K. Srivastava, K. Greff, and J. Schmidhuber. Highway networks. arXiv:1505.00387, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref044",
+   "marker": "[43]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    422.1,
+    545.1,
+    439.6
+   ],
+   "text": "[43] R. K. Srivastava, K. Greff, and J. Schmidhuber. Training very deep networks. 1507.06228, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref045",
+   "marker": "[44]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    442.1,
+    545.1,
+    468.9
+   ],
+   "text": "[44] C. Szegedy, W. Liu, Y. Jia, P. Sermanet, S. Reed, D. Anguelov, D. Er- han, V. Vanhoucke, and A. Rabinovich. Going deeper with convolu- tions. In CVPR, 2015.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref046",
+   "marker": "[45]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    471.4,
+    545.1,
+    488.9
+   ],
+   "text": "[45] R. Szeliski. Fast surface interpolation using hierarchical basis func- tions. TPAMI, 1990.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref047",
+   "marker": "[46]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    491.4,
+    545.1,
+    508.8
+   ],
+   "text": "[46] R. Szeliski. Locally adapted hierarchical basis preconditioning. In SIGGRAPH, 2006.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref048",
+   "marker": "[47]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    511.3,
+    545.1,
+    538.2
+   ],
+   "text": "[47] T. Vatanen, T. Raiko, H. Valpola, and Y. LeCun. Pushing stochas- tic gradient towards second-order methods-backpropagation learn- In Neural Information ing with transformations in nonlinearities.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref049",
+   "marker": "[48]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    550.1,
+    545.1,
+    567.6
+   ],
+   "text": "[48] A. Vedaldi and B. Fulkerson. VLFeat: An open and portable library of computer vision algorithms, 2008.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref050",
+   "marker": "[49]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    570.1,
+    545.1,
+    587.5
+   ],
+   "text": "[49] W. Venables and B. Ripley. Modern applied statistics with s-plus. 1999.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  },
+  {
+   "id": "ref051",
+   "marker": "[50]",
+   "page": 9,
+   "bbox": [
+    308.9,
+    590.0,
+    545.1,
+    607.4
+   ],
+   "text": "[50] M. D. Zeiler and R. Fergus. Visualizing and understanding convolu- tional neural networks. In ECCV, 2014.",
+   "split_confidence": "high",
+   "method": "paragraph"
+  }
+ ],
+ "tables": [
+  {
+   "page": 5,
+   "bbox": [
+    50,
+    235.6,
+    509,
+    254.9
+   ],
+   "cells": [
+    [
+     {
+      "text": "sampling is performed by conv3 1, conv4 1, and conv5 1 with a stride of 2.",
+      "bbox": [
+       50,
+       235.6,
+       285,
+       244.6
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "",
+      "bbox": [
+       285,
+       235.6,
+       509,
+       244.6
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       50,
+       252.0,
+       285,
+       254.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "",
+      "bbox": [
+       285,
+       252.0,
+       509,
+       254.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ]
+   ],
+   "rows": 2,
+   "cols": 2,
+   "method": "caption-anchored",
+   "confidence": "high",
+   "rule_support": 2,
+   "caption": {
+    "text": "Table 1. Architectures for ImageNet. Building blocks are shown in brackets (see also Fig. 5), with the numbers of blocks stacked. Down-",
+    "bbox": [
+     50.11,
+     224.67,
+     545.11,
+     233.64
+    ],
+    "page": 5,
+    "label": "table1"
+   },
+   "id": "t001"
+  },
+  {
+   "page": 5,
+   "bbox": [
+    101,
+    445.0,
+    209,
+    478.5
+   ],
+   "cells": [
+    [
+     {
+      "text": "",
+      "bbox": [
+       101,
+       445.0,
+       161,
+       454.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "plain ResNet",
+      "bbox": [
+       161,
+       445.0,
+       209,
+       454.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "18 layers",
+      "bbox": [
+       101,
+       457.4,
+       161,
+       466.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "27.94 27.88",
+      "bbox": [
+       161,
+       457.4,
+       209,
+       466.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "34 layers",
+      "bbox": [
+       101,
+       469.4,
+       161,
+       478.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "25.03 28.54",
+      "bbox": [
+       161,
+       469.4,
+       209,
+       478.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ]
+   ],
+   "rows": 3,
+   "cols": 2,
+   "method": "caption-anchored",
+   "confidence": "high",
+   "rule_support": 3,
+   "caption": {
+    "text": "Table 2. Top-1 error (%, 10-crop testing) on ImageNet validation.",
+    "bbox": [
+     50.11,
+     485.61,
+     286.36,
+     494.57
+    ],
+    "page": 5,
+    "label": "table2"
+   },
+   "id": "t002"
+  },
+  {
+   "page": 6,
+   "bbox": [
+    50,
+    402.5,
+    228,
+    510.4
+   ],
+   "cells": [
+    [
+     {
+      "text": "validation set (except † reported on the test set).",
+      "bbox": [
+       50,
+       402.5,
+       73,
+       415.2
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "",
+      "bbox": [
+       73,
+       402.5,
+       209,
+       415.2
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "",
+      "bbox": [
+       209,
+       402.5,
+       228,
+       415.2
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       50,
+       427.9,
+       73,
+       437.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "method",
+      "bbox": [
+       73,
+       427.9,
+       209,
+       437.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "top-5 err. (test)",
+      "bbox": [
+       209,
+       427.9,
+       228,
+       437.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       50,
+       440.5,
+       73,
+       449.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "VGG [41] (ILSVRC'14)",
+      "bbox": [
+       73,
+       440.5,
+       209,
+       449.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "7.32",
+      "bbox": [
+       209,
+       440.5,
+       228,
+       449.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       50,
+       452.5,
+       73,
+       461.5
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "GoogLeNet [44] (ILSVRC'14)",
+      "bbox": [
+       73,
+       452.5,
+       209,
+       461.5
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "6.66",
+      "bbox": [
+       209,
+       452.5,
+       228,
+       461.5
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       50,
+       465.0,
+       73,
+       473.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "VGG [41] (v5)",
+      "bbox": [
+       73,
+       465.0,
+       209,
+       473.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "6.8",
+      "bbox": [
+       209,
+       465.0,
+       228,
+       473.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       50,
+       477.0,
+       73,
+       486.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "PReLU-net [13]",
+      "bbox": [
+       73,
+       477.0,
+       209,
+       486.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "4.94",
+      "bbox": [
+       209,
+       477.0,
+       228,
+       486.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       50,
+       489.1,
+       73,
+       498.1
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "BN-inception [16]",
+      "bbox": [
+       73,
+       489.1,
+       209,
+       498.1
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "4.82",
+      "bbox": [
+       209,
+       489.1,
+       228,
+       498.1
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       50,
+       501.5,
+       73,
+       510.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "ResNet (ILSVRC'15)",
+      "bbox": [
+       73,
+       501.5,
+       209,
+       510.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "3.57",
+      "bbox": [
+       209,
+       501.5,
+       228,
+       510.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ]
+   ],
+   "rows": 8,
+   "cols": 3,
+   "method": "caption-anchored",
+   "confidence": "high",
+   "rule_support": 5,
+   "caption": {
+    "text": "Table 4. Error rates (%) of single-model results on the ImageNet",
+    "bbox": [
+     50.11,
+     395.24,
+     286.36,
+     404.28
+    ],
+    "page": 6,
+    "label": "table4"
+   },
+   "id": "t003"
+  },
+  {
+   "page": 8,
+   "bbox": [
+    111.4,
+    102.9,
+    428.4,
+    126.2
+   ],
+   "cells": [
+    [
+     {
+      "text": "error (%) 10 error (%) 10",
+      "bbox": [
+       111.4,
+       102.9,
+       274.9,
+       118.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "error (%) 10 error (%) 10",
+      "bbox": [
+       274.9,
+       102.9,
+       428.4,
+       118.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "error (%) 10 error (%) 10 20-layer",
+      "bbox": [
+       111.4,
+       118.0,
+       274.9,
+       126.2
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "error (%) 10 error (%) 10 20-layer",
+      "bbox": [
+       274.9,
+       118.0,
+       428.4,
+       126.2
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ]
+   ],
+   "rows": 2,
+   "cols": 2,
+   "method": "ruled",
+   "confidence": "high",
+   "id": "t004"
+  },
+  {
+   "page": 11,
+   "bbox": [
+    335,
+    394.4,
+    503,
+    443.6
+   ],
+   "cells": [
+    [
+     {
+      "text": "",
+      "bbox": [
+       335,
+       394.4,
+       467,
+       403.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "val2 test",
+      "bbox": [
+       467,
+       394.4,
+       503,
+       403.4
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "GoogLeNet [44] (ILSVRC'14)",
+      "bbox": [
+       335,
+       408.0,
+       467,
+       416.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "- 43.9",
+      "bbox": [
+       467,
+       408.0,
+       503,
+       416.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "our single model (ILSVRC'15)",
+      "bbox": [
+       335,
+       421.5,
+       467,
+       430.5
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "60.5 58.8",
+      "bbox": [
+       467,
+       421.5,
+       503,
+       430.5
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "our ensemble (ILSVRC'15)",
+      "bbox": [
+       335,
+       434.6,
+       467,
+       443.6
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "63.6 62.1",
+      "bbox": [
+       467,
+       434.6,
+       503,
+       443.6
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ]
+   ],
+   "rows": 4,
+   "cols": 2,
+   "method": "caption-anchored",
+   "confidence": "high",
+   "rule_support": 4,
+   "caption": {
+    "text": "Table 12. Our results (mAP, %) on the ImageNet detection dataset.",
+    "bbox": [
+     308.86,
+     451.11,
+     545.11,
+     460.07
+    ],
+    "page": 11,
+    "label": "table12"
+   },
+   "id": "t005"
+  },
+  {
+   "page": 12,
+   "bbox": [
+    323,
+    73.7,
+    503,
+    140.9
+   ],
+   "cells": [
+    [
+     {
+      "text": "",
+      "bbox": [
+       323,
+       73.7,
+       366,
+       82.6
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "",
+      "bbox": [
+       366,
+       73.7,
+       455,
+       82.6
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "top-5 localization err",
+      "bbox": [
+       455,
+       73.7,
+       503,
+       82.6
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       323,
+       79.3,
+       366,
+       88.3
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "method",
+      "bbox": [
+       366,
+       79.3,
+       455,
+       88.3
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "",
+      "bbox": [
+       455,
+       79.3,
+       503,
+       88.3
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     }
+    ],
+    [
+     {
+      "text": "",
+      "bbox": [
+       323,
+       85.2,
+       366,
+       94.1
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "",
+      "bbox": [
+       366,
+       85.2,
+       455,
+       94.1
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "val test",
+      "bbox": [
+       455,
+       85.2,
+       503,
+       94.1
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "OverFeat [40] (ILSVRC'13)",
+      "bbox": [
+       323,
+       97.1,
+       366,
+       106.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "",
+      "bbox": [
+       366,
+       97.1,
+       455,
+       106.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "30.0 29.9",
+      "bbox": [
+       455,
+       97.1,
+       503,
+       106.0
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "GoogLeNet [44] (ILSVRC'14)",
+      "bbox": [
+       323,
+       108.6,
+       366,
+       117.5
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "",
+      "bbox": [
+       366,
+       108.6,
+       455,
+       117.5
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "- 26.7",
+      "bbox": [
+       455,
+       108.6,
+       503,
+       117.5
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "VGG [41] (ILSVRC'14)",
+      "bbox": [
+       323,
+       120.1,
+       366,
+       129.1
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "",
+      "bbox": [
+       366,
+       120.1,
+       455,
+       129.1
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "26.9 25.3",
+      "bbox": [
+       455,
+       120.1,
+       503,
+       129.1
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ],
+    [
+     {
+      "text": "ours (ILSVRC'15)",
+      "bbox": [
+       323,
+       131.9,
+       366,
+       140.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     },
+     {
+      "text": "",
+      "bbox": [
+       366,
+       131.9,
+       455,
+       140.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": true
+     },
+     {
+      "text": "8.9 9.0",
+      "bbox": [
+       455,
+       131.9,
+       503,
+       140.9
+      ],
+      "rowspan": 1,
+      "colspan": 1,
+      "empty": false
+     }
+    ]
+   ],
+   "rows": 7,
+   "cols": 3,
+   "method": "caption-anchored",
+   "confidence": "high",
+   "rule_support": 9,
+   "caption": {
+    "text": "Table 14. Comparisons of localization error (%) on the ImageNet",
+    "bbox": [
+     308.86,
+     147.93,
+     545.11,
+     156.89
+    ],
+    "page": 12,
+    "label": "table14"
+   },
+   "id": "t006"
+  }
+ ],
+ "equations": [
+  {
+   "id": "eq001",
+   "number": "1",
+   "page": 3,
+   "bbox": [
+    274.8,
+    626.7,
+    286.4,
+    636.6
+   ],
+   "raw": "(1)",
+   "markdown": "(1)",
+   "scripts": [],
+   "confidence": "high"
+  },
+  {
+   "id": "eq002",
+   "number": "2",
+   "page": 3,
+   "bbox": [
+    533.5,
+    264.7,
+    545.1,
+    274.6
+   ],
+   "raw": "(2)",
+   "markdown": "(2)",
+   "scripts": [],
+   "confidence": "high"
+  }
+ ],
+ "removed_lines": [
+  {
+   "page": 1,
+   "text": "1",
+   "bbox": [
+    295.1,
+    733.3,
+    300.1,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 2,
+   "text": "2",
+   "bbox": [
+    295.1,
+    733.3,
+    300.1,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 3,
+   "text": "3",
+   "bbox": [
+    295.1,
+    733.3,
+    300.1,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 4,
+   "text": "4",
+   "bbox": [
+    295.1,
+    733.3,
+    300.1,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 5,
+   "text": "5",
+   "bbox": [
+    295.1,
+    733.3,
+    300.1,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 6,
+   "text": "6",
+   "bbox": [
+    295.1,
+    733.3,
+    300.1,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 7,
+   "text": "7",
+   "bbox": [
+    295.1,
+    733.3,
+    300.1,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 8,
+   "text": "8",
+   "bbox": [
+    295.1,
+    733.3,
+    300.1,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 9,
+   "text": "9",
+   "bbox": [
+    295.1,
+    733.3,
+    300.1,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 10,
+   "text": "10",
+   "bbox": [
+    292.6,
+    733.3,
+    302.6,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 11,
+   "text": "11",
+   "bbox": [
+    292.6,
+    733.3,
+    302.6,
+    743.3
+   ],
+   "kind": "footer"
+  },
+  {
+   "page": 12,
+   "text": "12",
+   "bbox": [
+    292.6,
+    733.3,
+    302.6,
+    743.3
+   ],
+   "kind": "footer"
+  }
+ ],
+ "headers_footers": [
+  {
+   "kind": "footer",
+   "pattern": "1",
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "count": 12,
+   "is_page_number": true,
+   "y": 733.3
+  }
+ ],
+ "changes": [
+  "24 text fragment(s) were pieces of one visual line and were merged (1748 → 1724); otherwise every word would become a segment",
+  "35 duplicate segment(s) on the same page were folded into one (the same text was extracted twice)",
+  "1 segment(s) contain Private-Use-Area glyphs: the PDF font has no Unicode mapping for those characters, so they cannot be translated reliably",
+  "127 short text fragment(s) were classified as figure labels (axis/legend text) and are not translated as prose"
+ ],
+ "uncertainty": [
+  "1 of 381 segments carry corrupted glyphs (e.g. superscripts, symbols rendered as U+E000-F8FF); OCR of those pages is recommended before trusting their translation"
+ ],
+ "backend_attempts": [
+  {
+   "backend": "pymupdf",
+   "status": "used",
+   "lines": 1760,
+   "pages": 12,
+   "geometry": true
+  }
+ ],
+ "quality": {
+  "segments": 349,
+  "damaged_segments": 1,
+  "damaged_ratio": 0.003,
+  "median_chars_per_segment": 87,
+  "verdict": "ok"
+ },
+ "counts": {
+  "segments": 349,
+  "by_type": {
+   "abstract_heading": 1,
+   "body": 155,
+   "caption": 22,
+   "figure_text": 94,
+   "formula": 2,
+   "heading": 14,
+   "link": 2,
+   "reference": 56,
+   "references_heading": 1,
+   "table_header": 1,
+   "title": 1
+  }
+ },
+ "segments": [
+  {
+   "id": "s0003",
+   "type": "body",
+   "page": 1,
+   "pages": [
+    1
+   ],
+   "bbox": [
+    50.1,
+    246.1,
+    286.4,
+    375.6
+   ],
+   "section": "Abstract",
+   "section_id": "sec2",
+   "section_role": "abstract",
+   "source": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth. On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers-8× deeper than VGG nets [41] but still having lower complex-",
+   "glyph_damage": false,
+   "n_lines": 11,
+   "continues_from_prev": false,
+   "seq": 3
+  },
+  {
+   "id": "s0012",
+   "type": "body",
+   "page": 1,
+   "pages": [
+    1
+   ],
+   "bbox": [
+    10.9,
+    208.9,
+    545.1,
+    560.0
+   ],
+   "section": "Abstract",
+   "section_id": "sec2",
+   "section_role": "abstract",
+   "source": "arXiv:1512.03385v1 [cs.CV] 10 Dec 2015 ity. An ensemble of these residual nets achieves 3.57% error Driven by the significance of depth, a question arises: Is",
+   "glyph_damage": false,
+   "n_lines": 1,
+   "continues_from_prev": false,
+   "seq": 12
+  },
+  {
+   "id": "s0020",
+   "type": "body",
+   "page": 1,
+   "pages": [
+    1
+   ],
+   "bbox": [
+    308.9,
+    498.2,
+    545.1,
+    544.1
+   ],
+   "section": "1. Introduction",
+   "section_id": "sec3",
+   "section_role": "introduction",
+   "source": "When deeper networks are able to start converging, a degradation problem has been exposed: with the network depth increasing, accuracy gets saturated (which might be unsurprising) and then degrades rapidly.",
+   "glyph_damage": false,
+   "n_lines": 4,
+   "continues_from_prev": false,
+   "seq": 20
+  },
+  {
+   "id": "s0167",
+   "type": "body",
+   "page": 7,
+   "pages": [
+    7
+   ],
+   "bbox": [
+    50.1,
+    408.4,
+    286.4,
+    490.1
+   ],
+   "section": "4.2. CIFAR-10 and Analysis",
+   "section_id": "sec12",
+   "section_role": "section",
+   "source": "We conducted more studies on the CIFAR-10 dataset [20], which consists of 50k training images and 10k testing images in 10 classes. We present experiments trained on the training set and evaluated on the test set. Our focus is on the behaviors of extremely deep networks, but not on pushing the state-of-the-art results, so we intentionally use simple architectures as follows.",
+   "glyph_damage": false,
+   "n_lines": 7,
+   "continues_from_prev": false,
+   "seq": 167
+  },
+  {
+   "id": "s0277",
+   "type": "body",
+   "page": 10,
+   "pages": [
+    10
+   ],
+   "bbox": [
+    50.1,
+    93.7,
+    286.4,
+    163.4
+   ],
+   "section": "A. Object Detection Baselines",
+   "section_id": "sec15",
+   "section_role": "section",
+   "source": "In this section we introduce our detection method based on the baseline Faster R-CNN [32] system. The models are initialized by the ImageNet classification models, and then fine-tuned on the object detection data. We have experimented with ResNet-50/101 at the time of the ILSVRC & COCO 2015 detection competitions.",
+   "glyph_damage": false,
+   "n_lines": 6,
+   "continues_from_prev": false,
+   "seq": 277
+  }
+ ],
+ "trimmed_for_example": "5 of 349 segments kept: only the segments cited by entities/relations"
+}

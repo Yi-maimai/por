@@ -1,0 +1,133 @@
+{
+ "paper": {
+  "title": "Deep Residual Learning for Image Recognition",
+  "authors": [
+   "Kaiming He",
+   "Xiangyu Zhang",
+   "Shaoqing Ren",
+   "Jian Sun"
+  ],
+  "year": "2016",
+  "venue": "CVPR",
+  "doi": ""
+ },
+ "agent": {
+  "name": "paper-nanopub skill",
+  "uri": "https://w3id.org/paper-claim-notes/agent/skill",
+  "generated_at": "2026-11-25T14:00:00Z"
+ },
+ "claims": [
+  {
+   "id": "c001",
+   "subject": "residual nets",
+   "predicate": "achieves",
+   "object": "a depth of up to 152 layers",
+   "claim_type": "empirical",
+   "conditions": "在 ImageNet 分类任务上，网络为残差结构而非 plain 结构",
+   "confidence": "high",
+   "evidence": [
+    {
+     "segment_id": "s0003",
+     "quote": "residual nets with a depth of up to 152 layers",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "c002",
+   "subject": "ensemble",
+   "predicate": "achieves",
+   "object": "3.57% top-5 error",
+   "claim_type": "empirical",
+   "conditions": "两个 152 层残差网络的集成，在 ImageNet 测试集上",
+   "confidence": "high",
+   "evidence": [
+    {
+     "segment_id": "s0165",
+     "quote": "This leads to 3.57% top-5 error on the test set",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "c003",
+   "subject": "every few stacked layers",
+   "predicate": "uses",
+   "object": "residual learning",
+   "claim_type": "method",
+   "conditions": "残差块的构造：学习 F(x)+x 而非直接拟合 H(x)",
+   "confidence": "high",
+   "evidence": [
+    {
+     "segment_id": "s0053",
+     "quote": "We adopt residual learning to every few stacked layers.",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "c004",
+   "subject": "ImageNet 2012",
+   "predicate": "is_a",
+   "object": "classification dataset",
+   "claim_type": "background",
+   "conditions": "含 1000 类、1.28 million 训练图像",
+   "confidence": "high",
+   "evidence": [
+    {
+     "segment_id": "s0101",
+     "quote": "We evaluate our method on the ImageNet 2012 classification dataset [36]",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "c005",
+   "subject": "our method",
+   "predicate": "achieves",
+   "object": "good generalization performance",
+   "claim_type": "empirical",
+   "conditions": "在图像分类之外的识别任务（检测、定位）上",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "segment_id": "s0217",
+     "quote": "Our method has good generalization performance on other recognition tasks.",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "c006",
+   "subject": "ImageNet Localization (LOC) task",
+   "predicate": "requires",
+   "object": "localize the objects",
+   "claim_type": "background",
+   "conditions": "附录 C 描述的定位任务设定：在分类之外还要给出位置",
+   "confidence": "high",
+   "evidence": [
+    {
+     "segment_id": "s0336",
+     "quote": "The ImageNet Localization (LOC) task [36] requires to classify and localize the objects.",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "c007",
+   "subject": "our detection method",
+   "predicate": "uses",
+   "object": "Faster R-CNN",
+   "claim_type": "method",
+   "conditions": "附录 A 的检测基线，模型由 ImageNet 分类权重初始化",
+   "confidence": "high",
+   "evidence": [
+    {
+     "segment_id": "s0277",
+     "quote": "based on the baseline Faster R-CNN [32] system",
+     "page": 10
+    }
+   ]
+  }
+ ]
+}

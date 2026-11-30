@@ -1,0 +1,9 @@
+id,type,canonical,aliases,evidence_segment,quote,page
+e_4cbfe4bd9a,method,residual learning,,s0003,We present a residual learning framework,1
+e_83a564ab04,method,residual nets,residual networks,s0003,these residual networks are easier to optimize,1
+e_62321eb2b5,dataset,ImageNet,,s0003,On the ImageNet dataset,1
+e_b08bf64eb2,result,3.57% error,3.57% top-5 error,s0012,achieves 3.57% error,1
+e_5b3ac31fbc,method,our detection method,,s0277,our detection method based on the baseline,10
+e_e1e49ba213,method,Faster R-CNN,,s0277,the baseline Faster R-CNN [32] system,10
+e_1a9e2ac521,dataset,CIFAR-10,,s0167,We conducted more studies on the CIFAR-10 dataset,7
+e_3a77a54988,concept,degradation,,s0020,a degradation problem has been exposed,1

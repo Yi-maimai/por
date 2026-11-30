@@ -1,0 +1,272 @@
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix pcn: <https://w3id.org/paper-claim-notes/ns/> .
+
+<https://w3id.org/paper-claim-notes/np/45ccf818add1023bHead> {
+  <https://w3id.org/paper-claim-notes/np/45ccf818add1023b> np:hasAssertion <https://w3id.org/paper-claim-notes/np/45ccf818add1023b#assertion> ;
+      np:hasProvenance <https://w3id.org/paper-claim-notes/np/45ccf818add1023b#provenance> ;
+      np:hasPublicationInfo <https://w3id.org/paper-claim-notes/np/45ccf818add1023b#pubinfo> .
+}
+
+<https://w3id.org/paper-claim-notes/np/45ccf818add1023bassertion> {
+  <https://w3id.org/paper-claim-notes/np/45ccf818add1023b#claim> a pcn:Claim ;
+      pcn:subject "residual nets" ;
+      pcn:predicate pcn:achieves ;
+      pcn:object "a depth of up to 152 layers" ;
+      pcn:claimType pcn:empirical ;
+      pcn:conditions "在 ImageNet 分类任务上，网络为残差结构而非 plain 结构" .
+}
+
+<https://w3id.org/paper-claim-notes/np/45ccf818add1023bprovenance> {
+  <https://w3id.org/paper-claim-notes/np/45ccf818add1023b#claim> prov:wasDerivedFrom <https://w3id.org/paper-claim-notes/np/45ccf818add1023b#evidence1> .
+  <https://w3id.org/paper-claim-notes/np/45ccf818add1023b#evidence> a pcn:Evidence ;
+      pcn:quote "residual nets with a depth of up to 152 layers" ;
+      pcn:page "1"^^xsd:integer ;
+      pcn:segment "s0003" ;
+      prov:wasQuotedFrom <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> .
+  <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> a pcn:Paper ;
+      dct:title "Deep Residual Learning for Image Recognition" ;
+      pcn:doi "" ;
+      pcn:authors "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun" ;
+      pcn:year "2016" ;
+      pcn:sourceSha256 "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a" .
+}
+
+<https://w3id.org/paper-claim-notes/np/45ccf818add1023bpubinfo> {
+  <https://w3id.org/paper-claim-notes/np/45ccf818add1023b> prov:generatedAtTime "2026-11-25T14:00:00Z"^^xsd:dateTime ;
+      pav:createdBy <https://w3id.org/paper-claim-notes/agent/skill> ;
+      pcn:claimId "c001" ;
+      pcn:creator "paper-nanopub skill" ;
+      pcn:confidence pcn:high .
+}
+
+<https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5Head> {
+  <https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5> np:hasAssertion <https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5#assertion> ;
+      np:hasProvenance <https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5#provenance> ;
+      np:hasPublicationInfo <https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5#pubinfo> .
+}
+
+<https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5assertion> {
+  <https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5#claim> a pcn:Claim ;
+      pcn:subject "ensemble" ;
+      pcn:predicate pcn:achieves ;
+      pcn:object "3.57% top-5 error" ;
+      pcn:claimType pcn:empirical ;
+      pcn:conditions "两个 152 层残差网络的集成，在 ImageNet 测试集上" .
+}
+
+<https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5provenance> {
+  <https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5#claim> prov:wasDerivedFrom <https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5#evidence1> .
+  <https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5#evidence> a pcn:Evidence ;
+      pcn:quote "This leads to 3.57% top-5 error on the test set" ;
+      pcn:page "7"^^xsd:integer ;
+      pcn:segment "s0165" ;
+      prov:wasQuotedFrom <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> .
+  <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> a pcn:Paper ;
+      dct:title "Deep Residual Learning for Image Recognition" ;
+      pcn:doi "" ;
+      pcn:authors "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun" ;
+      pcn:year "2016" ;
+      pcn:sourceSha256 "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a" .
+}
+
+<https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5pubinfo> {
+  <https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5> prov:generatedAtTime "2026-11-25T14:00:00Z"^^xsd:dateTime ;
+      pav:createdBy <https://w3id.org/paper-claim-notes/agent/skill> ;
+      pcn:claimId "c002" ;
+      pcn:creator "paper-nanopub skill" ;
+      pcn:confidence pcn:high .
+}
+
+<https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11Head> {
+  <https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11> np:hasAssertion <https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11#assertion> ;
+      np:hasProvenance <https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11#provenance> ;
+      np:hasPublicationInfo <https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11#pubinfo> .
+}
+
+<https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11assertion> {
+  <https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11#claim> a pcn:Claim ;
+      pcn:subject "every few stacked layers" ;
+      pcn:predicate pcn:uses ;
+      pcn:object "residual learning" ;
+      pcn:claimType pcn:method ;
+      pcn:conditions "残差块的构造：学习 F(x)+x 而非直接拟合 H(x)" .
+}
+
+<https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11provenance> {
+  <https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11#claim> prov:wasDerivedFrom <https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11#evidence1> .
+  <https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11#evidence> a pcn:Evidence ;
+      pcn:quote "We adopt residual learning to every few stacked layers." ;
+      pcn:page "3"^^xsd:integer ;
+      pcn:segment "s0053" ;
+      prov:wasQuotedFrom <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> .
+  <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> a pcn:Paper ;
+      dct:title "Deep Residual Learning for Image Recognition" ;
+      pcn:doi "" ;
+      pcn:authors "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun" ;
+      pcn:year "2016" ;
+      pcn:sourceSha256 "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a" .
+}
+
+<https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11pubinfo> {
+  <https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11> prov:generatedAtTime "2026-11-25T14:00:00Z"^^xsd:dateTime ;
+      pav:createdBy <https://w3id.org/paper-claim-notes/agent/skill> ;
+      pcn:claimId "c003" ;
+      pcn:creator "paper-nanopub skill" ;
+      pcn:confidence pcn:high .
+}
+
+<https://w3id.org/paper-claim-notes/np/465684020b4f7cf4Head> {
+  <https://w3id.org/paper-claim-notes/np/465684020b4f7cf4> np:hasAssertion <https://w3id.org/paper-claim-notes/np/465684020b4f7cf4#assertion> ;
+      np:hasProvenance <https://w3id.org/paper-claim-notes/np/465684020b4f7cf4#provenance> ;
+      np:hasPublicationInfo <https://w3id.org/paper-claim-notes/np/465684020b4f7cf4#pubinfo> .
+}
+
+<https://w3id.org/paper-claim-notes/np/465684020b4f7cf4assertion> {
+  <https://w3id.org/paper-claim-notes/np/465684020b4f7cf4#claim> a pcn:Claim ;
+      pcn:subject "ImageNet 2012" ;
+      pcn:predicate pcn:is_a ;
+      pcn:object "classification dataset" ;
+      pcn:claimType pcn:background ;
+      pcn:conditions "含 1000 类、1.28 million 训练图像" .
+}
+
+<https://w3id.org/paper-claim-notes/np/465684020b4f7cf4provenance> {
+  <https://w3id.org/paper-claim-notes/np/465684020b4f7cf4#claim> prov:wasDerivedFrom <https://w3id.org/paper-claim-notes/np/465684020b4f7cf4#evidence1> .
+  <https://w3id.org/paper-claim-notes/np/465684020b4f7cf4#evidence> a pcn:Evidence ;
+      pcn:quote "We evaluate our method on the ImageNet 2012 classification dataset [36]" ;
+      pcn:page "4"^^xsd:integer ;
+      pcn:segment "s0101" ;
+      prov:wasQuotedFrom <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> .
+  <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> a pcn:Paper ;
+      dct:title "Deep Residual Learning for Image Recognition" ;
+      pcn:doi "" ;
+      pcn:authors "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun" ;
+      pcn:year "2016" ;
+      pcn:sourceSha256 "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a" .
+}
+
+<https://w3id.org/paper-claim-notes/np/465684020b4f7cf4pubinfo> {
+  <https://w3id.org/paper-claim-notes/np/465684020b4f7cf4> prov:generatedAtTime "2026-11-25T14:00:00Z"^^xsd:dateTime ;
+      pav:createdBy <https://w3id.org/paper-claim-notes/agent/skill> ;
+      pcn:claimId "c004" ;
+      pcn:creator "paper-nanopub skill" ;
+      pcn:confidence pcn:high .
+}
+
+<https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7Head> {
+  <https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7> np:hasAssertion <https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7#assertion> ;
+      np:hasProvenance <https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7#provenance> ;
+      np:hasPublicationInfo <https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7#pubinfo> .
+}
+
+<https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7assertion> {
+  <https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7#claim> a pcn:Claim ;
+      pcn:subject "our method" ;
+      pcn:predicate pcn:achieves ;
+      pcn:object "good generalization performance" ;
+      pcn:claimType pcn:empirical ;
+      pcn:conditions "在图像分类之外的识别任务（检测、定位）上" .
+}
+
+<https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7provenance> {
+  <https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7#claim> prov:wasDerivedFrom <https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7#evidence1> .
+  <https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7#evidence> a pcn:Evidence ;
+      pcn:quote "Our method has good generalization performance on other recognition tasks." ;
+      pcn:page "8"^^xsd:integer ;
+      pcn:segment "s0217" ;
+      prov:wasQuotedFrom <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> .
+  <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> a pcn:Paper ;
+      dct:title "Deep Residual Learning for Image Recognition" ;
+      pcn:doi "" ;
+      pcn:authors "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun" ;
+      pcn:year "2016" ;
+      pcn:sourceSha256 "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a" .
+}
+
+<https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7pubinfo> {
+  <https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7> prov:generatedAtTime "2026-11-25T14:00:00Z"^^xsd:dateTime ;
+      pav:createdBy <https://w3id.org/paper-claim-notes/agent/skill> ;
+      pcn:claimId "c005" ;
+      pcn:creator "paper-nanopub skill" ;
+      pcn:confidence pcn:medium .
+}
+
+<https://w3id.org/paper-claim-notes/np/a08525931384bc83Head> {
+  <https://w3id.org/paper-claim-notes/np/a08525931384bc83> np:hasAssertion <https://w3id.org/paper-claim-notes/np/a08525931384bc83#assertion> ;
+      np:hasProvenance <https://w3id.org/paper-claim-notes/np/a08525931384bc83#provenance> ;
+      np:hasPublicationInfo <https://w3id.org/paper-claim-notes/np/a08525931384bc83#pubinfo> .
+}
+
+<https://w3id.org/paper-claim-notes/np/a08525931384bc83assertion> {
+  <https://w3id.org/paper-claim-notes/np/a08525931384bc83#claim> a pcn:Claim ;
+      pcn:subject "ImageNet Localization (LOC) task" ;
+      pcn:predicate pcn:requires ;
+      pcn:object "localize the objects" ;
+      pcn:claimType pcn:background ;
+      pcn:conditions "附录 C 描述的定位任务设定：在分类之外还要给出位置" .
+}
+
+<https://w3id.org/paper-claim-notes/np/a08525931384bc83provenance> {
+  <https://w3id.org/paper-claim-notes/np/a08525931384bc83#claim> prov:wasDerivedFrom <https://w3id.org/paper-claim-notes/np/a08525931384bc83#evidence1> .
+  <https://w3id.org/paper-claim-notes/np/a08525931384bc83#evidence> a pcn:Evidence ;
+      pcn:quote "The ImageNet Localization (LOC) task [36] requires to classify and localize the objects." ;
+      pcn:page "12"^^xsd:integer ;
+      pcn:segment "s0336" ;
+      prov:wasQuotedFrom <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> .
+  <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> a pcn:Paper ;
+      dct:title "Deep Residual Learning for Image Recognition" ;
+      pcn:doi "" ;
+      pcn:authors "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun" ;
+      pcn:year "2016" ;
+      pcn:sourceSha256 "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a" .
+}
+
+<https://w3id.org/paper-claim-notes/np/a08525931384bc83pubinfo> {
+  <https://w3id.org/paper-claim-notes/np/a08525931384bc83> prov:generatedAtTime "2026-11-25T14:00:00Z"^^xsd:dateTime ;
+      pav:createdBy <https://w3id.org/paper-claim-notes/agent/skill> ;
+      pcn:claimId "c006" ;
+      pcn:creator "paper-nanopub skill" ;
+      pcn:confidence pcn:high .
+}
+
+<https://w3id.org/paper-claim-notes/np/9643b914461ebe3dHead> {
+  <https://w3id.org/paper-claim-notes/np/9643b914461ebe3d> np:hasAssertion <https://w3id.org/paper-claim-notes/np/9643b914461ebe3d#assertion> ;
+      np:hasProvenance <https://w3id.org/paper-claim-notes/np/9643b914461ebe3d#provenance> ;
+      np:hasPublicationInfo <https://w3id.org/paper-claim-notes/np/9643b914461ebe3d#pubinfo> .
+}
+
+<https://w3id.org/paper-claim-notes/np/9643b914461ebe3dassertion> {
+  <https://w3id.org/paper-claim-notes/np/9643b914461ebe3d#claim> a pcn:Claim ;
+      pcn:subject "our detection method" ;
+      pcn:predicate pcn:uses ;
+      pcn:object "Faster R-CNN" ;
+      pcn:claimType pcn:method ;
+      pcn:conditions "附录 A 的检测基线，模型由 ImageNet 分类权重初始化" .
+}
+
+<https://w3id.org/paper-claim-notes/np/9643b914461ebe3dprovenance> {
+  <https://w3id.org/paper-claim-notes/np/9643b914461ebe3d#claim> prov:wasDerivedFrom <https://w3id.org/paper-claim-notes/np/9643b914461ebe3d#evidence1> .
+  <https://w3id.org/paper-claim-notes/np/9643b914461ebe3d#evidence> a pcn:Evidence ;
+      pcn:quote "based on the baseline Faster R-CNN [32] system" ;
+      pcn:page "10"^^xsd:integer ;
+      pcn:segment "s0277" ;
+      prov:wasQuotedFrom <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> .
+  <https://w3id.org/paper-claim-notes/np/paper/52d6accc68656d87> a pcn:Paper ;
+      dct:title "Deep Residual Learning for Image Recognition" ;
+      pcn:doi "" ;
+      pcn:authors "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun" ;
+      pcn:year "2016" ;
+      pcn:sourceSha256 "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a" .
+}
+
+<https://w3id.org/paper-claim-notes/np/9643b914461ebe3dpubinfo> {
+  <https://w3id.org/paper-claim-notes/np/9643b914461ebe3d> prov:generatedAtTime "2026-11-25T14:00:00Z"^^xsd:dateTime ;
+      pav:createdBy <https://w3id.org/paper-claim-notes/agent/skill> ;
+      pcn:claimId "c007" ;
+      pcn:creator "paper-nanopub skill" ;
+      pcn:confidence pcn:high .
+}

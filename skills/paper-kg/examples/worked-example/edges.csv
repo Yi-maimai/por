@@ -1,0 +1,5 @@
+id,source,relation,target,conditions,evidence_strength,evidence_segment,quote,page
+r_1476d2e660,e_83a564ab04,uses,e_4cbfe4bd9a,,direct,s0003,We present a residual learning framework to ease the training of networks,1
+r_6dad6e3a02,e_83a564ab04,evaluated_on,e_62321eb2b5,,direct,s0003,On the ImageNet dataset we evaluate residual nets,1
+r_f8010c9e38,e_83a564ab04,achieves,e_b08bf64eb2,,direct,s0012,An ensemble of these residual nets achieves 3.57% error,1
+r_a938e114ac,e_5b3ac31fbc,uses,e_e1e49ba213,,direct,s0277,our detection method based on the baseline Faster R-CNN [32] system,10

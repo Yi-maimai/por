@@ -1,0 +1,282 @@
+﻿{
+  "case_id": null,
+  "status": "ok",
+  "paper": {
+    "title": "Deep Residual Learning for Image Recognition",
+    "authors": [
+      "Kaiming He",
+      "Xiangyu Zhang",
+      "Shaoqing Ren",
+      "Jian Sun"
+    ],
+    "year": "2016",
+    "venue": "CVPR",
+    "doi": "",
+    "sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "subject": "residual nets",
+      "predicate": "achieves",
+      "object": "a depth of up to 152 layers",
+      "claim_type": "empirical",
+      "conditions": "在 ImageNet 分类任务上，网络为残差结构而非 plain 结构",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0003",
+          "quote": "residual nets with a depth of up to 152 layers",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "subject": "ensemble",
+      "predicate": "achieves",
+      "object": "3.57% top-5 error",
+      "claim_type": "empirical",
+      "conditions": "两个 152 层残差网络的集成，在 ImageNet 测试集上",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0165",
+          "quote": "This leads to 3.57% top-5 error on the test set",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "subject": "every few stacked layers",
+      "predicate": "uses",
+      "object": "residual learning",
+      "claim_type": "method",
+      "conditions": "残差块的构造：学习 F(x)+x 而非直接拟合 H(x)",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0053",
+          "quote": "We adopt residual learning to every few stacked layers.",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "subject": "ImageNet 2012",
+      "predicate": "is_a",
+      "object": "classification dataset",
+      "claim_type": "background",
+      "conditions": "含 1000 类、1.28 million 训练图像",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0101",
+          "quote": "We evaluate our method on the ImageNet 2012 classification dataset [36]",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "subject": "our method",
+      "predicate": "achieves",
+      "object": "good generalization performance",
+      "claim_type": "empirical",
+      "conditions": "在图像分类之外的识别任务（检测、定位）上",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "segment_id": "s0217",
+          "quote": "Our method has good generalization performance on other recognition tasks.",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "subject": "ImageNet Localization (LOC) task",
+      "predicate": "requires",
+      "object": "localize the objects",
+      "claim_type": "background",
+      "conditions": "附录 C 描述的定位任务设定：在分类之外还要给出位置",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0336",
+          "quote": "The ImageNet Localization (LOC) task [36] requires to classify and localize the objects.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "subject": "our detection method",
+      "predicate": "uses",
+      "object": "Faster R-CNN",
+      "claim_type": "method",
+      "conditions": "附录 A 的检测基线，模型由 ImageNet 分类权重初始化",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0277",
+          "quote": "based on the baseline Faster R-CNN [32] system",
+          "page": 10
+        }
+      ]
+    }
+  ],
+  "nanopubs": [
+    {
+      "uri": "https://w3id.org/paper-claim-notes/np/45ccf818add1023b",
+      "claim_id": "c001",
+      "subject": "residual nets",
+      "predicate": "achieves",
+      "object": "a depth of up to 152 layers",
+      "conditions": "在 ImageNet 分类任务上，网络为残差结构而非 plain 结构",
+      "claim_type": "empirical",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0003",
+          "quote": "residual nets with a depth of up to 152 layers",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "uri": "https://w3id.org/paper-claim-notes/np/1ea156078bab5dd5",
+      "claim_id": "c002",
+      "subject": "ensemble",
+      "predicate": "achieves",
+      "object": "3.57% top-5 error",
+      "conditions": "两个 152 层残差网络的集成，在 ImageNet 测试集上",
+      "claim_type": "empirical",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0165",
+          "quote": "This leads to 3.57% top-5 error on the test set",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "uri": "https://w3id.org/paper-claim-notes/np/ddb28df76cb80a11",
+      "claim_id": "c003",
+      "subject": "every few stacked layers",
+      "predicate": "uses",
+      "object": "residual learning",
+      "conditions": "残差块的构造：学习 F(x)+x 而非直接拟合 H(x)",
+      "claim_type": "method",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0053",
+          "quote": "We adopt residual learning to every few stacked layers.",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "uri": "https://w3id.org/paper-claim-notes/np/465684020b4f7cf4",
+      "claim_id": "c004",
+      "subject": "ImageNet 2012",
+      "predicate": "is_a",
+      "object": "classification dataset",
+      "conditions": "含 1000 类、1.28 million 训练图像",
+      "claim_type": "background",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0101",
+          "quote": "We evaluate our method on the ImageNet 2012 classification dataset [36]",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "uri": "https://w3id.org/paper-claim-notes/np/693da2ba3acb4da7",
+      "claim_id": "c005",
+      "subject": "our method",
+      "predicate": "achieves",
+      "object": "good generalization performance",
+      "conditions": "在图像分类之外的识别任务（检测、定位）上",
+      "claim_type": "empirical",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "segment_id": "s0217",
+          "quote": "Our method has good generalization performance on other recognition tasks.",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "uri": "https://w3id.org/paper-claim-notes/np/a08525931384bc83",
+      "claim_id": "c006",
+      "subject": "ImageNet Localization (LOC) task",
+      "predicate": "requires",
+      "object": "localize the objects",
+      "conditions": "附录 C 描述的定位任务设定：在分类之外还要给出位置",
+      "claim_type": "background",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0336",
+          "quote": "The ImageNet Localization (LOC) task [36] requires to classify and localize the objects.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "uri": "https://w3id.org/paper-claim-notes/np/9643b914461ebe3d",
+      "claim_id": "c007",
+      "subject": "our detection method",
+      "predicate": "uses",
+      "object": "Faster R-CNN",
+      "conditions": "附录 A 的检测基线，模型由 ImageNet 分类权重初始化",
+      "claim_type": "method",
+      "confidence": "high",
+      "evidence": [
+        {
+          "segment_id": "s0277",
+          "quote": "based on the baseline Faster R-CNN [32] system",
+          "page": 10
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "status": "passed",
+    "nanopubs": 7,
+    "issues_by_kind": {},
+    "needs_human": [],
+    "pass": true
+  },
+  "quality": {
+    "segments": 349,
+    "damaged_segments": 1,
+    "damaged_ratio": 0.003,
+    "median_chars_per_segment": 87,
+    "verdict": "ok"
+  },
+  "uncertainty": [
+    "1 of 381 segments carry corrupted glyphs (e.g. superscripts, symbols rendered as U+E000-F8FF); OCR of those pages is recommended before trusting their translation"
+  ],
+  "changes": [
+    "24 text fragment(s) were pieces of one visual line and were merged (1748 → 1724); otherwise every word would become a segment",
+    "35 duplicate segment(s) on the same page were folded into one (the same text was extracted twice)",
+    "1 segment(s) contain Private-Use-Area glyphs: the PDF font has no Unicode mapping for those characters, so they cannot be translated reliably",
+    "127 short text fragment(s) were classified as figure labels (axis/legend text) and are not translated as prose"
+  ],
+  "artifacts": {
+    "trig": "nanopubs.trig",
+    "json": "nanopubs.json",
+    "csv": "claims.csv",
+    "markdown": "nanopubs.md",
+    "segments": "segments.json"
+  }
+}
