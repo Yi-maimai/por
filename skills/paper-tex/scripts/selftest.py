@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 import shutil
 import sys
 from pathlib import Path
@@ -176,7 +177,7 @@ def test_helpers(tmp: Path):
 
 
 def main() -> int:
-    tmp = Path(os.environ.get("TEX_SELFTEST_DIR", ".tex-selftest"))
+    tmp = Path(os.environ.get("TEX_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-papertex"))
     tmp.mkdir(parents=True, exist_ok=True)
     test_good(tmp)
     test_rejections(tmp)

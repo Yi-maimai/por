@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import tempfile
 import sys
 from pathlib import Path
 
@@ -166,7 +167,7 @@ def test_render():
     check("notes markdown carries anchors", "`s0003`" in md, "")
     check("notes markdown lists limitations", "局限与前提" in md, "")
 
-    tmp = Path(os.environ.get("P2N_SELFTEST_DIR", ".p2n-selftest"))
+    tmp = Path(os.environ.get("P2N_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-papernotes"))
     tmp.mkdir(parents=True, exist_ok=True)
     renderer.write_csv(tmp / "notes.csv", GOOD, report)
     check("csv is written", (tmp / "notes.csv").exists(), "")

@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import tempfile
 import sys
 from pathlib import Path
 
@@ -165,7 +166,7 @@ def test_rendering():
     related = build_intro.render_related(GOOD, pool)
     check("related work renders a table with themes", "shortcut connections" in related, "")
 
-    tmp = Path(os.environ.get("INTRO_SELFTEST_DIR", ".intro-selftest"))
+    tmp = Path(os.environ.get("INTRO_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-paperintro"))
     tmp.mkdir(parents=True, exist_ok=True)
     build_intro.write_claims(tmp / "claims.csv", GOOD, pool)
     rows = (tmp / "claims.csv").read_text(encoding="utf-8-sig").splitlines()

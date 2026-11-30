@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import tempfile
 import re
 import sys
 from pathlib import Path
@@ -137,7 +138,7 @@ def test_ids_stable():
 
 
 def test_exports():
-    tmp = Path(os.environ.get("PNP_SELFTEST_DIR", ".pnp-selftest"))
+    tmp = Path(os.environ.get("PNP_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-papernanopub"))
     tmp.mkdir(parents=True, exist_ok=True)
     report = run_on(GOOD_CLAIMS)
     md = vocab.render_claim_md(GOOD_CLAIMS, PAPER, report)

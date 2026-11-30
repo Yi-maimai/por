@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import tempfile
 import sys
 from pathlib import Path
 
@@ -171,7 +172,7 @@ def test_rendering():
     check("rendered text shows the results table", "ResNet-152" in md, "")
     check("rendered text lists limitations with the scenario", "失效场景" in md, "")
 
-    tmp = Path(os.environ.get("METHOD_SELFTEST_DIR", ".method-selftest"))
+    tmp = Path(os.environ.get("METHOD_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-papermethod"))
     tmp.mkdir(parents=True, exist_ok=True)
     build_method.write_csv(tmp / "params.csv", ["name", "value"],
                            [[p["name"], p["value"]] for p in METHODS["params"]])

@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import tempfile
 import sys
 from pathlib import Path
 
@@ -165,7 +166,7 @@ def test_exports():
     check("ris has TY/ER pairs", ris.count("TY  -") == 2 and ris.count("ER  -") == 2, "")
     check("ris marks a conference paper as CONF", "CONF" in ris, "")
 
-    tmp = Path(os.environ.get("REFS_SELFTEST_DIR", ".refs-selftest"))
+    tmp = Path(os.environ.get("REFS_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-paperrefs"))
     tmp.mkdir(parents=True, exist_ok=True)
     (tmp / "refs.json").write_text(json.dumps(GOOD, ensure_ascii=False), encoding="utf-8")
     report = checker.check(GOOD, "vancouver")

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 import shutil
 import sys
 from pathlib import Path
@@ -111,7 +112,7 @@ def test_checker_failures():
         check(f"checker rejects: {name}", ok, str(kinds))
 
     # a duplicate id must be caught at file level
-    tmp = Path(os.environ.get("P2T_SELFTEST_DIR", ".p2t-selftest"))
+    tmp = Path(os.environ.get("P2T_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-papertranslate"))
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True, exist_ok=True)
     p = tmp / "dup.jsonl"
@@ -132,7 +133,7 @@ def test_segment_helpers():
 
 
 def test_render():
-    tmp = Path(os.environ.get("P2T_SELFTEST_DIR", ".p2t-selftest"))
+    tmp = Path(os.environ.get("P2T_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-papertranslate"))
     tmp.mkdir(parents=True, exist_ok=True)
     glossary = glossary_rows()
     tr = {"items": {r["id"]: r for r in GOOD}, "dupes": []}

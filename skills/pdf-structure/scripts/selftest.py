@@ -242,10 +242,11 @@ def build_doc():
 def test_pipeline():
     """End-to-end through parse.py with the backend stubbed out."""
     import os
+    import tempfile
     import shutil
     import parse as parser
 
-    base = Path(os.environ.get("P2S_SELFTEST_DIR", ".p2s-selftest"))
+    base = Path(os.environ.get("P2S_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-p2s"))
     shutil.rmtree(base, ignore_errors=True)
     base.mkdir(parents=True, exist_ok=True)
 

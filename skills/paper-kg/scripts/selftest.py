@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import tempfile
 import sys
 from pathlib import Path
 
@@ -150,7 +151,7 @@ def test_exports():
     check("markdown lists entities", "residual learning" in md and "e1" in md, "")
     check("markdown lists relations with strength", "direct" in md, "")
     check("markdown lists queries", "q1" in md, "")
-    tmp = Path(os.environ.get("KG_SELFTEST_DIR", ".kg-selftest"))
+    tmp = Path(os.environ.get("KG_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-paperkg"))
     tmp.mkdir(parents=True, exist_ok=True)
     (tmp / "kg.graphml").write_text(graph["graphml"], encoding="utf-8")
     reparsed = schema.parse_graphml((tmp / "kg.graphml").read_text(encoding="utf-8-sig"))

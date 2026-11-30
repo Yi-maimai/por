@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import tempfile
 import sys
 from pathlib import Path
 
@@ -177,7 +178,7 @@ def test_helpers():
     check("numbers are extracted with decimals",
           common.numbers_of("from 84.2% to 87.6%") == ["84.2", "87.6"], "")
 
-    tmp = Path(os.environ.get("POL_SELFTEST_DIR", ".pol-selftest"))
+    tmp = Path(os.environ.get("POL_SELFTEST_DIR", Path(tempfile.gettempdir()) / "dsh-selftest-paperpolish"))
     tmp.mkdir(parents=True, exist_ok=True)
     man = tmp / "m.md"
     man.write_text("# T\n\nIn order to test the things, we ran it.\n", encoding="utf-8")
