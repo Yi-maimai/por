@@ -114,6 +114,15 @@ cat > /app/output/result.json <<'JSON'
 JSON
 ```
 
+### 步骤 0.5 · 先探一次可用后端（省时间）
+
+```bash
+python scripts/parse.py --probe
+```
+
+它会列出这台机器上哪些 PDF 后端可用（pymupdf / pdfplumber / pdfminer / pdftotext / 平台工具）。
+**探到什么就用什么，一个都不可用时直接走下方的降级路径**，不要花时间反复试。
+
 ### 步骤 1 · 盘点 PDF，决定策略
 
 先量出：页数、每页文本量、有没有文字层、是不是扫描件、有没有多栏、字体是否可映射。判定依据只能是实际读到的字节，不是文件名。

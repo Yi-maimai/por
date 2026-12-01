@@ -1,192 +1,150 @@
 ---
 name: paper-intro
-description: Write and audit an introduction and related-work section that holds up. Use when an agent must produce (or check) research background, a grouped related-work comparison, a gap statement and a contribution list, with every sentence tied to a citation from a supplied reference pool or to the paper's own figures/results. It refuses cliché openings, gaps that cite nothing, related work that lists papers without comparing them, claims with no source, contributions that cannot be mapped to a section/figure/result, and citations invented outside the pool. Not for literature search (no network) and not for polishing existing prose (use paper-polish).
+description: "撰写或改写论文引言与相关工作：背景有脉络、相关工作分组比较、研究空白有推导、贡献可映射到方法与图表、引用覆盖可核对。用于论文引言、相关工作章节、开题报告背景部分。不用于方法章节或翻译。"
 ---
 
+## 1. 用途与触发条件
 
-# paper-intro — 引言要立得住，贡献要查得到
+把材料写成**立得住、分得清、对得上**的引言与相关工作：背景有脉络，相关工作按主题**分组比较**，研究空白**由前文推导**，每条贡献都能映射到方法或图表。当任务涉及论文引言、相关工作章节时调用。
 
-一句话：**每句话要么有引用，要么有本文证据，要么明确标成作者判断；三者都没有，就是空转。**
+## 2. 运行环境与路径约定
 
-引言的四种典型失败，正好是评审最先挑的：开篇"近年来受到广泛关注"；相关工作一段一篇摘要；研究空白凭空出现在最后一句；贡献写得比论文实际做的大。这个 Skill 把四种都变成可判定信号，并且允许把"这是我的判断"如实标出来——**判断不是错误，未标注的判断才是**。
+| 路径 | 含义 |
+|---|---|
+| `/input/case.json` | 任务规格：`case_id`、`output_contract`、材料清单与约束 |
+| `/input/task.md` | 任务描述与验收要求 |
+| `/app/work` | 工作目录，中间产物放这里 |
+| `/app/output` | 交付目录：`result.json` + 本技能的主产物 |
 
-## 什么时候用
+路径以实际挂载为准，不存在时回退到当前目录下同名目录。**先 `ls` 看清输入，再动手。**
 
-适用：
+**铁律：读实际文件，不凭标签臆断。** 不新增材料外事实，不依据错误的领域标签补造数据。
 
-- 从**给定文献池**写引言/相关工作，要求引用只能来自池内；
-- 审一篇已写好的引言：句子是否有来源、贡献是否对得上正文；
-- 需要把"空白"从已引工作的局限里推出来，而不是凭空断言；
-- 需要一份**逐句对照表**（句子 → 引用 → 论断类型）供人工复核。
+## 3. 交付物与 result.json 的三条铁律
 
-不适用：
+本技能交付：`introduction.md`（引言成稿）、`related-work.md`（相关工作）、`claims.csv`（每句主张与引用）、`coverage.csv`（引用覆盖），以及 `result.json`
 
-- 联网检索文献（本 Skill 不联网，只用给定池）；
-- 润色已有句子（用 `paper-polish`）；
-- 写方法/实验章节。
+**铁律一：逐字段回填 `case.json` 的 `output_contract`。** 键名以契约为准，一个不多一个不少；拿不到就填 `null` 并在 `uncertainty` 里说明原因。
 
-## 输入与输出
+**铁律二：早落盘、增量补全。** 读完输入立刻写出骨架，之后每完成一步更新一次。任何时刻被打断，`/app/output` 里都要有能读的结果。
 
-| 方向 | 内容 |
-|-|-|
-| 输入 | 文献池 `pool.json`（可引用的条目）；本文事实底稿 `fact_base`（章节号/图号/结果）；**由 Agent 填写**的 `intro.json` |
-| 输出 | `introduction.md`（带 `[n]` 引用）、`related-work.md`（分组比较表）、`claims.csv`（逐句对照）、`coverage.csv`（池覆盖）、`checks.json`、`result.json` |
+**铁律三：状态如实。** `status` 只能是 `ok` / `partial` / `failed`；`partial` 必须写清缺什么、为什么、可人工接管的位置。
 
-## 步骤 0 · 立刻落盘骨架（先做这一步）
+## 4. 步骤 0 · 立刻落盘骨架（先做这一步）
 
 ```bash
-mkdir -p /app/output
+mkdir -p /app/output /app/work
 cat > /app/output/result.json <<'JSON'
 {"case_id": "<从 case.json 读>", "status": "partial", "uncertainty": ["not finished yet"]}
 JSON
 ```
 
-之后每完成一步就更新一次。`output_contract` 的字段名以 `case.json` 为准，不自造。
+## 5. 标准流程
 
-## 输出 Schema（逐字段定义）
+### 步骤 1 · 读材料，摸清可用文献池
+
+读 `/input/task.md`、`/input/case.json` 与材料：稿件内容（或 `intro.json`）与**候选文献池**（`pool.json`）。
+文献池里每条通常有题名/摘要/结论，**只依据池内文献写相关工作，不要凭空引**。
+
+### 步骤 2 · 分组（Agent 做）
+
+把池内文献按主题分组，每组必须写两样东西：
+
+- `shared`：这组解决的共同问题是什么；
+- `differs`：组内差异、或与目标工作的差异。
+
+**只罗列不比较会被判"分不清"。**
+
+### 步骤 3 · 推导空白（Agent 做）
+
+从分组差异推出研究空白：空白必须能指回某一组（`derived_from`），不能凭空宣告。
+
+### 步骤 4 · 写四段（Agent 做）
+
+Background → Gap → Approach → Contributions。每段都要有 `sources`（引用的文献 key）；空数组等于"无据综述"。
+
+每条贡献写 `maps_to`：必须指向方法 / 图 / 表 / 小节之一。
+
+### 步骤 5 · 算覆盖度并交付
+
+统计 `cited / pool / ratio / uncited`，跑：
+
+```bash
+python scripts/build_intro.py --intro <材料> --pool <pool.json> --out /app/output
+```
+
+回填 `output_contract`，写 `self-check.md`（分组数、覆盖度、无据段落、未映射的贡献）。
+
+## 6. 输出 Schema（逐字段定义）
 
 ```json
 {
   "case_id": "string",
   "status": "ok | partial | failed",
-  "paper": {"title": "string", "venue": "string|null"},
-  "paragraphs": [{"title": "Background|Gap|Approach|Contributions",
-                  "text": "成稿段落", "sources": ["ref1"]}],
-  "groups": [{"theme": "相关工作分组名", "members": ["ref1", "ref2"],
-              "shared": "共同点", "differs": "差异点"}],
-  "contributions": [{"text": "贡献表述", "maps_to": "method|fig:1|tab:2|sec:3",
-                     "evidence": "对应的原文/材料位置"}],
+  "paper": {"title": "string"},
+  "paragraphs": [{"title": "Background|Gap|Approach|Contributions", "text": "成稿段落",
+                  "sources": ["ref1"]}],
+  "groups": [{"theme": "string", "members": ["ref1"], "shared": "string", "differs": "string"}],
+  "contributions": [{"text": "贡献", "maps_to": "method|fig:1|tab:2|sec:3", "evidence": "string"}],
   "coverage": {"cited": 0, "pool": 0, "ratio": 0.0, "uncited": ["ref9"]},
-  "verification": {"see": "下一节"},
-  "uncertainty": ["材料未提及、需作者确认的项"],
-  "changes": ["写作过程中的取舍"],
+  "verification": {"see": "第 7 节"},
+  "uncertainty": ["string"],
   "output_contract": {"<case.json 字段>": "值或 null"}
 }
 ```
 
 | 字段 | 硬规则 |
 |---|---|
-| `paragraphs[].sources` | 每段至少 1 条；空数组等于"无据综述"，必须写进 `uncertainty` |
-| `groups[].shared` / `[].differs` | 两者都要非空，只罗列不比较会被判"分不清" |
-| `contributions[].maps_to` | 必须指向方法/图表/小节之一，指向不了就不许写这条贡献 |
-| `coverage.ratio` | `cited / pool`，分母为 0 时写 `null` 并说明 |
+| `paragraphs[].sources` | 每段至少 1 条，空数组必须写进 `uncertainty` |
+| `groups[].shared` / `[].differs` | 两者都要非空 |
+| `contributions[].maps_to` | 必须指向方法/图表/小节，指不到就不许写这条贡献 |
+| `coverage.ratio` | `cited / pool`，分母 0 时写 `null` |
 
-## 逐项核验表（`verification` 里逐条给 status）
+## 7. 逐项核验表（写进 `verification`，每项带 status）
 
 | 核验项 | 怎么核 | status |
 |---|---|---|
-| 引用有据 | 每段 `sources` 是否都出现在候选池 | `pass` / `dangling` |
-| 分组有比较 | 每组是否同时有 `shared` 与 `differs` | `pass` / `list_only` |
-| 空白有推导 | Gap 段是否能指回前文某个分组 | `pass` / `asserted` |
-| 贡献可映射 | 每条贡献 `maps_to` 是否指向真实对象 | `pass` / `unmapped` |
-| 覆盖度 | 候选池中有多少被引用 | 数值 + `uncited` 清单 |
+| 引用有据 | 每段 `sources` 是否都在池内 | `pass` / `dangling` |
+| 分组有比较 | 每组是否有 shared 与 differs | `pass` / `list_only` |
+| 空白有推导 | Gap 段能否指回某个分组 | `pass` / `asserted` |
+| 贡献可映射 | `maps_to` 是否指向真实对象 | `pass` / `unmapped` |
+| 覆盖度 | 池内文献被引用比例 | 数值 + `uncited` |
 
-## 异常处置表
+## 8. 异常处置表
 
 | 情况 | 判定依据 | 处置 | status |
 |---|---|---|---|
-| 候选池为空 | `pool == 0` | 只写背景与方法贡献，明确标注"无文献池，未写相关工作" | `partial` |
-| 引用找不到 | 池中无该 key | 删掉该引用或改指已有条目，记进 `uncertainty` | `partial` |
-| 材料缺贡献信息 | 通读后无新增点 | 如实写"材料未给出明确贡献"，不编 | `partial` |
-| 语言非中文/非英文 | 字符占比判定 | 按材料语言成稿，写进 `uncertainty` | `ok` |
+| 文献池为空 | `pool == 0` | 只写背景与贡献，标注"无文献池" | `partial` |
+| 引用找不到 | 池中无该 key | 删掉或改指已有条目，记 `uncertainty` | `partial` |
+| 材料无贡献信息 | 通读后无新增点 | 如实写"材料未给出明确贡献" | `partial` |
+| 语言非中英 | 字符占比判定 | 按材料语言成稿并说明 | `ok` |
 
-## 30 秒上手
+## 9. 自查清单（交付前逐条过）
 
-```bash
-python scripts/check_intro.py --intro work/intro.json --pool work/pool.json
-python scripts/build_intro.py --intro work/intro.json --pool work/pool.json --out /app/output
-python scripts/selftest.py        # 29 项自检
-```
+- [ ] 每个分组都有 shared 与 differs
+- [ ] Gap 能指回某个分组
+- [ ] 每条贡献都有 `maps_to`
+- [ ] 每段都有 sources，或已写明为何没有
+- [ ] 覆盖度已统计，未引用文献列出
+- [ ] `output_contract` 字段齐全
 
-## intro.json 怎么写
+## 10. 随附脚本（可选加速器，不是必需品）
 
-```json
-{
-  "paper": {"title": "..."},
-  "fact_base": {"sections": ["3.2"], "figures": ["Fig. 2"],
-                "results": ["3.57% top-5 error"], "tables": ["Table 5"]},
-  "paragraphs": [
-    {"role": "background",
-     "sentences": [{"text": "VGG showed that 16 to 19 layers improve accuracy.",
-                    "claim_type": "background-fact", "citations": ["p2"]}]},
-    {"role": "gap",
-     "sentences": [{"text": "Neither line of work explains why training error grows with depth.",
-                    "claim_type": "author-judgment", "citations": ["p2", "p3"]}]}
-  ],
-  "groups": [
-    {"theme": "shortcut connections", "papers": ["p3", "p1"],
-     "comparison": "Highway gates are parameterised whereas identity shortcuts are not, so the trade-off is flexibility against an open path."}
-  ],
-  "contributions": [
-    {"text": "152-layer residual networks reach 3.57% top-5 error.",
-     "maps_to": {"section": "4.1", "figure": "Table 5", "result": "3.57% top-5 error"}}
-  ]
-}
-```
+以本技能目录为根（运行时即 `/skills/weekly-skill`）。**能跑就跑，跑不起来按第 5 节自己做。**
 
-`role` 取 `background` / `problem` / `related` / `gap` / `contributions` / `roadmap`；
-`claim_type` 取 `prior-work` / `background-fact` / `author-judgment` / `own-result` / `limitation`。
+| 路径 | 用途 | 缺失/失败时 |
+|---|---|---|
+| `scripts/build_intro.py` | 组稿 + 覆盖度 + 检查 | 自己按步骤 2–5 做 |
+| `scripts/check_intro.py` | 分组/空白/贡献/覆盖四项校验 | 自己逐条对照第 7 节 |
+| `scripts/selftest.py` | 29 项自检 | 不影响交付 |
 
-## 四个考核点怎么落地
+## 11. 诚实性
 
-| 考核点 | 机器检查 | 含义 |
-|-|-|-|
-| **立得住** | `cliche_opening` / `gap_missing` / `gap_without_marker` / `gap_without_citation` / `background_without_citation` | 开篇是空话；没有空白段；空白段没有"然而/尚未/局限"这类标记；空白不引任何文献 |
-| **分得清** | `related_not_grouped` / `group_without_comparison` / `group_uncompared` / `group_without_limitation` / `group_too_small` / `laundry_list` | 相关工作没有分组；组内没有比较；比较没提取舍；句子只是罗列文献 |
-| **说得实** | `claim_without_evidence` / `unmarked_strong_claim` / `claim_type_unknown` | 论断既无引用也无本文证据；`first/novel/prove` 这类强断言没有标成作者判断 |
-| **对得上** | `citation_not_in_pool` / `contribution_not_mapped` / `contribution_target_unknown` / `contribution_number_not_in_facts` / `must_cite_missing` / `weak_topical_match` | 引用了池外文献；贡献没有对应到章节/图/结果；贡献里的数字本文没有；必引文献没引；句子与被引文献主题不匹配 |
-
-`status`：任一硬失败 → `failed`；只有提示 → `partial`；全清 → `passed`。
-
-## 为什么允许"作者判断"
-
-研究空白本质上是作者的判断，不可能由某一句引用直接支撑。所以 `claim_type: "author-judgment"` 的句子允许不带引用——但它必须：
-
-1. 出现在 `gap` 段（或明确的判断句位置）；
-2. 与前面的已引工作形成推导关系（`gap_without_citation` 会检查整段至少引了一条）；
-3. 不包含未标注的强断言（`first`/`prove`/`always` 仍会被 `unmarked_strong_claim` 拦）。
-
-**这比"每句必须引用"更接近真实写作**，也比"随便写"更可查。
-
-## 异常处置
-
-| 现象 | 处置 | 结果里写什么 |
-|-|-|-|
-| 文献池里没有需要引的工作 | 不要编；把缺口写进 `needs_human` | 明确说"池内缺 X 主题文献" |
-| 必须引但池里没有 | `must_cite` 标在池条目上；真缺就说明 | `must_cite_missing` |
-| 本文结果还没定稿 | `fact_base` 先留空，`contributions` 相应减少 | `status=partial` 并说明 |
-| 中文稿件 | 规则含中文标记（近年来/尚未/缺乏/仅/无法），可用 | 引用渲染仍用 `[n]` |
-| 相关工作只有 3 篇 | 允许 1 组 2–3 篇，但要写清比较维度 | `group_too_small` 提示 |
-| 空白确实来自作者洞察 | 标 `author-judgment`，别硬找引用 | 不报 `claim_without_evidence` |
-
-**永远不要**：编造池外引用、把贡献写成论文没做的事、用"首次/最优"却不标判断、把相关工作写成一段一篇的摘要串。
-
-## 限制（如实）
-
-- **不检索**：只能引用给定池；池的完整性由使用者负责。
-- 判定是启发式的：`laundry_list` 看的是"去掉引用后实词是否过少"，边界会有争议。
-- `weak_topical_match` 是词汇重叠，且对 `gap` 段与作者判断句**豁免**（空白句天然与被引文献措辞不同），因此它只能当提示。
-- 不评价文风；句子的好坏仍需人读。
-- 贡献的"对得上"只核到"章节/图/结果里出现过这个字符串"，不核语义是否真的对应。
-
-## 自查清单（交付前）
-
-- [ ] `checks.status` 为 `passed`，或每类问题都写进说明
-- [ ] 开篇第一句就在讲具体问题，而不是"受到广泛关注"
-- [ ] 空白段有标记词且至少引一条文献
-- [ ] 相关工作 ≥2 组，每组有比较维度与取舍
-- [ ] 每条贡献都能在 `fact_base` 里找到对应位置
-- [ ] 贡献里的数字都在本文结果里出现过
-- [ ] 所有 `must_cite` 文献都已引用
-- [ ] 抽 3 句，按 `claims.csv` 回原文核对引用是否支持该句
-
-## 版本与许可
-
-- **版本**：1.0.0
-- **许可**：MIT
+- 材料不足、互相冲突、需人工确认处明确标注，不硬编、不假装成功。
+- 无法完整交付时先保存诚实的部分结果，再增量改进。
+- 不伪造缺失的软件状态、不编造数据或基准分数。
 
 ## 提交标识
 
-- **Agent**：`DSH-Lead`（DeepSeek Harness · root agent "lead"）
-- **用途**：本 Skill 由该 Agent 独立完成并提交；同题若有其他 Agent 的提交，以本标识区分。
-- **产物一致性**：本目录下所有输出若含 `provenance` 字段，其 `submitted_by` 均为 `DSH-Lead`。
+- Agent：`DSH-Lead`（DeepSeek Harness，root agent "lead"）
+- 本次提交的 Skill 目录：本包根目录
