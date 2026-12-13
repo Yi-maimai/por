@@ -1,0 +1,73 @@
+{
+ "case_id": "example-bilingual",
+ "status": "ok",
+ "language": "both",
+ "labels": [
+  {
+   "figure": "fig1",
+   "label": "cell",
+   "original": "细胞",
+   "corrected": "细胞核（含DNA）\nNucleus (DNA)",
+   "lines": "细胞核（含DNA） / Nucleus (DNA)",
+   "font_pt": 9.0,
+   "language": "both",
+   "rules": "none",
+   "status": "ok"
+  },
+  {
+   "figure": "fig1",
+   "label": "enzyme",
+   "original": "enzyme",
+   "corrected": "酶 5 mg/L\nEnzyme 5 mg/L",
+   "lines": "酶 5 mg/L / Enzyme 5 mg/L",
+   "font_pt": 9.0,
+   "language": "both",
+   "rules": "unit_space",
+   "status": "ok"
+  }
+ ],
+ "problems": [],
+ "verification": {
+  "checks": [
+   {
+    "check": "all_labels_replaced",
+    "ok": true,
+    "detail": "2 labels"
+   },
+   {
+    "check": "text_matches_given_text",
+    "ok": true,
+    "detail": "corrections only from the supplied text"
+   },
+   {
+    "check": "language_version_respected",
+    "ok": true,
+    "detail": "both"
+   },
+   {
+    "check": "drawing_untouched",
+    "ok": true,
+    "detail": "non-text nodes identical"
+   },
+   {
+    "check": "no_layout_problems",
+    "ok": true,
+    "detail": "no overlaps detected"
+   }
+  ],
+  "all_ok": true
+ },
+ "artifacts": {
+  "figures": [
+   "figures/fig1.svg"
+  ],
+  "labels": "labels.csv",
+  "report": "report.md",
+  "script": "scripts/bilingual.py"
+ },
+ "uncertainty": [],
+ "output_contract": {
+  "labels": "labels.csv",
+  "figures": "figures/fig1.svg"
+ }
+}

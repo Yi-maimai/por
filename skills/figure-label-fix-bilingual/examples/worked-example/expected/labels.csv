@@ -1,0 +1,5 @@
+figure,label,original,corrected,lines,font_pt,language,rules,status
+fig1,cell,细胞,"细胞核（含DNA）
+Nucleus (DNA)",细胞核（含DNA） / Nucleus (DNA),9.0,both,none,ok
+fig1,enzyme,enzyme,"酶 5 mg/L
+Enzyme 5 mg/L",酶 5 mg/L / Enzyme 5 mg/L,9.0,both,unit_space,ok
