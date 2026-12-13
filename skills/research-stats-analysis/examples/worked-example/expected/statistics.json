@@ -1,0 +1,109 @@
+{
+ "fields": [
+  {
+   "field": "response_id",
+   "type": "numeric",
+   "missing": 0,
+   "missing_rate": 0.0,
+   "stats": {
+    "n": 32,
+    "mean": 8.5,
+    "sd": 4.683533,
+    "median": 8.5,
+    "q1": 4.75,
+    "q3": 12.25,
+    "iqr": 7.5,
+    "min": 1.0,
+    "max": 16.0,
+    "skewness": 0.0,
+    "kurtosis": -1.3378,
+    "outliers_iqr": 0
+   }
+  },
+  {
+   "field": "baseline_value",
+   "type": "numeric",
+   "missing": 1,
+   "missing_rate": 0.0312,
+   "stats": {
+    "n": 31,
+    "mean": 11.109677,
+    "sd": 1.090674,
+    "median": 11.6,
+    "q1": 10.1,
+    "q3": 12.1,
+    "iqr": 2.0,
+    "min": 9.4,
+    "max": 12.6,
+    "skewness": -0.0999,
+    "kurtosis": -1.8649,
+    "outliers_iqr": 0
+   }
+  }
+ ],
+ "tests": [
+  {
+   "design": "two groups",
+   "outcome": "baseline_value",
+   "group": "group",
+   "method": "welch_t",
+   "why": "both groups pass the normality check",
+   "test": "welch_t",
+   "t": -18.1957,
+   "df": 27.64,
+   "p": 6.447645648138914e-17,
+   "mean_diff": -2.059583,
+   "se": 0.11319,
+   "ci95": [
+    -2.29158,
+    -1.827586
+   ]
+  },
+  {
+   "design": "assumption",
+   "check": "normality",
+   "result": {
+    "control": {
+     "test": "skewness_z",
+     "statistic": -0.3787,
+     "p": 0.704928,
+     "skewness": -0.1971,
+     "note": "skewness-only test (n<20 or K^2 not computable); scipy not installed"
+    },
+    "treated": {
+     "test": "skewness_z",
+     "statistic": -0.0275,
+     "p": 0.978036,
+     "skewness": -0.014,
+     "note": "skewness-only test (n<20 or K^2 not computable); scipy not installed"
+    }
+   },
+   "pass": true
+  },
+  {
+   "design": "assumption",
+   "check": "variance_homogeneity",
+   "result": {
+    "test": "brown_forsythe",
+    "statistic": 0.291,
+    "p": 0.593688,
+    "note": "median-centred Levene; scipy-free"
+   },
+   "pass": true
+  }
+ ],
+ "effects": [
+  {
+   "outcome": "baseline_value",
+   "group": "group",
+   "effect": "cohens_d",
+   "d": -6.5737,
+   "hedges_g": -6.4022,
+   "ci95": [
+    -8.3552,
+    -4.7922
+   ],
+   "pooled_sd": 0.313309
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "case_id": "example-two-group",
+ "status": "ok",
+ "dataset": {
+  "source": "measurement.csv",
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "rows": 32,
+  "columns": 4,
+  "kind": "csv"
+ },
+ "analysis": {
+  "outcome": "baseline_value",
+  "group": "group",
+  "numeric_fields": [
+   "response_id",
+   "baseline_value"
+  ],
+  "categorical_fields": [
+   "group",
+   "note"
+  ],
+  "duplicates": 0
+ },
+ "descriptive": [
+  {
+   "field": "response_id",
+   "type": "numeric",
+   "missing": 0,
+   "missing_rate": 0.0,
+   "stats": {
+    "n": 32,
+    "mean": 8.5,
+    "sd": 4.683533,
+    "median": 8.5,
+    "q1": 4.75,
+    "q3": 12.25,
+    "iqr": 7.5,
+    "min": 1.0,
+    "max": 16.0,
+    "skewness": 0.0,
+    "kurtosis": -1.3378,
+    "outliers_iqr": 0
+   }
+  },
+  {
+   "field": "baseline_value",
+   "type": "numeric",
+   "missing": 1,
+   "missing_rate": 0.0312,
+   "stats": {
+    "n": 31,
+    "mean": 11.109677,
+    "sd": 1.090674,
+    "median": 11.6,
+    "q1": 10.1,
+    "q3": 12.1,
+    "iqr": 2.0,
+    "min": 9.4,
+    "max": 12.6,
+    "skewness": -0.0999,
+    "kurtosis": -1.8649,
+    "outliers_iqr": 0
+   }
+  }
+ ],
+ "tests": [
+  {
+   "design": "two groups",
+   "outcome": "baseline_value",
+   "group": "group",
+   "method": "welch_t",
+   "why": "both groups pass the normality check",
+   "test": "welch_t",
+   "t": -18.1957,
+   "df": 27.64,
+   "p": 6.447645648138914e-17,
+   "mean_diff": -2.059583,
+   "se": 0.11319,
+   "ci95": [
+    -2.29158,
+    -1.827586
+   ]
+  },
+  {
+   "design": "assumption",
+   "check": "normality",
+   "result": {
+    "control": {
+     "test": "skewness_z",
+     "statistic": -0.3787,
+     "p": 0.704928,
+     "skewness": -0.1971,
+     "note": "skewness-only test (n<20 or K^2 not computable); scipy not installed"
+    },
+    "treated": {
+     "test": "skewness_z",
+     "statistic": -0.0275,
+     "p": 0.978036,
+     "skewness": -0.014,
+     "note": "skewness-only test (n<20 or K^2 not computable); scipy not installed"
+    }
+   },
+   "pass": true
+  },
+  {
+   "design": "assumption",
+   "check": "variance_homogeneity",
+   "result": {
+    "test": "brown_forsythe",
+    "statistic": 0.291,
+    "p": 0.593688,
+    "note": "median-centred Levene; scipy-free"
+   },
+   "pass": true
+  }
+ ],
+ "effects": [
+  {
+   "outcome": "baseline_value",
+   "group": "group",
+   "effect": "cohens_d",
+   "d": -6.5737,
+   "hedges_g": -6.4022,
+   "ci95": [
+    -8.3552,
+    -4.7922
+   ],
+   "pooled_sd": 0.313309
+  }
+ ],
+ "interpretation": [
+  "welch_t: p = 6.448e-17，达到 0.05 显著性水平。",
+  "  均值差 -2.06，95% CI [-2.292, -1.828]",
+  "效应量 Cohen's d = -6.5737（大效应），Hedges' g = -6.4022，95% CI [-8.3552, -4.7922]。",
+  "统计显著不等于实际重要：请结合效应量与区间宽度判断是否写进报告。"
+ ],
+ "verification": {
+  "checks": [
+   {
+    "check": "sample_sizes_not_larger_than_rows",
+    "ok": true,
+    "detail": "rows=32"
+   },
+   {
+    "check": "p_values_in_range",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "ci_contains_estimate",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "n_matches_recount",
+    "ok": true,
+    "detail": "[(32, 32), (31, 31)]"
+   }
+  ],
+  "all_ok": true
+ },
+ "artifacts": {
+  "analysis": "statistics.json",
+  "report": "report.md",
+  "data": "cleaned.csv",
+  "script": "scripts/analyze.py"
+ },
+ "environment": {
+  "python": "3.12.14",
+  "numpy": true,
+  "scipy": false,
+  "seed": 20240101
+ },
+ "uncertainty": [
+  "test choice is data-driven: the assumption checks are reported next to each test",
+  "outliers are flagged, not removed; the analysis uses all non-missing values"
+ ],
+ "output_contract": {
+  "statistics": "statistics.json",
+  "report": "report.md",
+  "cleaned_data": "cleaned.csv"
+ },
+ "output_contract_fields": [
+  "statistics",
+  "report",
+  "cleaned_data"
+ ]
+}

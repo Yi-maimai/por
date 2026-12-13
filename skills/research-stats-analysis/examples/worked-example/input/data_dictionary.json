@@ -1,0 +1,16 @@
+{
+ "fields": {
+  "group": {
+   "dtype": "string",
+   "description": "组别：control / treated"
+  },
+  "response_id": {
+   "dtype": "int",
+   "key": true
+  },
+  "baseline_value": {
+   "dtype": "float",
+   "unit": "mg/L"
+  }
+ }
+}
