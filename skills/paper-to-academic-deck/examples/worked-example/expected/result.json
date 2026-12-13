@@ -1,0 +1,322 @@
+{
+ "case_id": "example-deck",
+ "status": "ok",
+ "paper": {
+  "file": "paper.md",
+  "chars": 536,
+  "sections": 5
+ },
+ "deck": {
+  "file": "deck.pptx",
+  "slides": 6,
+  "template": null,
+  "layouts_available": [
+   "Title Slide",
+   "Title and Content",
+   "Section Header",
+   "Two Content",
+   "Comparison",
+   "Title Only",
+   "Blank",
+   "Content with Caption",
+   "Picture with Caption",
+   "Title and Vertical Text",
+   "Vertical Title and Text"
+  ],
+  "slide_reports": [
+   {
+    "index": 1,
+    "kind": "title",
+    "layout": "Title Slide",
+    "placeholders_used": [
+     "title",
+     "body"
+    ],
+    "warnings": [],
+    "title": "土壤湿度传感器",
+    "bullets": [
+     "学术汇报"
+    ],
+    "evidence": []
+   },
+   {
+    "index": 2,
+    "kind": "content",
+    "layout": "Title and Content",
+    "placeholders_used": [
+     "title",
+     "body"
+    ],
+    "warnings": [],
+    "title": "It reaches an accuracy of 2.5 % after calibration on 40…",
+    "bullets": [
+     "We present a low-cost capacitive sensor for soil moisture."
+    ],
+    "evidence": [
+     "E1"
+    ]
+   },
+   {
+    "index": 3,
+    "kind": "content",
+    "layout": "Title and Content",
+    "placeholders_used": [
+     "title",
+     "body"
+    ],
+    "warnings": [],
+    "title": "We present a low-cost capacitive sensor for soil moisture.",
+    "bullets": [
+     "It reaches an accuracy of 2.5 % after calibration on 40 samples."
+    ],
+    "evidence": [
+     "E2"
+    ]
+   },
+   {
+    "index": 4,
+    "kind": "content",
+    "layout": "Title and Content",
+    "placeholders_used": [
+     "title",
+     "body"
+    ],
+    "warnings": [],
+    "title": "The sensor uses two electrodes and a 12-bit ADC.",
+    "bullets": [
+     "Sampling rate is 10 Hz and power draw is 3.2 mW."
+    ],
+    "evidence": [
+     "E3"
+    ]
+   },
+   {
+    "index": 5,
+    "kind": "content",
+    "layout": "Title and Content",
+    "placeholders_used": [
+     "title",
+     "body"
+    ],
+    "warnings": [],
+    "title": "Sampling rate is 10 Hz and power draw is 3.2 mW.",
+    "bullets": [
+     "The sensor uses two electrodes and a 12-bit ADC."
+    ],
+    "evidence": [
+     "E4"
+    ]
+   },
+   {
+    "index": 6,
+    "kind": "content",
+    "layout": "Title and Content",
+    "placeholders_used": [
+     "title",
+     "body"
+    ],
+    "warnings": [],
+    "title": "Field tests on 12 plots show a mean absolute error of 3.1 %…",
+    "bullets": [
+     "The device cost is 8.5 USD."
+    ],
+    "evidence": [
+     "E5"
+    ]
+   }
+  ],
+  "warnings": []
+ },
+ "evidence": [
+  {
+   "id": "E1",
+   "section": "Abstract",
+   "quote": "It reaches an accuracy of 2.5 % after calibration on 40 samples."
+  },
+  {
+   "id": "E2",
+   "section": "Abstract",
+   "quote": "We present a low-cost capacitive sensor for soil moisture."
+  },
+  {
+   "id": "E3",
+   "section": "Method",
+   "quote": "The sensor uses two electrodes and a 12-bit ADC."
+  },
+  {
+   "id": "E4",
+   "section": "Method",
+   "quote": "Sampling rate is 10 Hz and power draw is 3.2 mW."
+  },
+  {
+   "id": "E5",
+   "section": "Results",
+   "quote": "Field tests on 12 plots show a mean absolute error of 3.1 % compared with gravimetric reference."
+  },
+  {
+   "id": "E6",
+   "section": "Results",
+   "quote": "The device cost is 8.5 USD."
+  },
+  {
+   "id": "E7",
+   "section": "Limitations",
+   "quote": "The calibration drifts below 5 degrees Celsius."
+  },
+  {
+   "id": "E8",
+   "section": "Limitations",
+   "quote": "The probe must be re-calibrated every 6 months."
+  }
+ ],
+ "checks": [
+  {
+   "check": "slide_count_within_limit",
+   "ok": true,
+   "detail": "6 of 6"
+  },
+  {
+   "check": "every_slide_has_title",
+   "ok": true,
+   "detail": "6 slides"
+  },
+  {
+   "check": "body_slides_carry_evidence",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "speaker_notes_present",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "notes_not_repeating_bullets",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "numbers_verbatim_from_paper",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "bullets_not_repeat_title",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "bullets_short_enough",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "evidence_ids_resolve",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "deck_saved",
+   "ok": true,
+   "detail": "deck.pptx"
+  },
+  {
+   "check": "template_used",
+   "ok": true,
+   "detail": "no template supplied; default layouts"
+  },
+  {
+   "check": "preview_rendered",
+   "ok": true,
+   "detail": "no LibreOffice: previews drawn from the slide plan, not from the pptx"
+  }
+ ],
+ "verification": {
+  "checks": [
+   {
+    "check": "slide_count_within_limit",
+    "ok": true,
+    "detail": "6 of 6"
+   },
+   {
+    "check": "every_slide_has_title",
+    "ok": true,
+    "detail": "6 slides"
+   },
+   {
+    "check": "body_slides_carry_evidence",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "check": "speaker_notes_present",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "check": "notes_not_repeating_bullets",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "check": "numbers_verbatim_from_paper",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "check": "bullets_not_repeat_title",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "check": "bullets_short_enough",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "check": "evidence_ids_resolve",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "check": "deck_saved",
+    "ok": true,
+    "detail": "deck.pptx"
+   },
+   {
+    "check": "template_used",
+    "ok": true,
+    "detail": "no template supplied; default layouts"
+   },
+   {
+    "check": "preview_rendered",
+    "ok": true,
+    "detail": "no LibreOffice: previews drawn from the slide plan, not from the pptx"
+   }
+  ],
+  "all_ok": true
+ },
+ "preview": {
+  "preview_kind": "plan-rendered",
+  "note": "no LibreOffice: previews drawn from the slide plan, not from the pptx",
+  "files": [
+   "slide-01.png",
+   "slide-02.png",
+   "slide-03.png",
+   "slide-04.png",
+   "slide-05.png",
+   "slide-06.png"
+  ]
+ },
+ "artifacts": {
+  "deck": "deck.pptx",
+  "plan": "plan.json",
+  "evidence_map": "evidence_map.csv",
+  "script": "scripts/deck.py"
+ },
+ "uncertainty": [],
+ "output_contract": {
+  "deck": "deck.pptx",
+  "evidence_map": "evidence_map.csv"
+ }
+}

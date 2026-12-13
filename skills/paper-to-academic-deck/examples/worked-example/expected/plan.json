@@ -1,0 +1,119 @@
+{
+ "title": "土壤湿度传感器",
+ "max_slides": 6,
+ "slides": [
+  {
+   "kind": "title",
+   "title": "土壤湿度传感器",
+   "bullets": [
+    "学术汇报"
+   ],
+   "evidence": [],
+   "notes": "开场：说明汇报对象与时长，一句话点出本文要解决的问题。"
+  },
+  {
+   "kind": "content",
+   "section": "Abstract",
+   "title": "It reaches an accuracy of 2.5 % after calibration on 40…",
+   "bullets": [
+    "We present a low-cost capacitive sensor for soil moisture."
+   ],
+   "evidence": [
+    "E1"
+   ],
+   "notes": "讲解：Abstract这一节的核心结论是：It reaches an accuracy of 2.5 % after calibration on 40 samples.。"
+  },
+  {
+   "kind": "content",
+   "section": "Abstract",
+   "title": "We present a low-cost capacitive sensor for soil moisture.",
+   "bullets": [
+    "It reaches an accuracy of 2.5 % after calibration on 40 samples."
+   ],
+   "evidence": [
+    "E2"
+   ],
+   "notes": "讲解：Abstract这一节的核心结论是：We present a low-cost capacitive sensor for soil moisture.。"
+  },
+  {
+   "kind": "content",
+   "section": "Method",
+   "title": "The sensor uses two electrodes and a 12-bit ADC.",
+   "bullets": [
+    "Sampling rate is 10 Hz and power draw is 3.2 mW."
+   ],
+   "evidence": [
+    "E3"
+   ],
+   "notes": "讲解：Method这一节的核心结论是：The sensor uses two electrodes and a 12-bit ADC.。"
+  },
+  {
+   "kind": "content",
+   "section": "Method",
+   "title": "Sampling rate is 10 Hz and power draw is 3.2 mW.",
+   "bullets": [
+    "The sensor uses two electrodes and a 12-bit ADC."
+   ],
+   "evidence": [
+    "E4"
+   ],
+   "notes": "讲解：Method这一节的核心结论是：Sampling rate is 10 Hz and power draw is 3.2 mW.。"
+  },
+  {
+   "kind": "content",
+   "section": "Results",
+   "title": "Field tests on 12 plots show a mean absolute error of 3.1 %…",
+   "bullets": [
+    "The device cost is 8.5 USD."
+   ],
+   "evidence": [
+    "E5"
+   ],
+   "notes": "讲解：Results这一节的核心结论是：Field tests on 12 plots show a mean absolute error of 3.1 % compared with gravim。"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "section": "Abstract",
+   "quote": "It reaches an accuracy of 2.5 % after calibration on 40 samples."
+  },
+  {
+   "id": "E2",
+   "section": "Abstract",
+   "quote": "We present a low-cost capacitive sensor for soil moisture."
+  },
+  {
+   "id": "E3",
+   "section": "Method",
+   "quote": "The sensor uses two electrodes and a 12-bit ADC."
+  },
+  {
+   "id": "E4",
+   "section": "Method",
+   "quote": "Sampling rate is 10 Hz and power draw is 3.2 mW."
+  },
+  {
+   "id": "E5",
+   "section": "Results",
+   "quote": "Field tests on 12 plots show a mean absolute error of 3.1 % compared with gravimetric reference."
+  },
+  {
+   "id": "E6",
+   "section": "Results",
+   "quote": "The device cost is 8.5 USD."
+  },
+  {
+   "id": "E7",
+   "section": "Limitations",
+   "quote": "The calibration drifts below 5 degrees Celsius."
+  },
+  {
+   "id": "E8",
+   "section": "Limitations",
+   "quote": "The probe must be re-calibrated every 6 months."
+  }
+ ],
+ "figures": [],
+ "tables": []
+}

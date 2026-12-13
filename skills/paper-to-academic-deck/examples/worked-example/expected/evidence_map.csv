@@ -1,0 +1,7 @@
+slide,title,evidence,notes_chars
+1,土壤湿度传感器,,27
+2,It reaches an accuracy of 2.5 % after calibration on 40…,E1,86
+3,We present a low-cost capacitive sensor for soil moisture.,E2,80
+4,The sensor uses two electrodes and a 12-bit ADC.,E3,68
+5,Sampling rate is 10 Hz and power draw is 3.2 mW.,E4,68
+6,Field tests on 12 plots show a mean absolute error of 3.1 %…,E5,101

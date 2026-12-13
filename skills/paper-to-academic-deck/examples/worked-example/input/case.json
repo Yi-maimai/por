@@ -1,0 +1,3 @@
+﻿{ "case_id": "example-deck", "title": "土壤湿度传感器", "slide_count": 6,
+  "audience": "组会", "minutes": 10,
+  "output_contract": ["deck", "evidence_map"] }
