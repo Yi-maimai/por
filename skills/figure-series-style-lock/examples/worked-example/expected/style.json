@@ -1,0 +1,35 @@
+{
+ "version": "1.0",
+ "palette": {
+  "primary": "#0072B2",
+  "secondary": "#E69F00",
+  "accent": "#009E73",
+  "highlight": "#CC79A7",
+  "muted": "#56B4E9",
+  "warn": "#D55E00",
+  "ink": "#222222",
+  "grid": "#DDDDDD",
+  "paper": "#FFFFFF"
+ },
+ "typography": {
+  "family": "Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif",
+  "title_pt": 12,
+  "label_pt": 9,
+  "caption_pt": 8,
+  "legend_pt": 8
+ },
+ "geometry": {
+  "canvas_w": 1200,
+  "canvas_h": 760,
+  "margin": 64,
+  "node_r": 46,
+  "stroke_pt": 1.6,
+  "corner_r": 6
+ },
+ "labels": {
+  "panel_prefix": "(",
+  "panel_suffix": ")",
+  "title_case": "as-given"
+ },
+ "background": "paper"
+}

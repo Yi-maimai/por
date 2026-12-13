@@ -1,0 +1,19 @@
+﻿{
+  "case_id": "example-series",
+  "objects": [
+    {"id": "cell", "label": "细胞", "kind": "node", "meaning": "研究对象"},
+    {"id": "enzyme", "label": "酶", "kind": "square", "meaning": "催化组分"},
+    {"id": "product", "label": "产物", "kind": "node", "meaning": "代谢产物"},
+    {"id": "inhibitor", "label": "抑制剂", "kind": "square", "meaning": "新增对象"}
+  ],
+  "assets": [
+    {"id": "icon-cell", "file": "assets/cell.svg", "object": "cell", "notes": "细胞图标"},
+    {"id": "icon-enzyme", "file": "assets/enzyme.svg", "object": "enzyme", "notes": "酶图标"}
+  ],
+  "figures": [
+    {"id": "fig1", "title": "图 1 基础通路", "objects": ["cell", "enzyme"], "edges": [{"from": "cell", "to": "enzyme"}]},
+    {"id": "fig2", "title": "图 2 产物生成", "objects": ["enzyme", "product"], "edges": [{"from": "enzyme", "to": "product"}]},
+    {"id": "fig3", "title": "图 3 全通路（含抑制剂）", "objects": ["cell", "enzyme", "product", "inhibitor"]}
+  ],
+  "output_contract": ["style", "mapping", "figures"]
+}

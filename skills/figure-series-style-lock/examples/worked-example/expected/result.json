@@ -1,0 +1,177 @@
+{
+ "case_id": "example-series",
+ "status": "ok",
+ "figures": [
+  {
+   "id": "fig1",
+   "svg": "figures/fig1.svg",
+   "objects": 2
+  },
+  {
+   "id": "fig2",
+   "svg": "figures/fig2.svg",
+   "objects": 2
+  },
+  {
+   "id": "fig3",
+   "svg": "figures/fig3.svg",
+   "objects": 4
+  }
+ ],
+ "style": {
+  "palette": {
+   "primary": "#0072B2",
+   "secondary": "#E69F00",
+   "accent": "#009E73",
+   "highlight": "#CC79A7",
+   "muted": "#56B4E9",
+   "warn": "#D55E00",
+   "ink": "#222222",
+   "grid": "#DDDDDD",
+   "paper": "#FFFFFF"
+  },
+  "typography": {
+   "family": "Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif",
+   "title_pt": 12,
+   "label_pt": 9,
+   "caption_pt": 8,
+   "legend_pt": 8
+  },
+  "geometry": {
+   "canvas_w": 1200,
+   "canvas_h": 760,
+   "margin": 64,
+   "node_r": 46,
+   "stroke_pt": 1.6,
+   "corner_r": 6
+  }
+ },
+ "assets": {
+  "icon-cell": {
+   "file": "assets/cell.svg",
+   "object": "cell",
+   "notes": "细胞图标"
+  },
+  "icon-enzyme": {
+   "file": "assets/enzyme.svg",
+   "object": "enzyme",
+   "notes": "酶图标"
+  }
+ },
+ "object_colours": {
+  "cell": [
+   "#56B4E9"
+  ],
+  "enzyme": [
+   "#0072B2"
+  ],
+  "product": [
+   "#CC79A7"
+  ],
+  "inhibitor": [
+   "#009E73"
+  ]
+ },
+ "verification": {
+  "checks": [
+   {
+    "check": "fig1:palette_only_from_style",
+    "ok": true,
+    "detail": "ok"
+   },
+   {
+    "check": "fig1:font_sizes_from_style",
+    "ok": true,
+    "detail": "3 sizes"
+   },
+   {
+    "check": "fig1:objects_complete",
+    "ok": true,
+    "detail": "expected 2, found 2"
+   },
+   {
+    "check": "fig1:panel_label_present",
+    "ok": true,
+    "detail": "panel label group"
+   },
+   {
+    "check": "fig2:palette_only_from_style",
+    "ok": true,
+    "detail": "ok"
+   },
+   {
+    "check": "fig2:font_sizes_from_style",
+    "ok": true,
+    "detail": "3 sizes"
+   },
+   {
+    "check": "fig2:objects_complete",
+    "ok": true,
+    "detail": "expected 2, found 2"
+   },
+   {
+    "check": "fig2:panel_label_present",
+    "ok": true,
+    "detail": "panel label group"
+   },
+   {
+    "check": "fig3:palette_only_from_style",
+    "ok": true,
+    "detail": "ok"
+   },
+   {
+    "check": "fig3:font_sizes_from_style",
+    "ok": true,
+    "detail": "3 sizes"
+   },
+   {
+    "check": "fig3:objects_complete",
+    "ok": true,
+    "detail": "expected 4, found 4"
+   },
+   {
+    "check": "fig3:panel_label_present",
+    "ok": true,
+    "detail": "panel label group"
+   },
+   {
+    "check": "object_colour_stable_across_figures",
+    "ok": true,
+    "detail": "stable"
+   },
+   {
+    "check": "legend_uses_the_same_colours",
+    "ok": true,
+    "detail": "3 distinct legend palettes"
+   },
+   {
+    "check": "style_written",
+    "ok": true,
+    "detail": "style.json"
+   },
+   {
+    "check": "mapping_written",
+    "ok": true,
+    "detail": "assets.json"
+   }
+  ],
+  "all_ok": true
+ },
+ "artifacts": {
+  "style": "style.json",
+  "mapping": "assets.json",
+  "report": "report.md",
+  "figures": [
+   "figures/fig1.svg",
+   "figures/fig2.svg",
+   "figures/fig3.svg"
+  ],
+  "script": "scripts/series.py"
+ },
+ "uncertainty": [],
+ "output_contract": {
+  "style": "style.json",
+  "mapping": "assets.json",
+  "figures": "figures/fig1.svg"
+ }
+}

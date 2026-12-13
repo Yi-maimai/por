@@ -1,0 +1,65 @@
+{
+ "objects": {
+  "cell": {
+   "label": "细胞",
+   "kind": "node",
+   "colour": "#56B4E9",
+   "meaning": "研究对象"
+  },
+  "enzyme": {
+   "label": "酶",
+   "kind": "square",
+   "colour": "#0072B2",
+   "meaning": "催化组分"
+  },
+  "product": {
+   "label": "产物",
+   "kind": "node",
+   "colour": "#CC79A7",
+   "meaning": "代谢产物"
+  },
+  "inhibitor": {
+   "label": "抑制剂",
+   "kind": "square",
+   "colour": "#009E73",
+   "meaning": "新增对象"
+  }
+ },
+ "assets": {
+  "icon-cell": {
+   "file": "assets/cell.svg",
+   "object": "cell",
+   "notes": "细胞图标"
+  },
+  "icon-enzyme": {
+   "file": "assets/enzyme.svg",
+   "object": "enzyme",
+   "notes": "酶图标"
+  }
+ },
+ "figures": {
+  "fig1": {
+   "svg": "figures/fig1.svg",
+   "objects": [
+    "cell",
+    "enzyme"
+   ]
+  },
+  "fig2": {
+   "svg": "figures/fig2.svg",
+   "objects": [
+    "enzyme",
+    "product"
+   ]
+  },
+  "fig3": {
+   "svg": "figures/fig3.svg",
+   "objects": [
+    "cell",
+    "enzyme",
+    "product",
+    "inhibitor"
+   ]
+  }
+ }
+}
