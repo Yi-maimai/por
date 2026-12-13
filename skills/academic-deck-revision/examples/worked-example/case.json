@@ -1,0 +1,8 @@
+﻿{ "case_id": "example-revision",
+  "file_name": "deck-v2.pptx",
+  "edits": [
+    {"slide": 1, "op": "compress", "limit": 26},
+    {"slide": 2, "op": "audience", "to": "reviewer"}
+  ],
+  "glossary": {"ADC": "模数转换器（ADC）"},
+  "output_contract": ["deck", "diff", "versions"] }
