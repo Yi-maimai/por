@@ -265,6 +265,106 @@ def load_dictionary(found: dict) -> dict:
     return fields
 
 
+# --------------------------------------------------------------------------- #
+# dictionaries and QC rules can arrive as JSON or as markdown tables
+
+
+def parse_markdown_tables(text: str) -> list[list[str]]:
+    """Return the rows of every markdown table in the text (header included)."""
+    rows: list[list[str]] = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip().strip("") for c in line.strip("|").split("|")]
+        if all(re.fullmatch(r":?-{2,}:?", c or "-") for c in cells):
+            continue
+        rows.append(cells)
+    return rows
+
+
+FIELD_KEYS = {"name": ("字段", "名称", "列名", "field", "name", "column", "variable"),
+              "unit": ("单位", "unit", "units"),
+              "min": ("最小", "下限", "min", "minimum", "low"),
+              "max": ("最大", "上限", "max", "maximum", "high"),
+              "dtype": ("类型", "type", "dtype"),
+              "key": ("主键", "key", "primary"),
+              "description": ("说明", "含义", "description", "desc", "note")}
+
+
+def _match_column(header: list[str], aliases: tuple[str, ...]) -> int | None:
+    for index, cell in enumerate(header):
+        low = str(cell).lower()
+        if any(alias in low for alias in aliases):
+            return index
+    return None
+
+
+def fields_from_markdown(text: str) -> dict:
+    """Pick up field rules from markdown tables such as | 字段 | 单位 | 最小 | 最大 |."""
+    fields: dict[str, dict] = {}
+    rows = parse_markdown_tables(text)
+    if not rows:
+        return fields
+    header, body = rows[0], rows[1:]
+    index = {key: _match_column(header, aliases) for key, aliases in FIELD_KEYS.items()}
+    if index["name"] is None:
+        return fields
+    for row in body:
+        if index["name"] >= len(row):
+            continue
+        name = row[index["name"]].strip()
+        if not name or name.lower() in ("字段", "field", "name"):
+            continue
+        spec: dict = {}
+        if index["unit"] is not None and index["unit"] < len(row):
+            unit = row[index["unit"]].strip()
+            if unit and unit not in ("-", "—", "/"):
+                spec["unit"] = unit
+        for key in ("min", "max"):
+            if index[key] is not None and index[key] < len(row):
+                raw = row[index[key]].strip()
+                try:
+                    spec[key] = float(raw)
+                except ValueError:
+                    pass
+        if index["dtype"] is not None and index["dtype"] < len(row):
+            dtype = row[index["dtype"]].strip().lower()
+            if dtype:
+                spec["dtype"] = dtype
+        if index["key"] is not None and index["key"] < len(row):
+            flag = row[index["key"]].strip().lower()
+            if flag in ("是", "true", "y", "yes", "✓", "1"):
+                spec["key"] = True
+        if index["description"] is not None and index["description"] < len(row):
+            spec["description"] = row[index["description"]].strip()
+        if spec:
+            fields[name] = spec
+    return fields
+
+
+def merge_rules(fields: dict, found: dict) -> dict:
+    """Fold any separate QC-rule document into the field specs."""
+    merged = {k: dict(v) for k, v in fields.items()}
+    for key in ("dictionary", "rules"):
+        path = found.get(key)
+        if not path or not Path(path).exists():
+            continue
+        text = Path(path).read_text(encoding="utf-8-sig", errors="replace")
+        extra = fields_from_markdown(text)
+        if not extra:
+            data = load_json_lenient(path)
+            if isinstance(data, dict):
+                for name, spec in data.items():
+                    if isinstance(spec, dict) and ({"unit", "min", "max", "dtype"} & set(spec)):
+                        extra[name] = spec
+        for name, spec in extra.items():
+            target = merged.setdefault(name, {})
+            for k, v in spec.items():
+                target.setdefault(k, v)
+    return merged
+
+
 def field_rule(fields: dict, column: str) -> dict:
     if column in fields:
         return fields[column]
@@ -510,7 +610,7 @@ def run(input_dir: Path, out_dir: Path, case_path) -> dict:
                                              encoding="utf-8")
         return result
 
-    fields = load_dictionary(found)
+    fields = merge_rules(load_dictionary(found), found)
     table_path = found["tables"][0]
     utility: list[dict] = []
     records, header, table_info = read_table(table_path, utility)
@@ -644,6 +744,25 @@ def selftest() -> int:
     check("report numbers match table",
           all(i["missing"] == sum(1 for row in body if row[cleaned[0].split(",").index(i["field"])] == "")
               for i in result["fields"]))
+
+    # markdown dictionary + separate QC rules table
+    md = _workdir("case3")
+    (md / "measure.csv").write_text(
+        "sample,ph_out,conc\nA,7.2,10\nB,9.1,12\nC,6.8,11\n", encoding="utf-8")
+    (md / "data_dictionary.md").write_text(
+        "| 字段 | 类型 | 单位 | 说明 |\n|---|---|---|---|\n"
+        "| sample | string | — | 样品编号 |\n"
+        "| ph_out | float | — | 出水 pH |\n"
+        "| conc | float | mg/L | 浓度 |\n", encoding="utf-8")
+    (md / "qc_rules.md").write_text(
+        "| 字段 | 最小 | 最大 |\n|---|---|---|\n| ph_out | 6 | 8.5 |\n| conc | 0 | 100 |\n",
+        encoding="utf-8")
+    (md / "case.json").write_text(json.dumps({"case_id": "selftest-md"}), encoding="utf-8")
+    result3 = run(md, md / "out", md / "case.json")
+    ph = next(f for f in result3["fields"] if f["field"] == "ph_out")
+    check("markdown dictionary parsed", bool(result3), str(result3.get("status")))
+    check("markdown QC bounds applied", ph["outliers"] == 1,
+          json.dumps(ph, ensure_ascii=False)[:160])
 
     empty = _workdir("case2")
     (empty / "case.json").write_text('{"case_id": "e1"}', encoding="utf-8")
