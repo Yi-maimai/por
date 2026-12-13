@@ -1,0 +1,6 @@
+field,missing,rate,numeric,outliers
+sample_id,0,0.0,0,0
+date,0,0.0,0,0
+lead_conc,2,0.3333,3,0
+ph,1,0.1667,5,0
+note,0,0.0,0,0

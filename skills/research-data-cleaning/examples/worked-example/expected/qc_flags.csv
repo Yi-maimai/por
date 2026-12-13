@@ -1,0 +1,5 @@
+__row__,field,kind,raw,note
+3,lead_conc,sentinel,-999,sentinel value -999 means no measurement
+4,lead_conc,below_detection,<0.01,kept as a marker; a measured 0 would be wrong
+5,ph,not_recorded,n/a,not recorded in the source
+6,lead_conc,not_tested,ND,marked as not tested

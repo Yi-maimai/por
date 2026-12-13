@@ -1,0 +1,4 @@
+__row__,field,before,after,action,rule,reason
+1,lead_conc,"1,200 mg/L",1200,numeric_normalisation,strip thousands separators / normalise number,storage-fault repair
+2,lead_conc,"1,200",1200,numeric_normalisation,strip thousands separators / normalise number,storage-fault repair
+5,lead_conc,2.5 ug/mL,2.5,numeric_normalisation,strip thousands separators / normalise number,storage-fault repair

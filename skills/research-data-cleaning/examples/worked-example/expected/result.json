@@ -1,0 +1,145 @@
+{
+ "case_id": "example-lead-2024",
+ "status": "ok",
+ "input": {
+  "file": "measure_lead.csv",
+  "sha256": "c6f8284abb7122fb92895322a1aa09794984913cdd457abe055a97d652a44624",
+  "encoding": "utf-8-sig",
+  "encoding_evidence": "utf-8-sig decoded cleanly",
+  "delimiter": ",",
+  "rows": 6,
+  "columns": 5
+ },
+ "cleaning": {
+  "rows_in": 6,
+  "rows_out": 5,
+  "duplicates_removed": 1,
+  "cells_changed": 3,
+  "unit_conversions": {},
+  "missing_cells": 3,
+  "outlier_flags": 0,
+  "qc_flagged_cells": 4,
+  "key_columns": [
+   "sample_id"
+  ]
+ },
+ "fields": [
+  {
+   "field": "sample_id",
+   "missing": 0,
+   "rate": 0.0,
+   "numeric": 0,
+   "outliers": 0,
+   "kinds": {},
+   "bounds": {
+    "min": null,
+    "max": null
+   }
+  },
+  {
+   "field": "date",
+   "missing": 0,
+   "rate": 0.0,
+   "numeric": 0,
+   "outliers": 0,
+   "kinds": {},
+   "bounds": {
+    "min": null,
+    "max": null
+   }
+  },
+  {
+   "field": "lead_conc",
+   "missing": 2,
+   "rate": 0.3333,
+   "numeric": 3,
+   "outliers": 0,
+   "kinds": {
+    "value": 3,
+    "sentinel": 1,
+    "below_detection": 1,
+    "not_tested": 1
+   },
+   "bounds": {
+    "min": 0,
+    "max": 5000
+   }
+  },
+  {
+   "field": "ph",
+   "missing": 1,
+   "rate": 0.1667,
+   "numeric": 5,
+   "outliers": 0,
+   "kinds": {
+    "value": 5,
+    "not_recorded": 1
+   },
+   "bounds": {
+    "min": 0,
+    "max": 14
+   }
+  },
+  {
+   "field": "note",
+   "missing": 0,
+   "rate": 0.0,
+   "numeric": 0,
+   "outliers": 0,
+   "kinds": {},
+   "bounds": {
+    "min": null,
+    "max": null
+   }
+  }
+ ],
+ "verification": {
+  "checks": [
+   {
+    "check": "missing_counts_match_cleaned_table",
+    "ok": true,
+    "detail": "ok"
+   },
+   {
+    "check": "every_change_has_a_rule",
+    "ok": true,
+    "detail": "3 changes"
+   },
+   {
+    "check": "no_missing_value_was_imputed",
+    "ok": true,
+    "detail": "missing cells stay empty"
+   },
+   {
+    "check": "flagged_rows_exist",
+    "ok": true,
+    "detail": "4 rows flagged"
+   }
+  ],
+  "all_ok": true
+ },
+ "artifacts": {
+  "cleaned_table": "cleaned.csv",
+  "issues": "issues.csv",
+  "changes": "changes.csv",
+  "qc_flags": "qc_flags.csv",
+  "script": "scripts/clean.py",
+  "quality_report": "quality_report.md"
+ },
+ "uncertainty": [
+  "missing values are marked, never imputed (task requirement)",
+  "no population statistics are inferred from this sample"
+ ],
+ "output_contract": {
+  "cleaned_table": "cleaned.csv",
+  "issues": "issues.csv",
+  "changes": "changes.csv",
+  "quality_report": "issues.csv"
+ },
+ "output_contract_fields": [
+  "cleaned_table",
+  "issues",
+  "changes",
+  "quality_report"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "case_id": "example-lead-2024",
+ "output_contract": [
+  "cleaned_table",
+  "issues",
+  "changes",
+  "quality_report"
+ ]
+}

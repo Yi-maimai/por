@@ -1,0 +1,35 @@
+{
+ "fields": {
+  "sample_id": {
+   "name": "sample_id",
+   "key": true,
+   "dtype": "string",
+   "description": "样品编号，唯一主键；允许大小写与空格差异"
+  },
+  "date": {
+   "name": "date",
+   "dtype": "date",
+   "description": "采样日期，统一 ISO 格式"
+  },
+  "lead_conc": {
+   "name": "lead_conc",
+   "dtype": "float",
+   "unit": "mg/L",
+   "min": 0,
+   "max": 5000,
+   "description": "铅质量浓度，统一到 mg/L；<检出限记为 below_detection"
+  },
+  "ph": {
+   "name": "ph",
+   "dtype": "float",
+   "min": 0,
+   "max": 14,
+   "description": "pH，超范围记为异常"
+  },
+  "note": {
+   "name": "note",
+   "dtype": "string",
+   "description": "备注"
+  }
+ }
+}
