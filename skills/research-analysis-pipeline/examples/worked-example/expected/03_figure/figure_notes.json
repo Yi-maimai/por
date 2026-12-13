@@ -1,0 +1,95 @@
+{
+ "figure": "figures/figure1.svg",
+ "chart": "grouped_bar",
+ "why_this_chart": "group × __row__，按 note 分组",
+ "encoding": {
+  "x": "group",
+  "y": "__row__",
+  "colour": "series (Okabe-Ito)",
+  "length": "bar height from zero"
+ },
+ "axis": {
+  "x": "group",
+  "y": "__row__",
+  "unit": null,
+  "y_zero_baseline": true
+ },
+ "annotations": {
+  "n_annotated": true,
+  "error_bars": "none (no replicate data supplied)",
+  "significance": "none (no test requested)"
+ },
+ "export": {
+  "vector": "figure1.svg",
+  "raster": "figure1.png",
+  "raster_dpi": 300,
+  "size_mm": [
+   85,
+   82
+  ],
+  "font_family": "Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, SimHei, PingFang SC, sans-serif"
+ },
+ "caption": "图 1. __row__ 按 group 的分布；数据来源 cleaned.csv（20 行）。",
+ "plotted": [
+  {
+   "label": "control",
+   "ok": 5.5,
+   "missing measurement": null
+  },
+  {
+   "label": "treated",
+   "ok": 15.0,
+   "missing measurement": 20.0
+  }
+ ],
+ "checks": {
+  "checks": [
+   {
+    "check": "axis_labels_present",
+    "ok": true,
+    "detail": "x=group y=__row__"
+   },
+   {
+    "check": "unit_declared",
+    "ok": false,
+    "detail": "no unit declared in the dictionary; recorded in uncertainty instead of invented"
+   },
+   {
+    "check": "bar_baseline_zero",
+    "ok": true,
+    "detail": "bars start at zero by construction"
+   },
+   {
+    "check": "colour_blind_safe_palette",
+    "ok": true,
+    "detail": "Okabe-Ito palette"
+   },
+   {
+    "check": "n_annotated",
+    "ok": true,
+    "detail": "3 points plotted"
+   },
+   {
+    "check": "vector_output",
+    "ok": true,
+    "detail": "SVG written (scalable, text-based)"
+   },
+   {
+    "check": "raster_300dpi",
+    "ok": true,
+    "detail": "PNG at 300 dpi"
+   },
+   {
+    "check": "figure_width_mm",
+    "ok": true,
+    "detail": "85 mm"
+   },
+   {
+    "check": "rows_plotted_le_input",
+    "ok": true,
+    "detail": "points=3 rows=20"
+   }
+  ],
+  "all_ok": false
+ }
+}

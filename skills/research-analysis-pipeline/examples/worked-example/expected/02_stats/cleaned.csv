@@ -1,0 +1,21 @@
+__row__,group,value,replicate,note
+1,control,10.1,1,ok
+2,control,10.4,2,ok
+3,control,9.8,3,ok
+4,control,10.2,4,ok
+5,control,10.6,5,ok
+6,control,9.9,6,ok
+7,control,10.3,7,ok
+8,control,10,8,ok
+9,control,9.7,9,ok
+10,control,10.5,10,ok
+11,treated,12.2,1,ok
+12,treated,12.6,2,ok
+13,treated,11.9,3,ok
+14,treated,12.4,4,ok
+15,treated,12.8,5,ok
+16,treated,12.1,6,ok
+17,treated,12.5,7,ok
+18,treated,12,8,ok
+19,treated,11.8,9,ok
+20,treated,,10,missing measurement

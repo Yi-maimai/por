@@ -1,0 +1,3 @@
+__row__,field,before,after,action,rule,reason
+8,value,10.0,10,numeric_normalisation,strip thousands separators / normalise number,storage-fault repair
+18,value,12.0,12,numeric_normalisation,strip thousands separators / normalise number,storage-fault repair

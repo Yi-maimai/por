@@ -1,0 +1,119 @@
+{
+ "case_id": null,
+ "status": "partial",
+ "pipeline": {
+  "stages": [
+   "import",
+   "clean",
+   "analyse",
+   "figure",
+   "report"
+  ],
+  "steps": [
+   {
+    "step": "import_scan",
+    "status": "ok",
+    "duration_ms": 5
+   },
+   {
+    "step": "clean",
+    "status": "ok",
+    "duration_ms": 17
+   },
+   {
+    "step": "analyse",
+    "status": "ok",
+    "duration_ms": 16
+   },
+   {
+    "step": "figure",
+    "status": "ok",
+    "duration_ms": 224
+   },
+   {
+    "step": "report",
+    "status": "ok",
+    "duration_ms": 5
+   }
+  ]
+ },
+ "cleaning": {
+  "rows_in": 20,
+  "rows_out": 20,
+  "duplicates_removed": 0,
+  "cells_changed": 2,
+  "unit_conversions": {},
+  "missing_cells": 1,
+  "outlier_flags": 0,
+  "qc_flagged_cells": 1,
+  "key_columns": [
+   "group",
+   "value",
+   "replicate",
+   "note"
+  ]
+ },
+ "analysis": {
+  "outcome": "value",
+  "group": "group",
+  "tests": [
+   "welch_t"
+  ]
+ },
+ "figure": {
+  "chart": "grouped_bar",
+  "why": "group × __row__，按 note 分组",
+  "svg": "figure1.svg",
+  "png": "figure1.png",
+  "points": 3
+ },
+ "verification": {
+  "checks": [
+   {
+    "check": "all_steps_ok",
+    "ok": true,
+    "detail": [
+     "import_scan:ok",
+     "clean:ok",
+     "analyse:ok",
+     "figure:ok",
+     "report:ok"
+    ]
+   },
+   {
+    "check": "row_count_recorded",
+    "ok": true,
+    "detail": "rows_in=20"
+   },
+   {
+    "check": "figure_produced",
+    "ok": true,
+    "detail": "figure1.svg"
+   },
+   {
+    "check": "report_numbers_traceable",
+    "ok": false,
+    "detail": "12 numbers, missing=['95']"
+   },
+   {
+    "check": "manifest_written",
+    "ok": true,
+    "detail": "5 steps"
+   }
+  ],
+  "all_ok": false
+ },
+ "artifacts": {
+  "report": "report.md",
+  "manifest": "run_manifest.json",
+  "cleaned": "01_clean/cleaned.csv",
+  "issues": "01_clean/issues.csv",
+  "statistics": "02_stats/statistics.json",
+  "figure_svg": "03_figure/figures/figure1.svg",
+  "figure_png": "03_figure/figures/figure1.png",
+  "script": "scripts/pipeline.py"
+ },
+ "uncertainty": [
+  "report numbers not traceable to results: 95"
+ ]
+}

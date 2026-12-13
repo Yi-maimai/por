@@ -1,0 +1,122 @@
+{
+ "case_id": null,
+ "status": "ok",
+ "input": {
+  "file": "measurement.csv",
+  "sha256": "646f79570a53fa0eb82035cd9b3c500dccfe651affa01df9fbad5cfe7bb8fbd4",
+  "encoding": "utf-8-sig",
+  "encoding_evidence": "utf-8-sig decoded cleanly",
+  "delimiter": ",",
+  "rows": 20,
+  "columns": 4
+ },
+ "cleaning": {
+  "rows_in": 20,
+  "rows_out": 20,
+  "duplicates_removed": 0,
+  "cells_changed": 2,
+  "unit_conversions": {},
+  "missing_cells": 1,
+  "outlier_flags": 0,
+  "qc_flagged_cells": 1,
+  "key_columns": [
+   "group",
+   "value",
+   "replicate",
+   "note"
+  ]
+ },
+ "fields": [
+  {
+   "field": "group",
+   "missing": 0,
+   "rate": 0.0,
+   "numeric": 0,
+   "outliers": 0,
+   "kinds": {},
+   "bounds": {
+    "min": null,
+    "max": null
+   }
+  },
+  {
+   "field": "value",
+   "missing": 1,
+   "rate": 0.05,
+   "numeric": 19,
+   "outliers": 0,
+   "kinds": {
+    "value": 19,
+    "not_recorded": 1
+   },
+   "bounds": {
+    "min": null,
+    "max": null
+   }
+  },
+  {
+   "field": "replicate",
+   "missing": 0,
+   "rate": 0.0,
+   "numeric": 20,
+   "outliers": 0,
+   "kinds": {
+    "value": 20
+   },
+   "bounds": {
+    "min": null,
+    "max": null
+   }
+  },
+  {
+   "field": "note",
+   "missing": 0,
+   "rate": 0.0,
+   "numeric": 0,
+   "outliers": 0,
+   "kinds": {},
+   "bounds": {
+    "min": null,
+    "max": null
+   }
+  }
+ ],
+ "verification": {
+  "checks": [
+   {
+    "check": "missing_counts_match_cleaned_table",
+    "ok": true,
+    "detail": "ok"
+   },
+   {
+    "check": "every_change_has_a_rule",
+    "ok": true,
+    "detail": "2 changes"
+   },
+   {
+    "check": "no_missing_value_was_imputed",
+    "ok": true,
+    "detail": "missing cells stay empty"
+   },
+   {
+    "check": "flagged_rows_exist",
+    "ok": true,
+    "detail": "1 rows flagged"
+   }
+  ],
+  "all_ok": true
+ },
+ "artifacts": {
+  "cleaned_table": "cleaned.csv",
+  "issues": "issues.csv",
+  "changes": "changes.csv",
+  "qc_flags": "qc_flags.csv",
+  "script": "scripts/clean.py",
+  "quality_report": "quality_report.md"
+ },
+ "uncertainty": [
+  "missing values are marked, never imputed (task requirement)",
+  "no population statistics are inferred from this sample"
+ ],
+ "output_contract": {}
+}

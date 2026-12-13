@@ -1,0 +1,90 @@
+{
+ "case_id": null,
+ "status": "partial",
+ "dataset": {
+  "source": "cleaned.csv",
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "rows": 20,
+  "columns": 5
+ },
+ "fields": {
+  "numeric": [
+   "__row__",
+   "value",
+   "replicate"
+  ],
+  "categorical": [
+   "group",
+   "note"
+  ]
+ },
+ "figure": {
+  "chart": "grouped_bar",
+  "why": "group × __row__，按 note 分组",
+  "svg": "figure1.svg",
+  "png": "figure1.png",
+  "points": 3
+ },
+ "verification": {
+  "checks": [
+   {
+    "check": "axis_labels_present",
+    "ok": true,
+    "detail": "x=group y=__row__"
+   },
+   {
+    "check": "unit_declared",
+    "ok": false,
+    "detail": "no unit declared in the dictionary; recorded in uncertainty instead of invented"
+   },
+   {
+    "check": "bar_baseline_zero",
+    "ok": true,
+    "detail": "bars start at zero by construction"
+   },
+   {
+    "check": "colour_blind_safe_palette",
+    "ok": true,
+    "detail": "Okabe-Ito palette"
+   },
+   {
+    "check": "n_annotated",
+    "ok": true,
+    "detail": "3 points plotted"
+   },
+   {
+    "check": "vector_output",
+    "ok": true,
+    "detail": "SVG written (scalable, text-based)"
+   },
+   {
+    "check": "raster_300dpi",
+    "ok": true,
+    "detail": "PNG at 300 dpi"
+   },
+   {
+    "check": "figure_width_mm",
+    "ok": true,
+    "detail": "85 mm"
+   },
+   {
+    "check": "rows_plotted_le_input",
+    "ok": true,
+    "detail": "points=3 rows=20"
+   }
+  ],
+  "all_ok": false
+ },
+ "artifacts": {
+  "figure_svg": "figures/figure1.svg",
+  "figure_png": "figures/figure1.png",
+  "notes": "figure_notes.json",
+  "report": "report.md",
+  "script": "scripts/viz.py"
+ },
+ "uncertainty": [
+  "no error bars: the input has no replicate column, so none are drawn",
+  "no significance markers: no test was requested by the case"
+ ]
+}

@@ -1,0 +1,3 @@
+﻿{ "fields": { "group": { "dtype": "string" },
+              "value": { "dtype": "float", "unit": "mg/L" },
+              "replicate": { "dtype": "int" } } }

@@ -1,0 +1,16 @@
+{
+ "case_id": null,
+ "output_contract": null,
+ "files": [
+  {
+   "name": "data_dictionary.json",
+   "bytes": 161,
+   "kind": "meta"
+  },
+  {
+   "name": "measurement.csv",
+   "bytes": 403,
+   "kind": "table"
+  }
+ ]
+}
