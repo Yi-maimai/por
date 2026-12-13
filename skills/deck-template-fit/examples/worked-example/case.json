@@ -1,0 +1,7 @@
+﻿{ "case_id": "example-fit", "file_name": "deck.pptx",
+  "slides": [
+    {"kind": "title", "title": "土壤湿度传感器", "bullets": ["组会汇报 · 10 分钟"], "notes": "开场。"},
+    {"kind": "content", "title": "精度", "bullets": ["精度 2.5 %，样本 40。"], "notes": "先给结论。"},
+    {"kind": "content", "title": "成本与功耗", "bullets": ["成本 8.5 USD。", "功耗 3.2 mW，采样 10 Hz。"], "notes": "强调成本优势。"}
+  ],
+  "output_contract": ["deck", "fit_report"] }
