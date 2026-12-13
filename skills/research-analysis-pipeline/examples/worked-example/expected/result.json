@@ -1,6 +1,6 @@
 {
  "case_id": null,
- "status": "partial",
+ "status": "ok",
  "pipeline": {
   "stages": [
    "import",
@@ -13,27 +13,27 @@
    {
     "step": "import_scan",
     "status": "ok",
-    "duration_ms": 5
+    "duration_ms": 0
    },
    {
     "step": "clean",
     "status": "ok",
-    "duration_ms": 17
+    "duration_ms": 9
    },
    {
     "step": "analyse",
     "status": "ok",
-    "duration_ms": 16
+    "duration_ms": 10
    },
    {
     "step": "figure",
     "status": "ok",
-    "duration_ms": 224
+    "duration_ms": 156
    },
    {
     "step": "report",
     "status": "ok",
-    "duration_ms": 5
+    "duration_ms": 0
    }
   ]
  },
@@ -61,11 +61,11 @@
   ]
  },
  "figure": {
-  "chart": "grouped_bar",
-  "why": "group × __row__，按 note 分组",
+  "chart": "bar",
+  "why": "group 是分类、value 是数值：比较类别的量级用条形",
   "svg": "figure1.svg",
   "png": "figure1.png",
-  "points": 3
+  "points": 19
  },
  "verification": {
   "checks": [
@@ -92,8 +92,8 @@
    },
    {
     "check": "report_numbers_traceable",
-    "ok": false,
-    "detail": "12 numbers, missing=['95']"
+    "ok": true,
+    "detail": "11 numbers, missing=[]"
    },
    {
     "check": "manifest_written",
@@ -101,7 +101,7 @@
     "detail": "5 steps"
    }
   ],
-  "all_ok": false
+  "all_ok": true
  },
  "artifacts": {
   "report": "report.md",
@@ -113,7 +113,5 @@
   "figure_png": "03_figure/figures/figure1.png",
   "script": "scripts/pipeline.py"
  },
- "uncertainty": [
-  "report numbers not traceable to results: 95"
- ]
+ "uncertainty": []
 }

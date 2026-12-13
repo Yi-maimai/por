@@ -16,9 +16,9 @@
 
 ## 3. 图件
 
-- 图型：grouped_bar；理由：group × __row__，按 note 分组
+- 图型：bar；理由：group 是分类、value 是数值：比较类别的量级用条形
 - 文件：`figure1.svg`（矢量），`fig.get('png')` = figure1.png
-- 绘制点数：3
+- 绘制点数：19
 
 ## 4. 可复现信息
 

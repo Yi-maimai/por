@@ -1,16 +1,16 @@
 {
  "figure": "figures/figure1.svg",
- "chart": "grouped_bar",
- "why_this_chart": "group × __row__，按 note 分组",
+ "chart": "bar",
+ "why_this_chart": "group 是分类、value 是数值：比较类别的量级用条形",
  "encoding": {
   "x": "group",
-  "y": "__row__",
+  "y": "value",
   "colour": "series (Okabe-Ito)",
   "length": "bar height from zero"
  },
  "axis": {
   "x": "group",
-  "y": "__row__",
+  "y": "value",
   "unit": null,
   "y_zero_baseline": true
  },
@@ -29,17 +29,17 @@
   ],
   "font_family": "Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, SimHei, PingFang SC, sans-serif"
  },
- "caption": "图 1. __row__ 按 group 的分布；数据来源 cleaned.csv（20 行）。",
+ "caption": "图 1. value 按 group 的分布；数据来源 cleaned.csv（20 行）。",
  "plotted": [
   {
-   "label": "control",
-   "ok": 5.5,
-   "missing measurement": null
+   "label": "treated",
+   "mean": 12.255556,
+   "n": 9
   },
   {
-   "label": "treated",
-   "ok": 15.0,
-   "missing measurement": 20.0
+   "label": "control",
+   "mean": 10.15,
+   "n": 10
   }
  ],
  "checks": {
@@ -47,7 +47,7 @@
    {
     "check": "axis_labels_present",
     "ok": true,
-    "detail": "x=group y=__row__"
+    "detail": "x=group y=value"
    },
    {
     "check": "unit_declared",
@@ -67,7 +67,7 @@
    {
     "check": "n_annotated",
     "ok": true,
-    "detail": "3 points plotted"
+    "detail": "19 points plotted"
    },
    {
     "check": "vector_output",
@@ -87,7 +87,7 @@
    {
     "check": "rows_plotted_le_input",
     "ok": true,
-    "detail": "points=3 rows=20"
+    "detail": "points=19 rows=20"
    }
   ],
   "all_ok": false

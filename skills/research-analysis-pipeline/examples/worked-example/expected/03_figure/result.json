@@ -10,7 +10,6 @@
  },
  "fields": {
   "numeric": [
-   "__row__",
    "value",
    "replicate"
   ],
@@ -20,18 +19,18 @@
   ]
  },
  "figure": {
-  "chart": "grouped_bar",
-  "why": "group × __row__，按 note 分组",
+  "chart": "bar",
+  "why": "group 是分类、value 是数值：比较类别的量级用条形",
   "svg": "figure1.svg",
   "png": "figure1.png",
-  "points": 3
+  "points": 19
  },
  "verification": {
   "checks": [
    {
     "check": "axis_labels_present",
     "ok": true,
-    "detail": "x=group y=__row__"
+    "detail": "x=group y=value"
    },
    {
     "check": "unit_declared",
@@ -51,7 +50,7 @@
    {
     "check": "n_annotated",
     "ok": true,
-    "detail": "3 points plotted"
+    "detail": "19 points plotted"
    },
    {
     "check": "vector_output",
@@ -71,7 +70,7 @@
    {
     "check": "rows_plotted_le_input",
     "ok": true,
-    "detail": "points=3 rows=20"
+    "detail": "points=19 rows=20"
    }
   ],
   "all_ok": false

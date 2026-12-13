@@ -154,7 +154,7 @@ def scan(input_dir: Path, case_path: Path) -> dict:
 # stage 4: report, rebuilt from the step results (never retyped)
 
 
-NUM_RE = re.compile(r"(?<![\w.])(-?\d+(?:\.\d+)?)(?![\w.])")
+NUM_RE = re.compile(r"(?<![\w.])(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)(?![\w.])")
 
 
 def collect_numbers(obj, out: set[str]) -> None:
@@ -165,9 +165,11 @@ def collect_numbers(obj, out: set[str]) -> None:
         for value in obj:
             collect_numbers(value, out)
     elif isinstance(obj, (int, float)) and not isinstance(obj, bool):
+        value = float(obj)
         for digits in (2, 3, 4, 6):
-            out.add(f"{round(float(obj), digits):g}")
-        out.add(f"{float(obj):g}")
+            out.add(f"{value:.{digits}g}")
+            out.add(f"{value:g}")
+        out.add(str(int(value)) if value.is_integer() else f"{value:.6g}")
 
 
 def build_report(clean_result, stats_result, viz_result) -> tuple[str, dict]:
@@ -207,10 +209,15 @@ def build_report(clean_result, stats_result, viz_result) -> tuple[str, dict]:
 
 
 def check_report_digits(report_text: str, sources: list[dict]) -> dict:
+    # heading ordinals ("## 1.") are layout, not data
+    text = re.sub(r"(?m)^#+\s*\d+\.", "#", report_text)
+    # conventions, not measurements
+    for phrase in ("95% CI", "95 % CI", "0.05 显著性水平"):
+        text = text.replace(phrase, "CI")
     allowed: set[str] = set()
     for source in sources:
         collect_numbers(source, allowed)
-    numbers = NUM_RE.findall(report_text)
+    numbers = NUM_RE.findall(text)
     missing = [n for n in numbers if n not in allowed and f"{float(n):g}" not in allowed]
     return {"numbers_found": len(numbers), "not_traceable": missing,
             "ok": not missing}
@@ -251,6 +258,9 @@ def run(input_dir: Path, out_dir: Path, case_path, resume: bool = False) -> dict
 
     # downstream stages must read the cleaned table and nothing else: their
     # discovery would otherwise pick changes.csv / issues.csv from the same folder
+    if not (clean_dir / "cleaned.csv").exists():
+        raise SystemExit("clean step produced no cleaned.csv; nothing to analyse")
+
     for stage_dir in (stats_dir, fig_dir):
         only = stage_dir / "_in"
         only.mkdir(parents=True, exist_ok=True)

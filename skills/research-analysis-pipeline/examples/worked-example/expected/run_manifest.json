@@ -3,16 +3,16 @@
   {
    "step": "import_scan",
    "status": "ok",
-   "started": "2026-12-13T19:08:59",
-   "duration_ms": 5,
+   "started": "2026-12-13T19:09:45",
+   "duration_ms": 0,
    "inputs": [],
    "outputs": []
   },
   {
    "step": "clean",
    "status": "ok",
-   "started": "2026-12-13T19:08:59",
-   "duration_ms": 17,
+   "started": "2026-12-13T19:09:45",
+   "duration_ms": 9,
    "inputs": [],
    "outputs": [
     {
@@ -44,8 +44,8 @@
   {
    "step": "analyse",
    "status": "ok",
-   "started": "2026-12-13T19:08:59",
-   "duration_ms": 16,
+   "started": "2026-12-13T19:09:45",
+   "duration_ms": 10,
    "inputs": [
     {
      "path": "01_clean\\cleaned.csv",
@@ -78,8 +78,8 @@
   {
    "step": "figure",
    "status": "ok",
-   "started": "2026-12-13T19:08:59",
-   "duration_ms": 224,
+   "started": "2026-12-13T19:09:45",
+   "duration_ms": 156,
    "inputs": [
     {
      "path": "01_clean\\cleaned.csv",
@@ -89,23 +89,23 @@
    "outputs": [
     {
      "path": "03_figure\\figure_notes.json",
-     "sha256": "148e0a9852fdf43b66e51b9eaed74569379f2834097979655d8a51534db85f4d"
+     "sha256": "1a02626a6b4767cc0698597eec57dcb17bb8152a20352c989e0afde36572e88c"
     },
     {
      "path": "03_figure\\report.md",
-     "sha256": "825d3322fcbfedf5177db1c4d29dd1b5b59c19457fcd56dcf760d23a279de29e"
+     "sha256": "54cba7968ddf0de831e54111904c944ca0b40e17794ca245e4c528db8a9a9558"
     },
     {
      "path": "03_figure\\result.json",
-     "sha256": "fdb5d1eeb6b21fb04c0fa3933944ee6dcbfcbf2cb15325b1538f578404010a4f"
+     "sha256": "b6846eee79334ffc6f909123ddaa8eab002ab315cda9929a59c7f61251427cec"
     },
     {
      "path": "03_figure\\figures\\figure1.png",
-     "sha256": "8a7aee5fcbd0f1b5bb157ab76d60c1d013e32eea9f93032f0712c7f929456b27"
+     "sha256": "8be4f74f37709d23ac4abb89884af74e8b7a1fbca72b0e9af2bd88f702d44d4c"
     },
     {
      "path": "03_figure\\figures\\figure1.svg",
-     "sha256": "59700c7025d9b52615d1c471685ee5826da7a5e9ce0e693c36b70d21e06daaec"
+     "sha256": "6a92b6b7b7ad08aa9ae77076ac6b07fef0f7b8eebb02f7b2e96476051c02ceae"
     },
     {
      "path": "03_figure\\_in\\cleaned.csv",
@@ -116,8 +116,8 @@
   {
    "step": "report",
    "status": "ok",
-   "started": "2026-12-13T19:08:59",
-   "duration_ms": 5,
+   "started": "2026-12-13T19:09:45",
+   "duration_ms": 0,
    "inputs": [
     {
      "path": "01_clean\\result.json",
@@ -129,13 +129,13 @@
     },
     {
      "path": "03_figure\\result.json",
-     "sha256": "fdb5d1eeb6b21fb04c0fa3933944ee6dcbfcbf2cb15325b1538f578404010a4f"
+     "sha256": "b6846eee79334ffc6f909123ddaa8eab002ab315cda9929a59c7f61251427cec"
     }
    ],
    "outputs": [
     {
      "path": "report.md",
-     "sha256": "0b43b857feb5f84a52e8cd56a9cb42061e8f607b794a00bee90d370ee507140c"
+     "sha256": "6eb5ac9ca65d97a2eef8846c2e0216ef21907fee7684e91fda843c8ef5e4d18e"
     },
     {
      "path": "result.json",
@@ -143,7 +143,7 @@
     },
     {
      "path": "run_manifest.json",
-     "sha256": "b473b96009a229538f092ada2c8d40a4a70865d47c96a8dd6d847c7a84b3af27"
+     "sha256": "97bcfcb0fcb3f882d1f8b892b2fc96d9337b39535d7ff5500b51a68dd4a66419"
     },
     {
      "path": "00_scan\\fields.json",
@@ -191,15 +191,15 @@
     },
     {
      "path": "03_figure\\figure_notes.json",
-     "sha256": "148e0a9852fdf43b66e51b9eaed74569379f2834097979655d8a51534db85f4d"
+     "sha256": "1a02626a6b4767cc0698597eec57dcb17bb8152a20352c989e0afde36572e88c"
     },
     {
      "path": "03_figure\\report.md",
-     "sha256": "825d3322fcbfedf5177db1c4d29dd1b5b59c19457fcd56dcf760d23a279de29e"
+     "sha256": "54cba7968ddf0de831e54111904c944ca0b40e17794ca245e4c528db8a9a9558"
     },
     {
      "path": "03_figure\\result.json",
-     "sha256": "fdb5d1eeb6b21fb04c0fa3933944ee6dcbfcbf2cb15325b1538f578404010a4f"
+     "sha256": "b6846eee79334ffc6f909123ddaa8eab002ab315cda9929a59c7f61251427cec"
     },
     {
      "path": "02_stats\\_in\\cleaned.csv",
@@ -207,11 +207,11 @@
     },
     {
      "path": "03_figure\\figures\\figure1.png",
-     "sha256": "8a7aee5fcbd0f1b5bb157ab76d60c1d013e32eea9f93032f0712c7f929456b27"
+     "sha256": "8be4f74f37709d23ac4abb89884af74e8b7a1fbca72b0e9af2bd88f702d44d4c"
     },
     {
      "path": "03_figure\\figures\\figure1.svg",
-     "sha256": "59700c7025d9b52615d1c471685ee5826da7a5e9ce0e693c36b70d21e06daaec"
+     "sha256": "6a92b6b7b7ad08aa9ae77076ac6b07fef0f7b8eebb02f7b2e96476051c02ceae"
     },
     {
      "path": "03_figure\\_in\\cleaned.csv",
@@ -219,13 +219,11 @@
     }
    ],
    "digits_check": {
-    "numbers_found": 12,
-    "not_traceable": [
-     "95"
-    ],
-    "ok": false
+    "numbers_found": 11,
+    "not_traceable": [],
+    "ok": true
    }
   }
  ],
- "created": "2026-12-13T19:08:59"
+ "created": "2026-12-13T19:09:45"
 }

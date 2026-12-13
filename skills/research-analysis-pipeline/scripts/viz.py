@@ -124,8 +124,13 @@ def find_table(input_dir: Path):
     raise SystemExit("no table (csv/tsv/sqlite) found under the input directory")
 
 
+INTERNAL = {"__row__", "__duplicate__", "index", "unnamed: 0"}
+TEXT_LIKE = ("note", "comment", "remark", "description", "memo", "说明", "备注", "注释")
+
+
 def column_kinds(records, header):
     numeric, categorical = [], []
+    header = [h for h in header if h.lower() not in INTERNAL]
     for column in header:
         values = [norm(r.get(column, "")) for r in records]
         filled = [v for v in values if v.lower() not in MISSING]
@@ -164,7 +169,10 @@ def choose_chart(numeric, categorical, records):
     if categorical and numeric:
         groups = len({norm(r.get(categorical[0], "")) for r in records
                       if norm(r.get(categorical[0], "")).lower() not in MISSING})
-        if len(categorical) >= 2 and 2 <= len({norm(r.get(categorical[1], "")) for r in records}) <= 6:
+        second_levels = len({norm(r.get(categorical[1], "")) for r in records}) if len(categorical) >= 2 else 0
+        second_is_text = len(categorical) >= 2 and any(
+            hint in categorical[1].lower() for hint in TEXT_LIKE)
+        if len(categorical) >= 2 and 2 <= second_levels <= 6 and not second_is_text:
             return "grouped_bar", f"{categorical[0]} × {numeric[0]}，按 {categorical[1]} 分组"
         if groups > 12:
             return "bar_horizontal", f"{categorical[0]} 有 {groups} 个类别，横向条形避免标签重叠"
