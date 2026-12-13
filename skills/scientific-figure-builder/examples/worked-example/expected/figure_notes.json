@@ -1,0 +1,100 @@
+{
+ "figure": "figures/figure1.svg",
+ "chart": "bar",
+ "why_this_chart": "material 是分类、strength 是数值：比较类别的量级用条形",
+ "encoding": {
+  "x": "material",
+  "y": "strength",
+  "colour": "series (Okabe-Ito)",
+  "length": "bar height from zero"
+ },
+ "axis": {
+  "x": "material",
+  "y": "strength (MPa)",
+  "unit": "MPa",
+  "y_zero_baseline": true
+ },
+ "annotations": {
+  "n_annotated": true,
+  "error_bars": "none (no replicate data supplied)",
+  "significance": "none (no test requested)"
+ },
+ "export": {
+  "vector": "figure1.svg",
+  "raster": "figure1.png",
+  "raster_dpi": 300,
+  "size_mm": [
+   85,
+   82
+  ],
+  "font_family": "Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, SimHei, PingFang SC, sans-serif"
+ },
+ "caption": "图 1. strength 按 material 的分布；数据来源 strength.csv（9 行）。 单位：MPa。",
+ "plotted": [
+  {
+   "label": "B",
+   "mean": 45.433333,
+   "n": 3
+  },
+  {
+   "label": "C",
+   "mean": 38.3,
+   "n": 3
+  },
+  {
+   "label": "A",
+   "mean": 30.366667,
+   "n": 3
+  }
+ ],
+ "checks": {
+  "checks": [
+   {
+    "check": "axis_labels_present",
+    "ok": true,
+    "detail": "x=material y=strength (MPa)"
+   },
+   {
+    "check": "unit_declared",
+    "ok": true,
+    "detail": "strength: MPa"
+   },
+   {
+    "check": "bar_baseline_zero",
+    "ok": true,
+    "detail": "bars start at zero by construction"
+   },
+   {
+    "check": "colour_blind_safe_palette",
+    "ok": true,
+    "detail": "Okabe-Ito palette"
+   },
+   {
+    "check": "n_annotated",
+    "ok": true,
+    "detail": "9 points plotted"
+   },
+   {
+    "check": "vector_output",
+    "ok": true,
+    "detail": "SVG written (scalable, text-based)"
+   },
+   {
+    "check": "raster_300dpi",
+    "ok": true,
+    "detail": "PNG at 300 dpi"
+   },
+   {
+    "check": "figure_width_mm",
+    "ok": true,
+    "detail": "85 mm"
+   },
+   {
+    "check": "rows_plotted_le_input",
+    "ok": true,
+    "detail": "points=9 rows=9"
+   }
+  ],
+  "all_ok": true
+ }
+}

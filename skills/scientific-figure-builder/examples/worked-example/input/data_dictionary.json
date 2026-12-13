@@ -1,0 +1,2 @@
+﻿{ "fields": { "strength": { "dtype": "float", "unit": "MPa", "description": "抗压强度" },
+              "replicate": { "dtype": "int" } } }

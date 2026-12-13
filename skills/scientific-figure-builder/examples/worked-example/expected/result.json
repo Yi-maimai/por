@@ -1,0 +1,88 @@
+{
+ "case_id": null,
+ "status": "ok",
+ "dataset": {
+  "source": "strength.csv",
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "rows": 9,
+  "columns": 3
+ },
+ "fields": {
+  "numeric": [
+   "strength",
+   "replicate"
+  ],
+  "categorical": [
+   "material"
+  ]
+ },
+ "figure": {
+  "chart": "bar",
+  "why": "material 是分类、strength 是数值：比较类别的量级用条形",
+  "svg": "figure1.svg",
+  "png": "figure1.png",
+  "points": 9
+ },
+ "verification": {
+  "checks": [
+   {
+    "check": "axis_labels_present",
+    "ok": true,
+    "detail": "x=material y=strength (MPa)"
+   },
+   {
+    "check": "unit_declared",
+    "ok": true,
+    "detail": "strength: MPa"
+   },
+   {
+    "check": "bar_baseline_zero",
+    "ok": true,
+    "detail": "bars start at zero by construction"
+   },
+   {
+    "check": "colour_blind_safe_palette",
+    "ok": true,
+    "detail": "Okabe-Ito palette"
+   },
+   {
+    "check": "n_annotated",
+    "ok": true,
+    "detail": "9 points plotted"
+   },
+   {
+    "check": "vector_output",
+    "ok": true,
+    "detail": "SVG written (scalable, text-based)"
+   },
+   {
+    "check": "raster_300dpi",
+    "ok": true,
+    "detail": "PNG at 300 dpi"
+   },
+   {
+    "check": "figure_width_mm",
+    "ok": true,
+    "detail": "85 mm"
+   },
+   {
+    "check": "rows_plotted_le_input",
+    "ok": true,
+    "detail": "points=9 rows=9"
+   }
+  ],
+  "all_ok": true
+ },
+ "artifacts": {
+  "figure_svg": "figures/figure1.svg",
+  "figure_png": "figures/figure1.png",
+  "notes": "figure_notes.json",
+  "report": "report.md",
+  "script": "scripts/viz.py"
+ },
+ "uncertainty": [
+  "no error bars: the input has no replicate column, so none are drawn",
+  "no significance markers: no test was requested by the case"
+ ]
+}
