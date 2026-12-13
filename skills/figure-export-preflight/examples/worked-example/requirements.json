@@ -1,0 +1,15 @@
+﻿{
+  "case_id": "example-export",
+  "file_name": "Figure1.tif",
+  "format": "tiff",
+  "size_mm": {"width": 85, "height": 60},
+  "dpi": 300,
+  "color_mode": "RGB",
+  "compression": "lzw",
+  "font_embedded": true,
+  "transparent": false,
+  "min_line_width_pt": 0.5,
+  "min_font_pt": 7,
+  "max_file_kb": 5000,
+  "output_contract": ["file", "preflight"]
+}
