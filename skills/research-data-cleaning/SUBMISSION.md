@@ -33,7 +33,7 @@ python scripts/clean.py --input /input --out /app/output --case /input/case.json
 
 ## 好效果：对照与证据
 
-**脚本自检 13/13 通过**，覆盖本题点名的每一类故障：
+**脚本自检 15/15 通过**，覆盖本题点名的每一类故障：
 
 | 检查 | 结果 |
 |---|---|
@@ -47,6 +47,7 @@ python scripts/clean.py --input /input --out /app/output --case /input/case.json
 | 契约字段回填 | PASS |
 | 报告数字与清洗表一致 | PASS |
 | 无表时不崩溃、明确报 failed | PASS |
+| Markdown 字典 + 独立 QC 规则表并入 | PASS |
 
 **与"基础 Agent 直接用 pandas 一把梭"的差别**（这是本题评分里的"使用增益"）：
 
