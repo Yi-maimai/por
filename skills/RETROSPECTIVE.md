@@ -281,3 +281,45 @@ BOM 会让 `json.loads` 直接崩，而崩点在"读契约"这一步——整个
 - **计入 GitHub 附加（阅读 5 题 × +5）后 760.34 / 10 = 76.03**
 
 这条以 `pending_review` 结尾的记录不再可能改变。
+
+---
+
+## 十、"两个 Skill 根"导致 7 条提交未进评测（12-14 修复记录）
+
+### 现象
+
+7 条提交长期停在 `pending_review`，成绩 0。平台日志给出的原因：
+
+> 未进入沙箱评测 · 格式不匹配（不扣次数）
+> Conflicting staged Skill roots：提交包同时包含 `outputs/`、`results/` 多个合法 Skill 目录且内容不一致，评测器无法静默二选一。
+
+### 根因
+
+我的 `build_arm_bundle.py` 用 CLI 的 `--dry-run` 生成骨架，CLI 会把 Skill **同时**放进 `outputs/` 和 `results/`。
+然后我又把示例输入复制到 `outputs/sample/`——于是两棵树只差这一个文件：
+
+```
+outputs/: SKILL.md + ... + sample/measurement.csv
+results/: SKILL.md + ...            ← 没有 sample/
+```
+
+内容不一致 → 评测器拒绝二选一 → 不进沙箱。
+
+**教训不是"少放一个文件"，而是"提交包必须只有一个 Skill 根"。** 两个合法根本身就是歧义，即使内容一致也在赌评测器的判据。
+
+### 修复
+
+| 改动 | 说明 |
+|---|---|
+| 删除 `results/` | 只留 `outputs/SKILL.md` 一个 Skill 根 |
+| 示例输入挪到根级 `sample/` | 输入样例不属于 Skill，不该出现在 Skill 根里 |
+| preflight 新增 `single_skill_root` | 出包后数 `SKILL.md` 数量，必须恰好 1 个 |
+
+### 复核
+
+修复后 7 个包全部 `SKILL.md` 数 = 1（位置 `outputs/SKILL.md`），重提后状态从 `pending_review` 变为 `submitted`。
+
+### 顺带记下的两点
+
+1. **平台对"格式不匹配"不扣次数**——所以修复后重提是正确动作，不是浪费；
+2. 这类失败**不会自己好转**，必须看日志；我先前把它当成"判分慢"是错的（与第九节那次误判同源）。
