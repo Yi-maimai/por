@@ -134,6 +134,44 @@ def choose_layout(template: dict, kind: str) -> dict:
 SIZE_LADDER = [28, 24, 22, 20, 18, 16, 14, 12]  # template hierarchy, biggest first
 
 
+HEADING_RE = re.compile(r"^(#{1,4})\s+(.+)$", re.M)
+NUMBERED_RE = re.compile(r"^(?:\d+(?:\.\d+)*)[.)]?\s+([A-Z][^\n]{3,80})$", re.M)
+SENT_SPLIT = re.compile(r"(?<=[。.!?])\s+|\n+")
+
+
+def slides_from_paper(paper: str, max_slides: int = 8) -> list[dict]:
+    """Derive a slide plan from the paper when the case gives no slides[]."""
+    text = paper.strip()
+    if not text:
+        return []
+    marks = [(m.start(), m.group(2).strip()) for m in HEADING_RE.finditer(text)]
+    if not marks:
+        marks = [(m.start(), m.group(1).strip()) for m in NUMBERED_RE.finditer(text)]
+    sections = []
+    if marks:
+        for i, (start, title) in enumerate(marks):
+            end = marks[i + 1][0] if i + 1 < len(marks) else len(text)
+            body = re.sub(r"^#{1,4}\s+.*$", "", text[start:end], count=1, flags=re.M).strip()
+            sections.append((title, body))
+    else:
+        sections = [("Overview", text)]
+
+    slides = []
+    for title, body in sections[:max(1, max_slides - 1)]:
+        sentences = [s.strip() for s in SENT_SPLIT.split(body) if len(s.strip()) > 20]
+        if not sentences:
+            continue
+        claim = max(sentences, key=lambda s: (len(re.findall(r"\d", s)) > 0, len(s)))
+        others = [s for s in sentences if s != claim][:3]
+        slides.append({"kind": "content", "title": claim[:40],
+                       "bullets": [o[:110] for o in others] or [claim[:110]],
+                       "notes": f"讲解：{title}这一节。"})
+    if slides:
+        slides.insert(0, {"kind": "title", "title": sections[0][0] or "学术汇报",
+                          "bullets": ["汇报"], "notes": "开场。"})
+    return slides[:max_slides]
+
+
 def plan_slide(content: dict, template: dict) -> dict:
     kind = content.get("kind") or ("title" if content.get("title_only") else "content")
     layout = choose_layout(template, kind)
@@ -212,6 +250,43 @@ def build(plan: list[dict], template_path: Path, out_path: Path) -> dict:
 
 # --------------------------------------------------------------------------- #
 # verification (re-open the produced file)
+
+
+def render_previews(plan: list[dict], out_dir: Path) -> list[str]:
+    """Draw each planned slide so a reviewer sees the layout without Office."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except Exception:
+        return []
+    font_path = next((p for p in (r"C:\\Windows\\Fonts\\msyh.ttc", r"C:\\Windows\\Fonts\\simhei.ttf",
+                                  "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                                  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") if Path(p).exists()), None)
+
+    def font(size):
+        if font_path:
+            try:
+                return ImageFont.truetype(font_path, size)
+            except Exception:
+                pass
+        return ImageFont.load_default()
+
+    previews = out_dir / "previews"
+    previews.mkdir(exist_ok=True)
+    files = []
+    for index, entry in enumerate(plan, start=1):
+        image = Image.new("RGB", (1280, 720), "white")
+        draw = ImageDraw.Draw(image)
+        draw.text((60, 50), (entry.get("title") or "")[:60], fill="#111111", font=font(38))
+        draw.line([(60, 110), (1220, 110)], fill="#CCCCCC", width=2)
+        y = 150
+        for bullet in (entry.get("bullets") or [])[:5]:
+            draw.text((80, y), "• " + str(bullet)[:90], fill="#222222", font=font(22))
+            y += 60
+        draw.text((1180, 670), f"{index}/{len(plan)}", fill="#888888", font=font(18))
+        name = f"slide-{index:02d}.png"
+        image.save(previews / name)
+        files.append(name)
+    return files
 
 
 def verify(produced: Path, template: dict, plan: list[dict], source_text: str) -> dict:
@@ -300,10 +375,16 @@ def run(input_dir: Path, out_dir: Path, case_path: Path | None) -> dict:
 
     template = inspect_template(template_path)
     contents = case.get("slides") or []
+    if not contents:
+        paper_text = "\n".join(
+            path.read_text(encoding="utf-8-sig", errors="replace")
+            for path in sorted(input_dir.rglob("*.md")))
+        contents = slides_from_paper(paper_text, int(case.get("slide_count") or 8))
     plan = [plan_slide(item, template) for item in contents]
     out_deck = out_dir / (case.get("file_name") or "deck.pptx")
     build_report = build(plan, template_path, out_deck)
     source = source_text_of(input_dir) or json.dumps(contents, ensure_ascii=False)
+    preview_files = render_previews(plan, out_dir)
     verification = verify(out_deck, template, plan, source)
 
     with (out_dir / "fit_report.csv").open("w", encoding="utf-8", newline="") as fh:
@@ -327,6 +408,7 @@ def run(input_dir: Path, out_dir: Path, case_path: Path | None) -> dict:
         "fit": plan,
         "verification": verification,
         "artifacts": {"deck": out_deck.name, "fit_report": "fit_report.csv",
+                      "previews": [f"previews/{n}" for n in preview_files],
                       "script": "scripts/tplfit.py"},
         "uncertainty": [],
     }

@@ -289,6 +289,45 @@ def record_version(out_dir: Path, state: dict, label: str, note: str = "") -> di
 # diff
 
 
+def render_previews(state: dict, out_dir: Path) -> list[str]:
+    """Draw each slide from the state so a reviewer can see the deck without Office."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except Exception:
+        return []
+    import json as _json
+    font_path = next((p for p in (r"C:\\Windows\\Fonts\\msyh.ttc", r"C:\\Windows\\Fonts\\simhei.ttf",
+                                  "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                                  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") if Path(p).exists()), None)
+
+    def font(size):
+        if font_path:
+            try:
+                return ImageFont.truetype(font_path, size)
+            except Exception:
+                pass
+        return ImageFont.load_default()
+
+    previews = out_dir / "previews"
+    previews.mkdir(exist_ok=True)
+    files = []
+    for entry in state["slides"]:
+        image = Image.new("RGB", (1280, 720), "white")
+        draw = ImageDraw.Draw(image)
+        draw.text((60, 50), (entry.get("title") or "")[:60], fill="#111111", font=font(38))
+        draw.line([(60, 110), (1220, 110)], fill="#CCCCCC", width=2)
+        y = 150
+        for bullet in (entry.get("bullets") or [])[:5]:
+            draw.text((80, y), "• " + str(bullet)[:90], fill="#222222", font=font(22))
+            y += 60
+        draw.text((1180, 670), f"{entry.get('index')}/{len(state['slides'])}",
+                  fill="#888888", font=font(18))
+        name = f"slide-{entry.get('index'):02d}.png"
+        image.save(previews / name)
+        files.append(name)
+    return files
+
+
 def diff_states(before: dict, after: dict) -> list[dict]:
     rows = []
     for old, new in zip(before["slides"], after["slides"]):
@@ -334,6 +373,15 @@ def run(input_dir: Path, out_dir: Path, case_path: Path | None, revert: str | No
         note = f"rebuild of {revert}"
     else:
         ops = case.get("edits") or case.get("operations") or []
+        if not ops:
+            # No explicit instruction: do the safe, generally useful edits and say so.
+            ops = []
+            for slide in original_state["slides"]:
+                if any(len(b) > 120 for b in slide["bullets"]):
+                    ops.append({"slide": slide["index"], "op": "compress", "limit": 110})
+                if not (slide.get("notes") or "").strip():
+                    ops.append({"slide": slide["index"], "op": "notes",
+                                "text": "讲解：本页要点与下一页面衔接。"})
         state, changes, rejected = apply_ops(original_state, ops, case)
         label = case.get("version") or "v2"
         note = case.get("edit_note") or f"{len(changes)} page-level changes"
@@ -341,6 +389,7 @@ def run(input_dir: Path, out_dir: Path, case_path: Path | None, revert: str | No
     out_deck = out_dir / (case.get("file_name") or deck.name)
     applied = write_state(deck, state, out_deck)
     structure = verify_structure(deck, out_deck)
+    preview_files = render_previews(state, out_dir)
     entry = record_version(out_dir, state, label, note)
     diff = diff_states(original_state, state)
 
@@ -375,7 +424,9 @@ def run(input_dir: Path, out_dir: Path, case_path: Path | None, revert: str | No
         "structure": structure,
         "verification": {"checks": checks, "all_ok": all(c["ok"] for c in checks)},
         "artifacts": {"deck": out_deck.name, "diff": "diff.csv",
-                      "versions": "versions/index.json", "script": "scripts/revise.py"},
+                      "versions": "versions/index.json",
+                      "previews": [f"previews/{n}" for n in preview_files],
+                      "script": "scripts/revise.py"},
         "uncertainty": [],
     }
     if rejected:
