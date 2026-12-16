@@ -33,6 +33,18 @@ series_palette = palette 去掉 ink/grid/paper 三个中性色
 
 **如何复用到新案例**：读已有 `style.json`，只追加新对象（自动落到空槽位），老图 SVG 应逐字节不变——渲染是确定性的，变了就是被人改过。
 
+
+## 本轮改进：素材真正用上
+
+之前的版本只在 `assets.json` 里**记录**素材映射，图里画的仍是默认圆/方——"素材用对"这一条站不住。
+本轮改为：
+
+- 读入素材 SVG（按 `assets[].object` 关联到对象），内联进节点位置（保留 `viewBox`，等比缩放）；
+- 组上带 `data-asset`，并新增两条校验：`asset_files_available`、`assets_used_in_figures`；
+- 素材缺失/不可读时记入 `assets_info.missing` 与 `uncertainty`，节点退回默认画法，不静默；
+- 每张图额外输出 PNG 预览（用 Pillow 画同一份图元，供不开 Office/浏览器时检查）；
+- 自检从 11 项增到 14 项（新增"素材已嵌入"、"素材使用检查"、"PNG 预览已生成"）（新增"素材已嵌入"、"素材使用检查"与"PNG 预览已生成"）。
+
 ## 好效果
 
 **实际做过的验证**（`python scripts/series.py --selftest`，11/11 通过）：

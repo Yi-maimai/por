@@ -72,6 +72,13 @@
    "#009E73"
   ]
  },
+ "assets_info": {
+  "available": [
+   "cell",
+   "enzyme"
+  ],
+  "missing": []
+ },
  "verification": {
   "checks": [
    {
@@ -140,9 +147,24 @@
     "detail": "stable"
    },
    {
+    "check": "asset_files_available",
+    "ok": true,
+    "detail": "all declared assets found"
+   },
+   {
+    "check": "assets_used_in_figures",
+    "ok": true,
+    "detail": "5 placements"
+   },
+   {
     "check": "legend_uses_the_same_colours",
     "ok": true,
     "detail": "3 distinct legend palettes"
+   },
+   {
+    "check": "preview_png_written",
+    "ok": true,
+    "detail": "3/3 figures rendered"
    },
    {
     "check": "style_written",
@@ -165,6 +187,11 @@
    "figures/fig1.svg",
    "figures/fig2.svg",
    "figures/fig3.svg"
+  ],
+  "previews": [
+   "figures/fig1.png",
+   "figures/fig2.png",
+   "figures/fig3.png"
   ],
   "script": "scripts/series.py"
  },

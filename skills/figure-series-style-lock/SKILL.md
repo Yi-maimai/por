@@ -32,6 +32,20 @@ colour(object) = palette[ hash(object_id) % len(series_palette) ]
 
 这样新增一张图、打乱对象顺序、删掉某个对象，其它对象的颜色都不会变。这是"系列统一"能长期维持的关键——按出现顺序配色，一加图就全乱。
 
+## 2.5 素材怎么用（本轮重点）
+
+输入给出的素材（`assets[]`：id / file / object）不是只记进 `assets.json`，而是**真正嵌入图稿**：
+
+- 找到该 object 对应的素材文件（SVG），读取其 `viewBox` 与图形内容；
+- 在图里该对象的节点位置，用 `<svg x=.. y=.. width=2r height=2r viewBox="...">` 内联绘制；
+- 组上带 `data-asset="<id>"`，校验器据此确认"素材被用上"；
+- 素材缺失、读不了、不是 SVG 时记入 `assets_info.missing` 与 `uncertainty`，节点退回默认画法，**不静默忽略**。
+
+每张图另出一份 `figures/<id>.png` 预览（同一份图元栅格化），方便逐张比对风格。
+
+这样"指定对象和素材是否用对"就从文档承诺变成了可核验事实：`asset_files_available` +
+`assets_used_in_figures` 两条检查。
+
 ## 3. 标准流程
 
 ### 步骤 1 · 读输入，列出对象与图稿

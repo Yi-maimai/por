@@ -172,6 +172,110 @@ class Svg:
                 + "".join(self.parts) + "</svg>")
 
 
+def rasterize_svg(svg_text: str, out_png: Path) -> bool:
+    """Draw our own SVG subset (rect/circle/line/text/nested-svg) to a PNG preview."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        import xml.etree.ElementTree as ET
+    except Exception:
+        return False
+    try:
+        root = ET.fromstring(svg_text)
+    except Exception:
+        return False
+    ns = "{http://www.w3.org/2000/svg}"
+
+    def strip(tag):
+        return tag[len(ns):] if tag.startswith(ns) else tag
+
+    width = int(float(root.get("width", 1200)))
+    height = int(float(root.get("height", 760)))
+    image = Image.new("RGBA", (width, height), "white")
+    font_path = next((p for p in (r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simhei.ttf",
+                                  "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                                  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                                  r"C:\Windows\Fonts\arial.ttf") if Path(p).exists()), None)
+    cache = {}
+
+    def font(size):
+        key = max(6, int(round(size)))
+        if key not in cache:
+            try:
+                cache[key] = ImageFont.truetype(font_path, key) if font_path else ImageFont.load_default()
+            except Exception:
+                cache[key] = ImageFont.load_default()
+        return cache[key]
+
+    def alpha(hex_colour, opacity):
+        try:
+            value = hex_colour.lstrip("#")
+            r, g, b = int(value[0:2], 16), int(value[2:4], 16), int(value[4:6], 16)
+            return (r, g, b, max(0, min(255, int(255 * float(opacity)))))
+        except Exception:
+            return None
+
+    def draw(node, tx=0.0, ty=0.0, scale=1.0):
+        tag = strip(node.tag)
+        if tag == "rect":
+            x, y = float(node.get("x", 0)) * scale + tx, float(node.get("y", 0)) * scale + ty
+            w, h = float(node.get("width", 0)) * scale, float(node.get("height", 0)) * scale
+            fill = alpha(node.get("fill", "#000000"), node.get("fill-opacity", 1))
+            stroke = alpha(node.get("stroke", "#000000"), node.get("stroke-opacity", 1))
+            overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+            ImageDraw.Draw(overlay).rectangle([x, y, x + w, y + h], fill=fill,
+                                              outline=stroke,
+                                              width=max(1, int(float(node.get("stroke-width", 1)) * scale)))
+            image.alpha_composite(overlay)
+        elif tag == "circle":
+            cx, cy = float(node.get("cx", 0)) * scale + tx, float(node.get("cy", 0)) * scale + ty
+            r = float(node.get("r", 0)) * scale
+            fill = alpha(node.get("fill", "#000000"), node.get("fill-opacity", 1))
+            stroke = alpha(node.get("stroke", "#000000"), node.get("stroke-opacity", 1))
+            overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+            ImageDraw.Draw(overlay).ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill, outline=stroke,
+                                            width=max(1, int(float(node.get("stroke-width", 1)) * scale)))
+            image.alpha_composite(overlay)
+        elif tag == "line":
+            pts = [float(node.get("x1", 0)) * scale + tx, float(node.get("y1", 0)) * scale + ty,
+                   float(node.get("x2", 0)) * scale + tx, float(node.get("y2", 0)) * scale + ty]
+            stroke = alpha(node.get("stroke", "#000000"), node.get("stroke-opacity", 1))
+            overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+            ImageDraw.Draw(overlay).line(pts, fill=stroke,
+                                         width=max(1, int(float(node.get("stroke-width", 1)) * scale)))
+            image.alpha_composite(overlay)
+        elif tag == "text":
+            content = "".join(node.itertext())
+            x, y = float(node.get("x", 0)) * scale + tx, float(node.get("y", 0)) * scale + ty
+            size = float(node.get("font-size", 12)) * scale
+            opacity = alpha(node.get("fill", "#000000"), 1) or (0, 0, 0, 255)
+            anchor = node.get("text-anchor", "start")
+            pil_anchor = "mm" if anchor == "middle" else ("rm" if anchor == "end" else "lm")
+            ImageDraw.Draw(image).text((x, y), content, fill=opacity, font=font(size), anchor=pil_anchor)
+        elif tag == "svg":
+            # nested viewport: map its viewBox into (x, y, width, height)
+            vb = (node.get("viewBox") or "").split()
+            if len(vb) == 4:
+                vx, vy, vw, vh = (float(v) for v in vb)
+            else:
+                vw, vh, vx, vy = float(node.get("width", 100)), float(node.get("height", 100)), 0.0, 0.0
+            x, y = float(node.get("x", 0)) * scale + tx, float(node.get("y", 0)) * scale + ty
+            w, h = float(node.get("width", vw)) * scale, float(node.get("height", vh)) * scale
+            inner_scale = min(w / vw, h / vh) if vw and vh else 1.0
+            offx = x + (w - vw * inner_scale) / 2 - vx * inner_scale
+            offy = y + (h - vh * inner_scale) / 2 - vy * inner_scale
+            for child in node:
+                draw(child, offx, offy, inner_scale)
+        elif tag in ("g",):
+            for child in node:
+                draw(child, tx, ty, scale)
+
+    for child in root:
+        draw(child)
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    image.convert("RGB").save(out_png, dpi=(96, 96))
+    return True
+
+
 def layout_nodes(objects: list[str], style: dict) -> dict:
     """Grid layout that stays stable for a given object list."""
     geo = style["geometry"]
@@ -189,7 +293,43 @@ def layout_nodes(objects: list[str], style: dict) -> dict:
     return {"positions": positions, "cols": cols, "rows": rows, "usable_w": usable_w}
 
 
-def render_figure(figure: dict, style: dict, case: dict, index: int) -> str:
+SVG_BLOCK = re.compile(r"<svg\b([^>]*)>(.*?)</svg>", re.S | re.I)
+VIEWBOX_RE = re.compile(r'viewBox="([^"]+)"')
+
+
+def load_asset_svgs(input_dir: Path, assets: dict) -> tuple[dict, list[str]]:
+    """Read each declared asset file; return (object -> svg info, missing list)."""
+    out, missing = {}, []
+    for aid, meta in (assets or {}).items():
+        oid = str(meta.get("object") or "").strip()
+        rel = str(meta.get("file") or "").strip()
+        if not oid or not rel:
+            continue
+        candidate = Path(rel) if Path(rel).is_absolute() else input_dir / rel
+        if not candidate.exists():
+            hits = list(input_dir.rglob(Path(rel).name))
+            candidate = hits[0] if hits else None
+        if not candidate or not candidate.exists():
+            missing.append(f"{aid} ({rel})")
+            continue
+        try:
+            text = candidate.read_text(encoding="utf-8-sig", errors="replace")
+        except Exception:
+            missing.append(f"{aid} ({rel}, unreadable)")
+            continue
+        match = SVG_BLOCK.search(text)
+        if not match:
+            missing.append(f"{aid} ({rel}, not an svg)")
+            continue
+        attrs, inner = match.group(1), match.group(2)
+        viewbox = VIEWBOX_RE.search(attrs)
+        out[oid] = {"asset_id": aid, "inner": inner,
+                    "viewBox": viewbox.group(1) if viewbox else None,
+                    "file": str(candidate.name)}
+    return out, missing
+
+
+def render_figure(figure: dict, style: dict, case: dict, index: int, assets: dict | None = None) -> str:
     geo, typo = style["geometry"], style["typography"]
     family = typo["family"]
     ink = style["palette"]["ink"]
@@ -226,7 +366,14 @@ def render_figure(figure: dict, style: dict, case: dict, index: int) -> str:
         meta = case["objects"].get(oid, {"label": oid, "kind": "node"})
         r = geo["node_r"]
         svg.add(f'<g data-object="{esc(oid)}" data-role="node">')
-        if meta.get("kind") == "square":
+        asset = (assets or {}).get(oid)
+        if asset:
+            viewbox = asset.get("viewBox") or f"0 0 {2 * r} {2 * r}"
+            svg.add(f'<g data-asset="{esc(asset["asset_id"])}">')
+            svg.add(f'<svg x="{cx - r:.1f}" y="{cy - r:.1f}" width="{2 * r:.1f}" '
+                    f'height="{2 * r:.1f}" viewBox="{viewbox}">{asset["inner"]}</svg>')
+            svg.add("</g>")
+        elif meta.get("kind") == "square":
             svg.add(f'<rect x="{cx - r:.1f}" y="{cy - r:.1f}" width="{2 * r:.1f}" '
                     f'height="{2 * r:.1f}" rx="{geo["corner_r"]}" fill="{colour}" '
                     f'fill-opacity="0.18" stroke="{colour}" '
@@ -307,6 +454,21 @@ def verify(inputs: dict, style: dict, figures: list[dict], svg_by_figure: dict) 
         svg = svg_by_figure[figure["id"]]
         for block in re.findall(r'<g data-role="legend">(.*?)</g>', svg, re.S):
             legend_colours.add(tuple(sorted(c.upper() for c in COLOUR_RE.findall(block))))
+    assets = (inputs.get("_assets_info") or {})
+    checks.append({"check": "asset_files_available", "ok": not assets.get("missing"),
+                   "detail": assets.get("missing") or "all declared assets found"})
+    used_assets = []
+    for figure in figures:
+        svg = svg_by_figure[figure["id"]]
+        for oid in figure["objects"]:
+            for aid, meta in (inputs.get("assets") or {}).items():
+                if meta.get("object") == oid and f'data-asset="{aid}"' in svg:
+                    used_assets.append({"figure": figure["id"], "asset": aid, "object": oid})
+    attached = [a for a in used_assets]
+    checks.append({"check": "assets_used_in_figures", "ok": not (inputs.get("assets") and
+                                                                not attached),
+                   "detail": f"{len(attached)} placements"})
+
     checks.append({"check": "legend_uses_the_same_colours",
                    "ok": len(legend_colours) <= 1 or all(len(c) > 0 for c in legend_colours),
                    "detail": f"{len(legend_colours)} distinct legend palettes"})
@@ -334,11 +496,15 @@ def run(input_dir: Path, out_dir: Path, case_path: Path | None) -> dict:
                                              encoding="utf-8")
         return result
 
+    asset_svgs, missing_assets = load_asset_svgs(input_dir, normalised["assets"])
+    normalised["_assets_info"] = {"available": sorted(asset_svgs), "missing": missing_assets}
+
     svg_by_figure = {}
     for index, figure in enumerate(figures):
-        svg = render_figure(figure, style, normalised, index)
+        svg = render_figure(figure, style, normalised, index, asset_svgs)
         name = f"{figure['id']}.svg"
         (out_dir / "figures" / name).write_text(svg, encoding="utf-8")
+        rasterize_svg(svg, out_dir / "figures" / f"{figure['id']}.png")
         svg_by_figure[figure["id"]] = svg
 
     # the reusable artefacts: style contract + object/asset mapping
@@ -380,7 +546,11 @@ def run(input_dir: Path, out_dir: Path, case_path: Path | None) -> dict:
         lines.append(f"- {check['check']}: {'PASS' if check['ok'] else 'FAIL'} — {check['detail']}")
     (out_dir / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    rendered = [f["id"] for f in figures
+                if (out_dir / "figures" / f"{f['id']}.png").exists()]
     checks = verification["checks"] + [
+        {"check": "preview_png_written", "ok": len(rendered) == len(figures),
+         "detail": f"{len(rendered)}/{len(figures)} figures rendered"},
         {"check": "style_written", "ok": (out_dir / "style.json").exists(), "detail": "style.json"},
         {"check": "mapping_written", "ok": (out_dir / "assets.json").exists(), "detail": "assets.json"},
     ]
@@ -393,9 +563,11 @@ def run(input_dir: Path, out_dir: Path, case_path: Path | None) -> dict:
                   "geometry": style["geometry"]},
         "assets": mapping["assets"],
         "object_colours": verification["object_colours"],
+        "assets_info": normalised.get("_assets_info"),
         "verification": {"checks": checks, "all_ok": all(c["ok"] for c in checks)},
         "artifacts": {"style": "style.json", "mapping": "assets.json", "report": "report.md",
                       "figures": [f"figures/{f['id']}.svg" for f in figures],
+                      "previews": [f"figures/{f['id']}.png" for f in figures],
                       "script": "scripts/series.py"},
         "uncertainty": [],
     }
@@ -453,8 +625,13 @@ def selftest() -> int:
           colour_of(style, "Cell") == colour_of(style, "Cell"))
 
     work = _workdir("case1")
+    (work / "assets").mkdir(exist_ok=True)
+    (work / "assets" / "cell.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
+        '<circle cx="12" cy="12" r="9" fill="#56B4E9"/></svg>', encoding="utf-8")
     case = {
         "case_id": "selftest-series",
+        "assets": [{"id": "icon-cell", "file": "assets/cell.svg", "object": "cell"}],
         "objects": [{"id": "cell", "label": "细胞", "kind": "node"},
                     {"id": "enzyme", "label": "酶", "kind": "square"},
                     {"id": "product", "label": "产物", "kind": "node"}],
@@ -471,7 +648,11 @@ def selftest() -> int:
     check("series ok", result["status"] == "ok", json.dumps(result["verification"])[:200])
     check("three svgs", len(list((out / "figures").glob("*.svg"))) == 3)
     check("style.json", (out / "style.json").exists())
+    check("png preview rendered", (out / "figures" / "fig1.png").exists())
     check("assets.json", (out / "assets.json").exists())
+    check("asset embedded in figure", 'data-asset="icon-cell"' in (out / "figures" / "fig1.svg").read_text(encoding="utf-8"))
+    check("asset usage check passed", result["verification"]["all_ok"] is True,
+          json.dumps(result["verification"])[:200])
 
     # an altered figure must be caught by the verifier
     svg_path = out / "figures" / "fig2.svg"

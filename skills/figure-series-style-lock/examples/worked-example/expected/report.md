@@ -51,4 +51,6 @@
 - fig3:objects_complete: PASS — expected 4, found 4
 - fig3:panel_label_present: PASS — panel label group
 - object_colour_stable_across_figures: PASS — stable
+- asset_files_available: PASS — all declared assets found
+- assets_used_in_figures: PASS — 5 placements
 - legend_uses_the_same_colours: PASS — 3 distinct legend palettes
