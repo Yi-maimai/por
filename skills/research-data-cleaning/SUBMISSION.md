@@ -31,9 +31,19 @@ python scripts/clean.py --input /input --out /app/output --case /input/case.json
 
 **三条红线**（题面明确要求，写进 SKILL.md）：缺失与无效值只标记不填补；不从小表外推总体统计；报告数字必须能在表里数出来。
 
+## 新增能力（第二轮改进）
+
+- **规则外置**：
+eferences/rules-default.json + --rules 覆盖，实际生效规则写入 
+ules_used.json（含 sha256）；
+- **运行日志**：
+un_log.json 记录输入哈希、Python 版本、规则来源与三步耗时；
+- **日期规范化**：2024/1/2 → 2024-01-02，逐条记入 changes.csv（可逆）；
+- **空表/损坏输入**：明确返回 failed，不崩溃。
+
 ## 好效果：对照与证据
 
-**脚本自检 15/15 通过**，覆盖本题点名的每一类故障：
+**脚本自检 20/20 通过**，覆盖本题点名的每一类故障：
 
 | 检查 | 结果 |
 |---|---|

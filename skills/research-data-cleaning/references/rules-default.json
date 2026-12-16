@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "description": "清洗规则的默认配置。可用 --rules 指向自己的配置文件覆盖；实际生效的规则会写进 rules_used.json。",
+  "missing_tokens": ["", "-", "--", "—", "n/a", "na", "null", "none", "nan", ".", "?", "无", "缺"],
+  "sentinel_values": ["-999", "-9999", "-999.0", "-9999.0", "9999", "8888"],
+  "not_tested_tokens": ["nd", "n.d.", "n.d", "not tested", "not_tested", "未检测", "未测", "未检出"],
+  "below_detection_prefixes": ["<", "≤", "<="],
+  "unit_map": {
+    "mg/l": ["mass_conc", 1.0, "mg/L"],
+    "ug/ml": ["mass_conc", 1.0, "mg/L"],
+    "µg/ml": ["mass_conc", 1.0, "mg/L"],
+    "μg/ml": ["mass_conc", 1.0, "mg/L"],
+    "g/l": ["mass_conc", 1000.0, "mg/L"],
+    "mg/ml": ["mass_conc", 1000.0, "mg/L"],
+    "ng/ml": ["mass_conc", 0.001, "mg/L"],
+    "ug/l": ["mass_conc", 0.001, "mg/L"],
+    "µm": ["molar", 1.0, "µM"],
+    "um": ["molar", 1.0, "µM"],
+    "mm": ["molar", 1000.0, "µM"],
+    "kg": ["mass", 1000.0, "g"],
+    "g": ["mass", 1.0, "g"],
+    "mg": ["mass", 0.001, "g"],
+    "µg": ["mass", 0.000001, "g"],
+    "ug": ["mass", 0.000001, "g"],
+    "%": ["percent", 1.0, "%"]
+  },
+  "date_formats": ["%Y-%m-%d", "%Y/%m/%d", "%Y.%m.%d", "%Y年%m月%d日"],
+  "iqr_multiplier": 1.5,
+  "duplicate_policy": "keep_first",
+  "missing_policy": "mark_not_impute"
+}

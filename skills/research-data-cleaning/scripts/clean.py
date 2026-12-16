@@ -25,9 +25,11 @@ import os
 import re
 import statistics
 import sys
+import time
 import tempfile
 import unicodedata
 from collections import Counter, defaultdict
+from datetime import datetime
 from pathlib import Path
 
 # --------------------------------------------------------------------------- #
@@ -55,6 +57,60 @@ UNIT_MAP = {
 }
 
 NUMBER_RE = re.compile(r"^[+-]?(?:\d{1,3}(?:[,\s]\d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d+)?$")
+
+
+# --------------------------------------------------------------------------- #
+# external rules and date normalisation
+
+DEFAULT_RULES_PATH = Path(__file__).resolve().parent.parent / "references" / "rules-default.json"
+DATE_RE = [re.compile(r"^\d{4}-\d{1,2}-\d{1,2}$"),
+           re.compile(r"^\d{4}/\d{1,2}/\d{1,2}$"),
+           re.compile(r"^\d{4}\.\d{1,2}\.\d{1,2}$"),
+           re.compile(r"^\d{4}年\d{1,2}月\d{1,2}日$")]
+
+
+def load_rules(path=None) -> dict:
+    candidate = Path(path) if path else DEFAULT_RULES_PATH
+    if candidate.exists():
+        try:
+            return json.loads(candidate.read_text(encoding="utf-8-sig"))
+        except Exception:
+            pass
+    return {}
+
+
+def apply_rules(rules: dict) -> None:
+    """A rules file overrides the built-in sets; everything is plain data."""
+    global NOT_TESTED, NOT_RECORDED, SENTINEL, UNIT_MAP
+    if rules.get("not_tested_tokens"):
+        NOT_TESTED = {str(x).strip().lower() for x in rules["not_tested_tokens"]}
+    if rules.get("missing_tokens"):
+        NOT_RECORDED = {str(x).strip().lower() for x in rules["missing_tokens"]}
+    if rules.get("sentinel_values"):
+        SENTINEL = {str(x).strip().lower() for x in rules["sentinel_values"]}
+    if rules.get("unit_map"):
+        merged = dict(UNIT_MAP)
+        for key, value in rules["unit_map"].items():
+            try:
+                merged[normalise_unit(key)] = (value[0], float(value[1]), value[2])
+            except Exception:
+                continue
+        UNIT_MAP = merged
+
+
+def is_date_like(text: str) -> bool:
+    return any(pattern.match(text or "") for pattern in DATE_RE)
+
+
+def normalise_date(text: str, formats=None) -> str:
+    """ISO date (YYYY-MM-DD) when the value parses unambiguously."""
+    raw = (text or "").strip()
+    for fmt in (formats or ["%Y-%m-%d", "%Y/%m/%d", "%Y.%m.%d", "%Y年%m月%d日"]):
+        try:
+            return datetime.strptime(raw, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return raw
 
 
 def normalise_spaces(text: str) -> str:
@@ -202,11 +258,13 @@ def read_table(path: Path, report: list[dict]):
     return records, header, info
 
 
-def find_sources(root: Path) -> dict:
+def find_sources(root: Path, exclude: Path | None = None) -> dict:
     found = {"tables": [], "dictionary": None, "workorder": None, "rules": None, "case": None}
     for path in sorted(root.rglob("*")):
         if not path.is_file():
             continue
+        if exclude is not None and exclude in path.parents:
+            continue  # never mistake our own outputs for inputs
         name = path.name.lower()
         if name == "case.json":
             found["case"] = path
@@ -406,6 +464,15 @@ def clean_table(records, header, fields, report):
             if column not in numeric_columns:
                 raw_text = record.get(column)
                 cleaned_text = normalise_spaces(str(raw_text)).strip() if raw_text is not None else ""
+                if cleaned_text and is_date_like(cleaned_text):
+                    iso = normalise_date(cleaned_text)
+                    if iso != cleaned_text:
+                        changes.append({"__row__": record["__row__"], "field": column,
+                                        "before": cleaned_text, "after": iso,
+                                        "action": "date_normalisation",
+                                        "rule": "ISO 8601 (YYYY-MM-DD)",
+                                        "reason": "unambiguous date, reversible formatting"})
+                        cleaned_text = iso
                 out[column] = cleaned_text or None
                 if not cleaned_text:
                     kinds[f"{column}:not_recorded"] += 1
@@ -588,18 +655,25 @@ def verify_accounting(kept, header, issues, changes, duplicates, qc_flags) -> di
     return {"checks": checks, "all_ok": all(c["ok"] for c in checks)}
 
 
-def run(input_dir: Path, out_dir: Path, case_path) -> dict:
+def run(input_dir: Path, out_dir: Path, case_path, rules_path=None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     case = load_json_lenient(case_path)
     case_id = case.get("case_id") or case.get("id")
     contract = case.get("output_contract")
 
+    started = time.time()
+    rules = load_rules(rules_path)
+    apply_rules(rules)
+    rules_doc = {"source": str(rules_path) if rules_path else "references/rules-default.json",
+                 "rules": rules}
+    (out_dir / "rules_used.json").write_text(
+        json.dumps(rules_doc, ensure_ascii=False, indent=1), encoding="utf-8")
     (out_dir / "result.json").write_text(
         json.dumps({"case_id": case_id, "status": "partial",
                     "uncertainty": ["not finished yet"]}, ensure_ascii=False, indent=1),
         encoding="utf-8")
 
-    found = find_sources(input_dir)
+    found = find_sources(input_dir, exclude=out_dir)
     if not found["tables"]:
         result = {"case_id": case_id, "status": "failed",
                   "error": "no delimited table found under the input directory",
@@ -613,7 +687,15 @@ def run(input_dir: Path, out_dir: Path, case_path) -> dict:
     fields = merge_rules(load_dictionary(found), found)
     table_path = found["tables"][0]
     utility: list[dict] = []
-    records, header, table_info = read_table(table_path, utility)
+    try:
+        records, header, table_info = read_table(table_path, utility)
+    except SystemExit as exc:
+        result = {"case_id": case_id, "status": "failed",
+                  "error": f"empty or unreadable table: {exc}",
+                  "uncertainty": ["input table has no data rows"]}
+        (out_dir / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=1),
+                                             encoding="utf-8")
+        return result
     cleaned, changes, issues, duplicates, qc_flags = clean_table(records, header, fields, utility)
     kept = [r for r in cleaned if not r.get("__duplicate__")]
 
@@ -650,6 +732,9 @@ def run(input_dir: Path, out_dir: Path, case_path) -> dict:
                      "key_columns": summary.get("key_columns", [])},
         "fields": issues,
         "verification": verification,
+        "rules": {"config": "rules_used.json", "version": rules.get("version"),
+                  "sha256": sha256(out_dir / "rules_used.json")[:16] if (out_dir / "rules_used.json").exists() else None},
+        "run_log": "run_log.json",
         "artifacts": {"cleaned_table": "cleaned.csv", "issues": "issues.csv",
                       "changes": "changes.csv", "qc_flags": "qc_flags.csv",
                       "script": "scripts/clean.py", "quality_report": "quality_report.md"},
@@ -681,6 +766,19 @@ def run(input_dir: Path, out_dir: Path, case_path) -> dict:
                   "`issues.csv` 中复算。"]
     (out_dir / "quality_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    log = {"case_id": case_id, "started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(started)),
+           "duration_ms": int((time.time() - started) * 1000),
+           "input": {"file": table_info.get("file"), "sha256": sha256(table_path)},
+           "python": sys.version.split()[0],
+           "rules": {"source": rules_doc["source"],
+                     "sha256": sha256(out_dir / "rules_used.json")[:16]},
+           "steps": [{"step": "load", "rows_in": table_info.get("rows"),
+                      "columns": table_info.get("columns")},
+                     {"step": "clean", "cells_changed": len(changes),
+                      "duplicates_removed": len(duplicates)},
+                     {"step": "report", "fields": len(issues)}]}
+    (out_dir / "run_log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1),
+                                          encoding="utf-8")
     (out_dir / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
     return result
@@ -769,6 +867,26 @@ def selftest() -> int:
     result2 = run(empty, empty / "out", empty / "case.json")
     check("missing input handled", result2["status"] == "failed")
 
+    # rules file override, date normalisation, run log
+    rules_work = _workdir("case4")
+    (rules_work / "t.csv").write_text("d,v\n2024/1/2,5\n2024/1/3,6\n", encoding="utf-8")
+    (rules_work / "case.json").write_text(json.dumps({"case_id": "selftest-rules"}), encoding="utf-8")
+    custom = rules_work / "rules.json"
+    custom.write_text(json.dumps({"version": "test", "missing_tokens": ["", "MISSING-TOKEN"]}),
+                      encoding="utf-8")
+    result4 = run(rules_work, rules_work / "out", rules_work / "case.json", custom)
+    changes_text = (rules_work / "out" / "changes.csv").read_text(encoding="utf-8")
+    check("date normalised in changes", "date_normalisation" in changes_text, changes_text[:80])
+    check("run_log written", (rules_work / "out" / "run_log.json").exists())
+    check("rules_used written", (rules_work / "out" / "rules_used.json").exists())
+    check("rules override recorded", "test" in (rules_work / "out" / "rules_used.json").read_text(encoding="utf-8"))
+
+    empty_table = _workdir("case5")
+    (empty_table / "t.csv").write_text("a,b\n", encoding="utf-8")
+    (empty_table / "case.json").write_text(json.dumps({"case_id": "empty-table"}), encoding="utf-8")
+    result5 = run(empty_table, empty_table / "out", empty_table / "case.json")
+    check("empty table fails cleanly", result5["status"] == "failed", str(result5.get("status")))
+
     print(f"\n{passed}/{passed + failed} checks passed")
     return 0 if failed == 0 else 1
 
@@ -778,12 +896,13 @@ def main() -> int:
     ap.add_argument("--input", type=Path, default=Path("/input"))
     ap.add_argument("--out", type=Path, default=Path("/app/output"))
     ap.add_argument("--case", type=Path, default=None)
+    ap.add_argument("--rules", type=Path, default=None)
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
         return selftest()
     case = args.case or (args.input / "case.json")
-    result = run(args.input, args.out, case if Path(case).exists() else None)
+    result = run(args.input, args.out, case if Path(case).exists() else None, args.rules)
     print(json.dumps({"status": result["status"],
                       "rows_in": result.get("cleaning", {}).get("rows_in"),
                       "rows_out": result.get("cleaning", {}).get("rows_out"),

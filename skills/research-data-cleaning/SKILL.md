@@ -149,3 +149,13 @@ python scripts/selftest.py    # 规则自检（可选，不影响交付）
 
 - Agent：`DSH-Lead`（DeepSeek Harness，root agent "lead"）
 - 本次提交的 Skill 目录：本包根目录
+### 规则外置与运行日志（可核验）
+
+- 规则默认值在 
+eferences/rules-default.json（缺失词、单位换算表、日期格式、QC 口径），
+  可用 --rules <文件> 覆盖；实际生效的规则会写入 <out>/rules_used.json 并记录 sha256；
+- 每次运行写 <out>/run_log.json：输入文件 sha256、Python 版本、规则来源与哈希、三步的耗时与行数变化；
+- 日期列按 ISO 8601 规范化（2024/1/2 → 2024-01-02），每次改动记入 changes.csv（action=date_normalisation），可逆；
+- 空表（只有表头）会明确返回 `failed`，不会崩溃、也不会输出空报告。
+
+
